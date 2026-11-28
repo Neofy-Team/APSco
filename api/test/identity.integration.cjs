@@ -195,6 +195,35 @@ async function waitForBlockedWaiter(pool, blockerPid) {
   throw new Error(`Timed out waiting for PostgreSQL session to block on pid ${blockerPid}`);
 }
 
+async function runOverlappedFamilyCalls(pool, runPaused, runWaiter) {
+  const paused = createCommitPausedRepo(pool);
+  const pausedPromise = runPaused(paused.repo);
+  let waiterPromise;
+  let waiterSettledEarly = false;
+
+  try {
+    const blockerPid = await Promise.race([
+      paused.waitUntilReadyToCommit(),
+      pausedPromise.then(() => {
+        throw new Error('Paused transaction completed without reaching COMMIT');
+      }),
+    ]);
+
+    waiterPromise = runWaiter().then(result => {
+      waiterSettledEarly = true;
+      return result;
+    });
+
+    await waitForBlockedWaiter(pool, blockerPid);
+    assert.equal(waiterSettledEarly, false);
+  } finally {
+    paused.releaseCommit();
+    await Promise.allSettled([pausedPromise, waiterPromise].filter(Boolean));
+  }
+
+  return Promise.all([pausedPromise, waiterPromise]);
+}
+
 test('identity repository serializes overlapping rotation and replay revocation across distinct tokens in one family', async t => {
   const database = await createTestDatabase(t);
   await database.migrate('up');
@@ -227,28 +256,18 @@ test('identity repository serializes overlapping rotation and replay revocation 
     [sha256(f1Used), account.id, family1, sha256(f1Active)],
   );
 
-  const pausedRotation = createCommitPausedRepo(pool);
   const f1Successor = randomBytes(48).toString('base64url');
-  const rotationPromise = pausedRotation.repo.rotateRefreshToken({
-    currentRefreshHash: sha256(f1Active),
-    newAccessHash: sha256(randomBytes(32).toString('base64url')),
-    accessTtlSeconds: 600,
-    newRefreshHash: sha256(f1Successor),
-    refreshTtlSeconds: 3600,
-  });
-
-  const rotationPid = await pausedRotation.waitUntilReadyToCommit();
-  let replaySettledEarly = false;
-  const replayPromise = repo.rotateRefreshToken(makeRefreshArgs(f1Used)).then(result => {
-    replaySettledEarly = true;
-    return result;
-  });
-
-  await waitForBlockedWaiter(pool, rotationPid);
-  assert.equal(replaySettledEarly, false);
-  pausedRotation.releaseCommit();
-
-  const [rotationResult, replayResult] = await Promise.all([rotationPromise, replayPromise]);
+  const [rotationResult, replayResult] = await runOverlappedFamilyCalls(
+    pool,
+    pausedRepo => pausedRepo.rotateRefreshToken({
+      currentRefreshHash: sha256(f1Active),
+      newAccessHash: sha256(randomBytes(32).toString('base64url')),
+      accessTtlSeconds: 600,
+      newRefreshHash: sha256(f1Successor),
+      refreshTtlSeconds: 3600,
+    }),
+    () => repo.rotateRefreshToken(makeRefreshArgs(f1Used)),
+  );
   assert.deepEqual(rotationResult, { rotated: true, accountId: account.id });
   assert.deepEqual(replayResult, { rotated: false, reason: 'reused' });
 
@@ -274,22 +293,11 @@ test('identity repository serializes overlapping rotation and replay revocation 
     [sha256(f2Used), account.id, family2, sha256(f2Active)],
   );
 
-  const pausedReplay = createCommitPausedRepo(pool);
-  const f2ReplayPromise = pausedReplay.repo.rotateRefreshToken(makeRefreshArgs(f2Used));
-  const replayPid = await pausedReplay.waitUntilReadyToCommit();
-
-  let rotationSettledEarly = false;
-  const f2RotateArgs = makeRefreshArgs(f2Active);
-  const f2RotatePromise = repo.rotateRefreshToken(f2RotateArgs).then(result => {
-    rotationSettledEarly = true;
-    return result;
-  });
-
-  await waitForBlockedWaiter(pool, replayPid);
-  assert.equal(rotationSettledEarly, false);
-  pausedReplay.releaseCommit();
-
-  const [f2ReplayResult, f2RotateResult] = await Promise.all([f2ReplayPromise, f2RotatePromise]);
+  const [f2ReplayResult, f2RotateResult] = await runOverlappedFamilyCalls(
+    pool,
+    pausedRepo => pausedRepo.rotateRefreshToken(makeRefreshArgs(f2Used)),
+    () => repo.rotateRefreshToken(makeRefreshArgs(f2Active)),
+  );
   assert.deepEqual(f2ReplayResult, { rotated: false, reason: 'reused' });
   assert.deepEqual(f2RotateResult, { rotated: false, reason: 'revoked' });
 
