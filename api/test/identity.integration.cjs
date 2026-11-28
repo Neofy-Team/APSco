@@ -137,3 +137,208 @@ test('identity repository persists accounts, enforces case-insensitive uniquenes
     { rotated: false, reason: 'disabled' },
   );
 });
+
+function createDeferred() {
+  let resolve;
+  const promise = new Promise(r => {
+    resolve = r;
+  });
+  return { promise, resolve };
+}
+
+function createCommitPausedRepo(pool) {
+  const pausedAtCommit = createDeferred();
+  const allowCommit = createDeferred();
+  let backendPid;
+
+  const controlledDatabase = {
+    async connect() {
+      const client = await pool.connect();
+      const { rows: [info] } = await client.query('SELECT pg_backend_pid() AS pid');
+      backendPid = info.pid;
+      const originalQuery = client.query.bind(client);
+
+      return new Proxy(client, {
+        get(target, prop, receiver) {
+          if (prop === 'query') {
+            return async (sql, values) => {
+              if (typeof sql === 'string' && sql.trim().toUpperCase() === 'COMMIT') {
+                pausedAtCommit.resolve(backendPid);
+                await allowCommit.promise;
+              }
+              return originalQuery(sql, values);
+            };
+          }
+          const value = Reflect.get(target, prop, receiver);
+          return typeof value === 'function' ? value.bind(target) : value;
+        },
+      });
+    },
+  };
+
+  return {
+    repo: new IdentityRepository(controlledDatabase),
+    waitUntilReadyToCommit: () => pausedAtCommit.promise,
+    releaseCommit: () => allowCommit.resolve(),
+  };
+}
+
+async function waitForBlockedWaiter(pool, blockerPid) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const { rows } = await pool.query(
+      'SELECT 1 FROM pg_stat_activity WHERE $1::int = ANY(pg_blocking_pids(pid))',
+      [blockerPid],
+    );
+    if (rows.length > 0) return;
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  throw new Error(`Timed out waiting for PostgreSQL session to block on pid ${blockerPid}`);
+}
+
+test('identity repository serializes overlapping rotation and replay revocation across distinct tokens in one family', async t => {
+  const database = await createTestDatabase(t);
+  await database.migrate('up');
+  const { pool } = database;
+  const repo = new IdentityRepository(pool);
+
+  const account = await repo.createCustomerAccount({
+    email: 'family-consistency@example.test',
+    name: 'Family Consistency',
+    passwordHash: '$argon2id$v=19$m=65536,t=3,p=4$test$hash',
+  });
+
+  const makeRefreshArgs = currentRefresh => ({
+    currentRefreshHash: sha256(currentRefresh),
+    newAccessHash: sha256(randomBytes(32).toString('base64url')),
+    accessTtlSeconds: 600,
+    newRefreshHash: sha256(randomBytes(48).toString('base64url')),
+    refreshTtlSeconds: 3600,
+  });
+
+  // 1. Overlapping rotation commits a successor while replay is waiting on the family lock;
+  // replay must observe and revoke the new successor token as well.
+  const family1 = randomUUID();
+  const f1Used = randomBytes(48).toString('base64url');
+  const f1Active = randomBytes(48).toString('base64url');
+  await pool.query(
+    `INSERT INTO account_refresh_tokens (token_hash, account_id, family_id, expires_at, used_at)
+     VALUES ($1, $2, $3, now() + interval '1 hour', now() - interval '1 minute'),
+            ($4, $2, $3, now() + interval '1 hour', NULL)`,
+    [sha256(f1Used), account.id, family1, sha256(f1Active)],
+  );
+
+  const pausedRotation = createCommitPausedRepo(pool);
+  const f1Successor = randomBytes(48).toString('base64url');
+  const rotationPromise = pausedRotation.repo.rotateRefreshToken({
+    currentRefreshHash: sha256(f1Active),
+    newAccessHash: sha256(randomBytes(32).toString('base64url')),
+    accessTtlSeconds: 600,
+    newRefreshHash: sha256(f1Successor),
+    refreshTtlSeconds: 3600,
+  });
+
+  const rotationPid = await pausedRotation.waitUntilReadyToCommit();
+  let replaySettledEarly = false;
+  const replayPromise = repo.rotateRefreshToken(makeRefreshArgs(f1Used)).then(result => {
+    replaySettledEarly = true;
+    return result;
+  });
+
+  await waitForBlockedWaiter(pool, rotationPid);
+  assert.equal(replaySettledEarly, false);
+  pausedRotation.releaseCommit();
+
+  const [rotationResult, replayResult] = await Promise.all([rotationPromise, replayPromise]);
+  assert.deepEqual(rotationResult, { rotated: true, accountId: account.id });
+  assert.deepEqual(replayResult, { rotated: false, reason: 'reused' });
+
+  const { rows: [f1Stats] } = await pool.query(
+    `SELECT count(*)::int AS total,
+            count(*) FILTER (WHERE revoked_at IS NULL)::int AS unrevoked
+     FROM account_refresh_tokens
+     WHERE family_id = $1`,
+    [family1],
+  );
+  assert.deepEqual(f1Stats, { total: 3, unrevoked: 0 });
+  assert.deepEqual(await repo.rotateRefreshToken(makeRefreshArgs(f1Successor)), { rotated: false, reason: 'revoked' });
+
+  // 2. Overlapping replay revokes the family while rotation waits on the family lock;
+  // rotation must recheck state under the lock and must not mint a successor.
+  const family2 = randomUUID();
+  const f2Used = randomBytes(48).toString('base64url');
+  const f2Active = randomBytes(48).toString('base64url');
+  await pool.query(
+    `INSERT INTO account_refresh_tokens (token_hash, account_id, family_id, expires_at, used_at)
+     VALUES ($1, $2, $3, now() + interval '1 hour', now() - interval '1 minute'),
+            ($4, $2, $3, now() + interval '1 hour', NULL)`,
+    [sha256(f2Used), account.id, family2, sha256(f2Active)],
+  );
+
+  const pausedReplay = createCommitPausedRepo(pool);
+  const f2ReplayPromise = pausedReplay.repo.rotateRefreshToken(makeRefreshArgs(f2Used));
+  const replayPid = await pausedReplay.waitUntilReadyToCommit();
+
+  let rotationSettledEarly = false;
+  const f2RotateArgs = makeRefreshArgs(f2Active);
+  const f2RotatePromise = repo.rotateRefreshToken(f2RotateArgs).then(result => {
+    rotationSettledEarly = true;
+    return result;
+  });
+
+  await waitForBlockedWaiter(pool, replayPid);
+  assert.equal(rotationSettledEarly, false);
+  pausedReplay.releaseCommit();
+
+  const [f2ReplayResult, f2RotateResult] = await Promise.all([f2ReplayPromise, f2RotatePromise]);
+  assert.deepEqual(f2ReplayResult, { rotated: false, reason: 'reused' });
+  assert.deepEqual(f2RotateResult, { rotated: false, reason: 'revoked' });
+
+  const { rows: [f2Stats] } = await pool.query(
+    `SELECT count(*)::int AS total,
+            count(*) FILTER (WHERE revoked_at IS NULL)::int AS unrevoked
+     FROM account_refresh_tokens
+     WHERE family_id = $1`,
+    [family2],
+  );
+  assert.deepEqual(f2Stats, { total: 2, unrevoked: 0 });
+
+  // 3. Unpaused concurrent execution on distinct tokens in one family never leaves any unrevoked token.
+  const family3 = randomUUID();
+  const f3Used = randomBytes(48).toString('base64url');
+  const f3Active = randomBytes(48).toString('base64url');
+  const f3Successor = randomBytes(48).toString('base64url');
+  await pool.query(
+    `INSERT INTO account_refresh_tokens (token_hash, account_id, family_id, expires_at, used_at)
+     VALUES ($1, $2, $3, now() + interval '1 hour', now() - interval '1 minute'),
+            ($4, $2, $3, now() + interval '1 hour', NULL)`,
+    [sha256(f3Used), account.id, family3, sha256(f3Active)],
+  );
+
+  const [f3RotateResult, f3ReplayResult] = await Promise.all([
+    repo.rotateRefreshToken({
+      currentRefreshHash: sha256(f3Active),
+      newAccessHash: sha256(randomBytes(32).toString('base64url')),
+      accessTtlSeconds: 600,
+      newRefreshHash: sha256(f3Successor),
+      refreshTtlSeconds: 3600,
+    }),
+    repo.rotateRefreshToken(makeRefreshArgs(f3Used)),
+  ]);
+  assert.deepEqual(f3ReplayResult, { rotated: false, reason: 'reused' });
+  assert.ok(
+    (f3RotateResult.rotated && f3RotateResult.accountId === account.id) ||
+    (!f3RotateResult.rotated && f3RotateResult.reason === 'revoked'),
+  );
+
+  const { rows: [f3Stats] } = await pool.query(
+    `SELECT count(*) FILTER (WHERE revoked_at IS NULL)::int AS unrevoked
+     FROM account_refresh_tokens
+     WHERE family_id = $1`,
+    [family3],
+  );
+  assert.deepEqual(f3Stats, { unrevoked: 0 });
+  assert.deepEqual(await repo.rotateRefreshToken(makeRefreshArgs(f3Successor)), {
+    rotated: false,
+    reason: f3RotateResult.rotated ? 'revoked' : 'unknown',
+  });
+});

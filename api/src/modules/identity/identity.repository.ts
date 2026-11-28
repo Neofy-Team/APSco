@@ -37,6 +37,17 @@ async function runInTransaction<T>(database: Database, action: (client: PoolClie
   }
 }
 
+async function lockRefreshTokenFamily(client: PoolClient, familyId: string): Promise<void> {
+  // Serialize all refresh-family state checks and mutations with one transaction-scoped advisory lock.
+  await client.query(
+    `SELECT pg_advisory_xact_lock(
+       ('x' || substr(md5('account_refresh_tokens:' || $1::uuid::text), 1, 8))::bit(32)::int,
+       ('x' || substr(md5('account_refresh_tokens:' || $1::uuid::text), 9, 8))::bit(32)::int
+     )`,
+    [familyId],
+  );
+}
+
 @Injectable()
 export class IdentityRepository {
   constructor(private readonly database: Database) {}
@@ -70,6 +81,7 @@ export class IdentityRepository {
     refreshTtlSeconds: number;
   }): Promise<void> {
     await runInTransaction(this.database, async client => {
+      await lockRefreshTokenFamily(client, params.familyId);
       await client.query(
         `INSERT INTO account_access_tokens (token_hash, account_id, expires_at)
          VALUES ($1, $2, now() + ($3 * interval '1 second'))`,
@@ -91,6 +103,19 @@ export class IdentityRepository {
     refreshTtlSeconds: number;
   }): Promise<RotateRefreshTokenResult> {
     return runInTransaction(this.database, async client => {
+      const { rows: [tokenFamily] } = await client.query<{ familyId: string }>(
+        `SELECT family_id AS "familyId"
+         FROM account_refresh_tokens
+         WHERE token_hash = $1`,
+        [params.currentRefreshHash],
+      );
+
+      if (!tokenFamily) return { rotated: false, reason: 'unknown' };
+
+      await lockRefreshTokenFamily(client, tokenFamily.familyId);
+
+      // Recheck and update state only after acquiring the family lock so concurrent
+      // rotation and replay revocation observe committed family rows.
       const { rows: [consumed] } = await client.query<{ accountId: string; familyId: string }>(
         `UPDATE account_refresh_tokens AS rt
          SET used_at = now()
