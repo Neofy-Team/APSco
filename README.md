@@ -79,6 +79,13 @@ RETURNING expires_at;
 Send the original token as `Authorization: Bearer <token>`. Delete its `account_access_tokens`
 row to revoke it.
 
+## Identity and authentication
+
+- **Password hashing:** `POST /api/v1/auth/register` hashes customer passwords with Argon2id (`memoryCost: 65536` KiB / 64 MiB, `timeCost: 3` iterations, `parallelism: 4` lanes per RFC 9106 §7.4). Non-Argon2id hashes (such as `disabled:catalog-token-only`) are always rejected for password login while keeping existing provisioned access tokens valid unless `accounts.disabled_at` is set.
+- **Disabled accounts:** Setting `accounts.disabled_at` blocks password sign-in (`401`), active bearer access tokens (`401` on `/me` and admin routes), and refresh token rotation (`401`).
+- **Tokens and configuration:** `POST /api/v1/auth/login` and `POST /api/v1/auth/refresh` return `{ accessToken, tokenType: "Bearer", expiresIn, refreshToken }` in JSON. Access tokens are 43-character base64url strings (`ACCESS_TOKEN_TTL_SECONDS`, default `900`, range `1..31536000`). Refresh tokens are 64-character base64url strings (`REFRESH_TOKEN_TTL_SECONDS`, default `2592000`, range `1..31536000`) stored as 32-byte SHA-256 digests in `account_refresh_tokens`.
+- **Client transport and rotation:** Clients send access tokens in `Authorization: Bearer <accessToken>` and send `{ "refreshToken": "<refreshToken>" }` as JSON to `POST /api/v1/auth/refresh`. Each refresh atomically marks the presented refresh token used and issues a new access/refresh pair in the same `family_id`. Reusing an already-used refresh token immediately revokes the entire `family_id` and returns `401`.
+
 ## Deploy backend
 
 ```sh

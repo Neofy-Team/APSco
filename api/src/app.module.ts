@@ -4,6 +4,7 @@ import { validateEnvironment } from './config/environment';
 import { DatabaseModule } from './database/database.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { HealthController } from './modules/health/health.controller';
+import { IdentityModule } from './modules/identity/identity.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
 import { ProductsModule } from './modules/products/products.module';
 
@@ -11,6 +12,7 @@ import { ProductsModule } from './modules/products/products.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
     DatabaseModule,
+    IdentityModule,
     CategoriesModule,
     InventoryModule,
     ProductsModule,

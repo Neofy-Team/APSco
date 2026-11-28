@@ -1,3 +1,13 @@
+const oneYearSeconds = 31_536_000;
+
+function parsePositiveSeconds(value: unknown, fallback: number, name: string) {
+  const raw = value === undefined || value === '' ? fallback : Number(value);
+  if (!Number.isInteger(raw) || raw < 1 || raw > oneYearSeconds) {
+    throw new Error(`Invalid ${name}`);
+  }
+  return raw;
+}
+
 export function validateEnvironment(env: Record<string, unknown>) {
   const port = Number(env.PORT ?? 3001);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT');
@@ -12,8 +22,12 @@ export function validateEnvironment(env: Record<string, unknown>) {
   }
   const currency = String(env.CHECKOUT_CURRENCY ?? '');
   if (currency && !/^[A-Z]{3}$/.test(currency)) throw new Error('Invalid CHECKOUT_CURRENCY');
+  const accessTokenTtlSeconds = parsePositiveSeconds(env.ACCESS_TOKEN_TTL_SECONDS, 900, 'ACCESS_TOKEN_TTL_SECONDS');
+  const refreshTokenTtlSeconds = parsePositiveSeconds(env.REFRESH_TOKEN_TTL_SECONDS, 2_592_000, 'REFRESH_TOKEN_TTL_SECONDS');
   return {
     ...env, PORT: port, DATABASE_URL: databaseUrl, NODE_ENV: nodeEnv, CORS_ORIGINS: origins,
     CHECKOUT_CURRENCY: currency || undefined,
+    ACCESS_TOKEN_TTL_SECONDS: accessTokenTtlSeconds,
+    REFRESH_TOKEN_TTL_SECONDS: refreshTokenTtlSeconds,
   };
 }

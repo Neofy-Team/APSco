@@ -1,10 +1,23 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
-import { AccessTokens, AdminGuard } from './access-tokens';
+import { AccessTokens, AdminGuard, BearerAuthGuard } from './access-tokens';
 import { BearerChallengeFilter } from './bearer-challenge.filter';
+import { AuthController, MeController } from './identity.controller';
+import { IdentityRepository } from './identity.repository';
+import { IdentityService } from './identity.service';
+import { PasswordHasher } from './password-hasher';
 
 @Module({
-  providers: [AccessTokens, AdminGuard, { provide: APP_FILTER, useClass: BearerChallengeFilter }],
-  exports: [AccessTokens, AdminGuard],
+  controllers: [AuthController, MeController],
+  providers: [
+    AccessTokens,
+    AdminGuard,
+    BearerAuthGuard,
+    IdentityRepository,
+    IdentityService,
+    PasswordHasher,
+    { provide: APP_FILTER, useClass: BearerChallengeFilter },
+  ],
+  exports: [AccessTokens, AdminGuard, BearerAuthGuard],
 })
 export class IdentityModule {}

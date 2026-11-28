@@ -39,6 +39,17 @@ test('configuration parses allowed origins and rejects invalid environment value
   assert.throws(() => validateEnvironment({
     DATABASE_URL: 'postgresql://localhost/db', CHECKOUT_CURRENCY: 'usd',
   }), /Invalid CHECKOUT_CURRENCY/);
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl }).ACCESS_TOKEN_TTL_SECONDS, 900);
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl }).REFRESH_TOKEN_TTL_SECONDS, 2_592_000);
+  assert.equal(validateEnvironment({
+    DATABASE_URL: databaseUrl, ACCESS_TOKEN_TTL_SECONDS: '300', REFRESH_TOKEN_TTL_SECONDS: '3600',
+  }).ACCESS_TOKEN_TTL_SECONDS, 300);
+  assert.throws(() => validateEnvironment({
+    DATABASE_URL: databaseUrl, ACCESS_TOKEN_TTL_SECONDS: '0',
+  }), /Invalid ACCESS_TOKEN_TTL_SECONDS/);
+  assert.throws(() => validateEnvironment({
+    DATABASE_URL: databaseUrl, REFRESH_TOKEN_TTL_SECONDS: '31536001',
+  }), /Invalid REFRESH_TOKEN_TTL_SECONDS/);
 });
 
 test('liveness does not query PostgreSQL', () => {

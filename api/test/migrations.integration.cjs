@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const { createTestDatabase } = require('./support/postgres.cjs');
 
 const expectedTables = [
-  'account_access_tokens', 'accounts', 'cart_items', 'carts', 'categories', 'inventory', 'order_items', 'orders',
-  'payments', 'product_images', 'products', 'schema_migrations', 'shipments', 'subcategories',
+  'account_access_tokens', 'account_refresh_tokens', 'accounts', 'cart_items', 'carts', 'categories', 'inventory',
+  'order_items', 'orders', 'payments', 'product_images', 'products', 'schema_migrations', 'shipments', 'subcategories',
 ];
 
 async function tables({ pool, schema }) {
@@ -22,10 +22,20 @@ test('migration applies once, rolls back and reapplies with the legacy history k
   await Promise.all([migrate('up'), migrate('up')]);
   assert.deepEqual(await tables(database), expectedTables);
   const { rows } = await pool.query('SELECT name FROM schema_migrations ORDER BY name');
-  assert.deepEqual(rows, [{ name: '0001_commerce_schema.sql' }, { name: '0002_account_access_tokens.sql' }]);
+  assert.deepEqual(rows, [
+    { name: '0001_commerce_schema.sql' },
+    { name: '0002_account_access_tokens.sql' },
+    { name: '0003_identity_auth.sql' },
+  ]);
 
   await migrate('down');
-  assert.deepEqual(await tables(database), expectedTables.filter(table => table !== 'account_access_tokens'));
+  assert.deepEqual(await tables(database), expectedTables.filter(table => table !== 'account_refresh_tokens'));
+
+  await migrate('down');
+  assert.deepEqual(
+    await tables(database),
+    expectedTables.filter(table => table !== 'account_refresh_tokens' && table !== 'account_access_tokens'),
+  );
 
   await migrate('down');
   assert.deepEqual(await tables(database), ['schema_migrations']);
@@ -39,11 +49,17 @@ test('migration rollback failure preserves all tables and history', async t => {
   const { pool, migrate } = database;
   await migrate('up');
   await migrate('down');
+  await migrate('down');
   await pool.query('CREATE TABLE rollback_blocker (account_id uuid REFERENCES accounts (id))');
 
   await assert.rejects(migrate('down'), /cannot drop table accounts/);
-  assert.deepEqual(await tables(database), [...expectedTables.filter(table => table !== 'account_access_tokens'),
-    'rollback_blocker'].sort());
+  assert.deepEqual(
+    await tables(database),
+    [
+      ...expectedTables.filter(table => table !== 'account_refresh_tokens' && table !== 'account_access_tokens'),
+      'rollback_blocker',
+    ].sort(),
+  );
   assert.equal((await pool.query('SELECT * FROM schema_migrations')).rowCount, 1);
 });
 
