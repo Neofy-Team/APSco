@@ -383,6 +383,7 @@ paths:
       tags:
         - Identity
       summary: Register a customer
+      description: Creates a customer account using an Argon2id password hash (64 MiB, 3 iterations, 4 lanes).
       operationId: registerCustomer
       requestBody:
         required: true
@@ -401,11 +402,22 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '409':
           $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/AuthServiceBusy'
   /api/v1/auth/login:
     post:
       tags:
         - Identity
       summary: Sign in
+      description: >-
+        Verifies email (case-insensitive) and password and issues an opaque 43-character base64url access
+        token (default 900s via ACCESS_TOKEN_TTL_SECONDS) alongside a single-use refresh token (default
+        2592000s via REFRESH_TOKEN_TTL_SECONDS) in the JSON body. Disabled accounts return 401 with a
+        Bearer challenge.
       operationId: login
       requestBody:
         required: true
@@ -424,6 +436,44 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/AuthServiceBusy'
+  /api/v1/auth/refresh:
+    post:
+      tags:
+        - Identity
+      summary: Refresh an access token
+      description: >-
+        Accepts a JSON refreshToken credential, atomically rotates the single-use refresh token, and
+        returns a new access/refresh token pair. Unknown, expired, revoked, disabled-account, or
+        already-used refresh tokens return 401 with a Bearer challenge. Reusing a rotated refresh token
+        revokes the entire refresh token family.
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequest'
+      responses:
+        '200':
+          description: Token pair rotated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /api/v1/me:
     get:
       tags:
@@ -1102,9 +1152,11 @@ components:
         - accessToken
         - tokenType
         - expiresIn
+        - refreshToken
       properties:
         accessToken:
           type: string
+          description: 43-character base64url opaque bearer access token.
         tokenType:
           type: string
           enum:
@@ -1112,7 +1164,21 @@ components:
         expiresIn:
           type: integer
           minimum: 1
-          description: Seconds until the token expires.
+          description: Seconds until the access token expires.
+        refreshToken:
+          type: string
+          description: Opaque single-use refresh token sent to POST /api/v1/auth/refresh in JSON.
+    RefreshTokenRequest:
+      type: object
+      required:
+        - refreshToken
+      additionalProperties: false
+      properties:
+        refreshToken:
+          type: string
+          minLength: 1
+          maxLength: 256
+          writeOnly: true
     Inventory:
       type: object
       required:
@@ -1509,6 +1575,30 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     Conflict:
       description: The requested change conflicts with the current resource state.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    PayloadTooLarge:
+      description: The request body exceeds the configured size limit.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    TooManyRequests:
+      description: Rate limit exceeded for this client and endpoint.
+      headers:
+        Retry-After:
+          description: Minimum whole seconds to wait before retrying.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    AuthServiceBusy:
+      description: Concurrent Argon2id password-hashing capacity is saturated.
       content:
         application/json:
           schema:

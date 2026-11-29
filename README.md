@@ -79,6 +79,20 @@ RETURNING expires_at;
 Send the original token as `Authorization: Bearer <token>`. Delete its `account_access_tokens`
 row to revoke it.
 
+## Identity and authentication
+
+- **Password hashing:** `POST /api/v1/auth/register` hashes customer passwords with Argon2id (`memoryCost: 65536` KiB / 64 MiB, `timeCost: 3` iterations, `parallelism: 4` lanes per RFC 9106 §7.4). Non-Argon2id hashes (such as `disabled:catalog-token-only`) are always rejected for password login while keeping existing provisioned access tokens valid unless `accounts.disabled_at` is set.
+- **Disabled accounts:** Setting `accounts.disabled_at` blocks password sign-in (`401`), active bearer access tokens (`401` on `/me` and admin routes), and refresh token rotation (`401`).
+- **Tokens and configuration:** `POST /api/v1/auth/login` and `POST /api/v1/auth/refresh` return `{ accessToken, tokenType: "Bearer", expiresIn, refreshToken }` in JSON. Access tokens are 43-character base64url strings (`ACCESS_TOKEN_TTL_SECONDS`, default `900`, range `1..31536000`). Refresh tokens are 64-character base64url strings (`REFRESH_TOKEN_TTL_SECONDS`, default `2592000`, range `1..31536000`) stored as 32-byte SHA-256 digests in `account_refresh_tokens`.
+- **Client transport and rotation:** Clients send access tokens in `Authorization: Bearer <accessToken>` and send `{ "refreshToken": "<refreshToken>" }` as JSON to `POST /api/v1/auth/refresh`. Each refresh atomically marks the presented refresh token used and issues a new access/refresh pair in the same `family_id`. Reusing an already-used refresh token immediately revokes the entire `family_id` and returns `401`.
+- **Rate limiting, proxy trust, and defensive caps:**
+  - `POST /api/v1/auth/register`, `/login`, and `/refresh` enforce configurable per-endpoint fixed-window rate limits (`AUTH_REGISTER_RATE_LIMIT_MAX=10`, `AUTH_LOGIN_RATE_LIMIT_MAX=10`, `AUTH_REFRESH_RATE_LIMIT_MAX=30`, each over `*_WINDOW_SECONDS=60`) and respond with HTTP `429` plus `Retry-After`.
+  - The API listens on `HOST` (default `127.0.0.1`, loopback) and `PORT` (default `3001`). `TRUST_PROXY` defaults to `false` (ignoring `X-Forwarded-For`); set it only to `loopback` or explicit proxy peer IPs/CIDRs (such as `127.0.0.1,::1` or the exact reverse-proxy subnet). Hop counts, `true`, and `/0` ranges are rejected.
+  - Forwarding requirements: when `TRUST_PROXY` is enabled, the host reverse proxy must strip or overwrite any client-supplied `X-Forwarded-For` header from the TCP connection address (`remote_addr`), and the API port must remain unreachable directly from untrusted clients (loopback bind or network/firewall isolation if `HOST` is set to a container/bridge address).
+  - Rate-limit counters use per-endpoint bounded in-memory stores (`10000` entries max per bucket, bounded O(1) expiry pruning, and active-window preservation with fail-closed `429` at capacity), matching a single-instance API topology. Scaling to multiple API instances requires replacing them with a shared store (such as Redis) or enforcing limits at the reverse proxy.
+  - `/api/v1/auth/*` enforces a tight JSON/urlencoded body size cap (`AUTH_BODY_LIMIT_BYTES`, default `4096`, rejecting larger bodies with `413`), `/api/v1/auth/*` and `/api/v1/me` send `Cache-Control: no-store`, and `PasswordHasher` bounds concurrent Argon2id calls (`ARGON2_MAX_CONCURRENCY=4`, `ARGON2_MAX_QUEUE=32`, returning `503` when saturated).
+  - **Topology note:** Deployment files under `infra/` (`compose.yaml`, `compose.production.yaml`, `.env.example`) referenced elsewhere in this README are not present in the current repository, so host reverse-proxy forwarding and network isolation must be verified in the target deployment environment.
+
 ## Deploy backend
 
 ```sh
