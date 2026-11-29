@@ -85,6 +85,11 @@ row to revoke it.
 - **Disabled accounts:** Setting `accounts.disabled_at` blocks password sign-in (`401`), active bearer access tokens (`401` on `/me` and admin routes), and refresh token rotation (`401`).
 - **Tokens and configuration:** `POST /api/v1/auth/login` and `POST /api/v1/auth/refresh` return `{ accessToken, tokenType: "Bearer", expiresIn, refreshToken }` in JSON. Access tokens are 43-character base64url strings (`ACCESS_TOKEN_TTL_SECONDS`, default `900`, range `1..31536000`). Refresh tokens are 64-character base64url strings (`REFRESH_TOKEN_TTL_SECONDS`, default `2592000`, range `1..31536000`) stored as 32-byte SHA-256 digests in `account_refresh_tokens`.
 - **Client transport and rotation:** Clients send access tokens in `Authorization: Bearer <accessToken>` and send `{ "refreshToken": "<refreshToken>" }` as JSON to `POST /api/v1/auth/refresh`. Each refresh atomically marks the presented refresh token used and issues a new access/refresh pair in the same `family_id`. Reusing an already-used refresh token immediately revokes the entire `family_id` and returns `401`.
+- **Rate limiting, proxy trust, and defensive caps:**
+  - `POST /api/v1/auth/register`, `/login`, and `/refresh` enforce configurable per-endpoint fixed-window rate limits (`AUTH_REGISTER_RATE_LIMIT_MAX=10`, `AUTH_LOGIN_RATE_LIMIT_MAX=10`, `AUTH_REFRESH_RATE_LIMIT_MAX=30`, each over `*_WINDOW_SECONDS=60`) and respond with HTTP `429` plus `Retry-After`.
+  - Client IP resolution uses Express `trust proxy` configured explicitly via `TRUST_PROXY` (default `false`, ignoring `X-Forwarded-For`; set `TRUST_PROXY=1` or `loopback` behind the single-host reverse proxy).
+  - Rate-limit counters use a bounded in-memory store (`10000` entries max), matching the single-host single-instance API topology. Scaling to multiple API instances requires replacing it with a shared store (such as Redis) or enforcing limits at the reverse proxy.
+  - `/api/v1/auth/*` enforces a tight JSON/urlencoded body size cap (`AUTH_BODY_LIMIT_BYTES`, default `4096`, rejecting larger bodies with `413`), `/api/v1/auth/*` and `/api/v1/me` send `Cache-Control: no-store`, and `PasswordHasher` bounds concurrent Argon2id calls (`ARGON2_MAX_CONCURRENCY=4`, `ARGON2_MAX_QUEUE=32`, returning `503` when saturated).
 
 ## Deploy backend
 

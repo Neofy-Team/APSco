@@ -50,6 +50,38 @@ test('configuration parses allowed origins and rejects invalid environment value
   assert.throws(() => validateEnvironment({
     DATABASE_URL: databaseUrl, REFRESH_TOKEN_TTL_SECONDS: '31536001',
   }), /Invalid REFRESH_TOKEN_TTL_SECONDS/);
+
+  const defaults = validateEnvironment({ DATABASE_URL: databaseUrl });
+  assert.equal(defaults.TRUST_PROXY, false);
+  assert.equal(defaults.AUTH_REGISTER_RATE_LIMIT_MAX, 10);
+  assert.equal(defaults.AUTH_REGISTER_RATE_LIMIT_WINDOW_SECONDS, 60);
+  assert.equal(defaults.AUTH_LOGIN_RATE_LIMIT_MAX, 10);
+  assert.equal(defaults.AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS, 60);
+  assert.equal(defaults.AUTH_REFRESH_RATE_LIMIT_MAX, 30);
+  assert.equal(defaults.AUTH_REFRESH_RATE_LIMIT_WINDOW_SECONDS, 60);
+  assert.equal(defaults.AUTH_BODY_LIMIT_BYTES, 4096);
+  assert.equal(defaults.ARGON2_MAX_CONCURRENCY, 4);
+  assert.equal(defaults.ARGON2_MAX_QUEUE, 32);
+
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: '1' }).TRUST_PROXY, 1);
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: 'loopback' }).TRUST_PROXY, 'loopback');
+  assert.deepEqual(
+    validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: '127.0.0.1, 10.0.0.0/8' }).TRUST_PROXY,
+    ['127.0.0.1', '10.0.0.0/8'],
+  );
+  for (const badProxy of ['11', '-1', 'invalid-preset', '127.0.0.1/33']) {
+    assert.throws(() => validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: badProxy }), /Invalid TRUST_PROXY/);
+  }
+  for (const [key, badValue] of [
+    ['AUTH_REGISTER_RATE_LIMIT_MAX', '0'],
+    ['AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS', '86401'],
+    ['AUTH_REFRESH_RATE_LIMIT_MAX', 'abc'],
+    ['AUTH_BODY_LIMIT_BYTES', '255'],
+    ['ARGON2_MAX_CONCURRENCY', '0'],
+    ['ARGON2_MAX_QUEUE', '-1'],
+  ]) {
+    assert.throws(() => validateEnvironment({ DATABASE_URL: databaseUrl, [key]: badValue }), new RegExp(`Invalid ${key}`));
+  }
 });
 
 test('liveness does not query PostgreSQL', () => {

@@ -30,6 +30,9 @@ test('identity HTTP endpoints support registration, login, /me, refresh rotation
     CORS_ORIGINS: origin,
     ACCESS_TOKEN_TTL_SECONDS: '300',
     REFRESH_TOKEN_TTL_SECONDS: '3600',
+    AUTH_REGISTER_RATE_LIMIT_MAX: '100',
+    AUTH_LOGIN_RATE_LIMIT_MAX: '100',
+    AUTH_REFRESH_RATE_LIMIT_MAX: '100',
   };
   for (const [key, value] of Object.entries(config)) {
     const previous = process.env[key];
@@ -263,5 +266,161 @@ test('identity HTTP endpoints support registration, login, /me, refresh rotation
     await request('POST', '/auth/login', 401, { body: { email: 'alice@example.test', password: password12 } });
     await request('GET', '/me', 401, { token: beforeDisable.accessToken });
     await request('POST', '/auth/refresh', 401, { body: { refreshToken: beforeDisable.refreshToken } });
+  });
+});
+
+async function withEnvOverrides(t, overrides) {
+  const previous = {};
+  for (const [key, value] of Object.entries(overrides)) {
+    previous[key] = process.env[key];
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
+  }
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+}
+
+test('auth routes enforce per-endpoint rate limits, proxy trust, Retry-After, no-store headers, and auth body limits', async t => {
+  const database = await createTestDatabase(t);
+  await database.migrate('up');
+  await database.seedCatalog();
+  const { pool } = database;
+
+  const adminToken = randomBytes(32).toString('base64url');
+  const { rows: [provisionedAdmin] } = await pool.query(
+    `INSERT INTO accounts (email, name, password_hash, role)
+     VALUES ('rate-admin@example.test', 'Rate Admin', 'disabled:catalog-token-only', 'admin')
+     RETURNING id`,
+  );
+  await pool.query(
+    "INSERT INTO account_access_tokens (token_hash, account_id, expires_at) VALUES ($1, $2, now() + interval '1 hour')",
+    [sha256(adminToken), provisionedAdmin.id],
+  );
+
+  const origin = 'https://shop.example.test';
+  const { createApp } = require('../dist/create-app');
+
+  await t.test('untrusted proxy ignores X-Forwarded-For and enforces 429 + Retry-After per endpoint', async subT => {
+    await withEnvOverrides(subT, {
+      DATABASE_URL: database.url,
+      CORS_ORIGINS: origin,
+      TRUST_PROXY: 'false',
+      AUTH_REGISTER_RATE_LIMIT_MAX: '2',
+      AUTH_REGISTER_RATE_LIMIT_WINDOW_SECONDS: '30',
+      AUTH_LOGIN_RATE_LIMIT_MAX: '2',
+      AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS: '30',
+      AUTH_REFRESH_RATE_LIMIT_MAX: '3',
+      AUTH_REFRESH_RATE_LIMIT_WINDOW_SECONDS: '30',
+    });
+
+    const app = await createApp();
+    subT.after(() => app.close());
+    await app.listen(0, '127.0.0.1');
+    const root = `${await app.getUrl()}/api/v1`;
+
+    const postAuth = (path, body, extraHeaders = {}) =>
+      fetch(`${root}${path}`, {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json', ...extraHeaders },
+        body: JSON.stringify(body),
+      });
+
+    // Register allows 2, blocks 3rd even with spoofed X-Forwarded-For.
+    const r1 = await postAuth('/auth/register', {});
+    assert.equal(r1.status, 400);
+    assert.equal(r1.headers.get('cache-control'), 'no-store');
+    const r2 = await postAuth('/auth/register', {});
+    assert.equal(r2.status, 400);
+    const r3 = await postAuth('/auth/register', {}, { 'X-Forwarded-For': '203.0.113.50' });
+    assert.equal(r3.status, 429);
+    assert.match(r3.headers.get('retry-after') ?? '', /^[1-9][0-9]*$/);
+    assert.match(r3.headers.get('access-control-expose-headers') ?? '', /\bRetry-After\b/);
+    assert.equal(r3.headers.get('cache-control'), 'no-store');
+
+    // Login bucket is independent and also rejects spoofing when TRUST_PROXY=false.
+    assert.equal((await postAuth('/auth/login', {})).status, 400);
+    assert.equal((await postAuth('/auth/login', {})).status, 400);
+    const l3 = await postAuth('/auth/login', {}, { 'X-Forwarded-For': '203.0.113.51' });
+    assert.equal(l3.status, 429);
+    assert.match(l3.headers.get('retry-after') ?? '', /^[1-9][0-9]*$/);
+
+    // Refresh bucket allows 3 and rejects 4th.
+    assert.equal((await postAuth('/auth/refresh', {})).status, 400);
+    assert.equal((await postAuth('/auth/refresh', {})).status, 400);
+    assert.equal((await postAuth('/auth/refresh', {})).status, 400);
+    const rf4 = await postAuth('/auth/refresh', {});
+    assert.equal(rf4.status, 429);
+    assert.match(rf4.headers.get('retry-after') ?? '', /^[1-9][0-9]*$/);
+  });
+
+  await t.test('TRUST_PROXY=1 isolates client buckets safely and AUTH_BODY_LIMIT_BYTES bounds auth payloads', async subT => {
+    await withEnvOverrides(subT, {
+      DATABASE_URL: database.url,
+      CORS_ORIGINS: origin,
+      CHECKOUT_CURRENCY: 'USD',
+      TRUST_PROXY: '1',
+      AUTH_LOGIN_RATE_LIMIT_MAX: '2',
+      AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS: '30',
+      AUTH_REGISTER_RATE_LIMIT_MAX: '10',
+      AUTH_REFRESH_RATE_LIMIT_MAX: '10',
+      AUTH_BODY_LIMIT_BYTES: '512',
+    });
+
+    const app = await createApp();
+    subT.after(() => app.close());
+    await app.listen(0, '127.0.0.1');
+    const root = `${await app.getUrl()}/api/v1`;
+
+    const postWithForwarded = (path, body, forwardedFor) =>
+      fetch(`${root}${path}`, {
+        method: 'POST',
+        headers: {
+          Origin: origin,
+          'Content-Type': 'application/json',
+          'X-Forwarded-For': forwardedFor,
+        },
+        body: JSON.stringify(body),
+      });
+
+    // Client A exhausts its 2-request bucket; adding an untrusted left-hand IP does not bypass hop-1 trust.
+    assert.equal((await postWithForwarded('/auth/login', {}, '203.0.113.10')).status, 400);
+    assert.equal((await postWithForwarded('/auth/login', {}, '203.0.113.10')).status, 400);
+    assert.equal((await postWithForwarded('/auth/login', {}, '198.51.100.99, 203.0.113.10')).status, 429);
+
+    // Distinct client B behind the same proxy still has its own bucket.
+    assert.equal((await postWithForwarded('/auth/login', {}, '203.0.113.11')).status, 400);
+
+    // Auth endpoints reject bodies > AUTH_BODY_LIMIT_BYTES (512 B) with 413 before validation/Argon2.
+    const oversizedAuth = { email: 'big@example.test', name: 'x'.repeat(600), password: 'twelve-chars' };
+    for (const path of ['/auth/register', '/auth/login', '/auth/refresh']) {
+      const res = await postWithForwarded(path, oversizedAuth, '203.0.113.20');
+      assert.equal(res.status, 413, `${path} should reject oversized auth JSON with 413`);
+      assert.equal(res.headers.get('cache-control'), 'no-store');
+    }
+
+    // Non-auth endpoints still allow larger JSON bodies up to the global 100kb limit.
+    const [{ id: subcategoryId }] = (await (await fetch(`${root}/categories/catalog-test/subcategories`)).json());
+    const catalogRes = await fetch(`${root}/products`, {
+      method: 'POST',
+      headers: {
+        Origin: origin,
+        Authorization: `Bearer ${adminToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        subcategoryId,
+        slug: `large-desc-${randomUUID().slice(0, 8)}`,
+        sku: `SKU-${randomUUID().slice(0, 8)}`,
+        name: 'Large Description Product',
+        description: 'd'.repeat(900),
+        price: { amount: 1500, currency: 'USD' },
+        imageUrls: ['https://example.test/item.png'],
+      }),
+    });
+    assert.equal(catalogRes.status, 201);
   });
 });
