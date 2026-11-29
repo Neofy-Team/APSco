@@ -44,16 +44,17 @@ export async function createApp() {
 
   app.set('trust proxy', trustProxy);
   app.use(helmet());
+  // Register CORS before auth body parsers so 413 responses remain readable by browser origins.
+  app.enableCors({
+    origin: config.get<string[]>('CORS_ORIGINS') ?? [],
+    exposedHeaders: ['WWW-Authenticate'],
+  });
   app.use('/api/v1/auth', setNoStoreHeaders);
   app.use('/api/v1/me', setNoStoreHeaders);
   app.use('/api/v1/auth', expressParsers.json({ limit: authBodyLimitBytes }));
   app.use('/api/v1/auth', expressParsers.urlencoded({ extended: true, limit: authBodyLimitBytes }));
   app.useBodyParser('json', { limit: '100kb', reviver: parseMoneyAmount });
   app.setGlobalPrefix('api/v1');
-  app.enableCors({
-    origin: config.get<string[]>('CORS_ORIGINS') ?? [],
-    exposedHeaders: ['WWW-Authenticate'],
-  });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
   return app;
 }

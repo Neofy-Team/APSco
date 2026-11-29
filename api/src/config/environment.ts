@@ -2,7 +2,6 @@ import { isIP } from 'node:net';
 
 const oneYearSeconds = 31_536_000;
 const oneDaySeconds = 86_400;
-const trustProxyPresets = new Set(['loopback', 'linklocal', 'uniquelocal']);
 
 function parseBoundedInt(value: unknown, fallback: number, min: number, max: number, name: string) {
   const raw = value === undefined || value === '' ? fallback : Number(value);
@@ -12,7 +11,7 @@ function parseBoundedInt(value: unknown, fallback: number, min: number, max: num
   return raw;
 }
 
-function isIpOrCidr(entry: string): boolean {
+function isExplicitIpOrCidr(entry: string): boolean {
   const slashIndex = entry.indexOf('/');
   if (slashIndex === -1) return isIP(entry) !== 0;
 
@@ -22,38 +21,40 @@ function isIpOrCidr(entry: string): boolean {
 
   const family = isIP(ip);
   const prefix = Number(prefixText);
-  if (family === 4) return prefix >= 0 && prefix <= 32;
-  if (family === 6) return prefix >= 0 && prefix <= 128;
+  if (prefixText !== String(prefix)) return false;
+  // Reject /0 ranges so TRUST_PROXY can never match every source address.
+  if (family === 4) return prefix >= 1 && prefix <= 32;
+  if (family === 6) return prefix >= 1 && prefix <= 128;
   return false;
 }
 
-export type TrustProxySetting = boolean | number | string | string[];
+export type TrustProxySetting = false | string | string[];
 
 function parseTrustProxy(value: unknown): TrustProxySetting {
-  if (value === undefined || value === '') return false;
-  if (typeof value === 'boolean') return value;
+  if (value === undefined || value === '' || value === false) return false;
+  if (value === true) throw new Error('Invalid TRUST_PROXY');
 
   const trimmed = String(value).trim();
   if (!trimmed || trimmed === 'false') return false;
-  if (trimmed === 'true') return true;
-  if (trustProxyPresets.has(trimmed)) return trimmed;
-
-  if (/^[0-9]+$/.test(trimmed)) {
-    const hops = Number(trimmed);
-    if (!Number.isInteger(hops) || hops < 0 || hops > 10) {
-      throw new Error('Invalid TRUST_PROXY');
-    }
-    return hops === 0 ? false : hops;
+  if (trimmed === 'true' || /^[0-9]+$/.test(trimmed)) {
+    throw new Error('Invalid TRUST_PROXY');
   }
 
   const entries = trimmed.split(',').map(entry => entry.trim()).filter(Boolean);
-  if (entries.length === 0 || !entries.every(entry => trustProxyPresets.has(entry) || isIpOrCidr(entry))) {
+  if (entries.length === 0 || !entries.every(entry => entry === 'loopback' || isExplicitIpOrCidr(entry))) {
     throw new Error('Invalid TRUST_PROXY');
   }
   return entries.length === 1 ? entries[0] : entries;
 }
 
+function parseHost(value: unknown): string {
+  const host = value === undefined || value === '' ? '127.0.0.1' : String(value).trim();
+  if (isIP(host) === 0) throw new Error('Invalid HOST');
+  return host;
+}
+
 export function validateEnvironment(env: Record<string, unknown>) {
+  const host = parseHost(env.HOST);
   const port = Number(env.PORT ?? 3001);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT');
   const databaseUrl = String(env.DATABASE_URL ?? '');
@@ -102,6 +103,7 @@ export function validateEnvironment(env: Record<string, unknown>) {
 
   return {
     ...env,
+    HOST: host,
     PORT: port,
     DATABASE_URL: databaseUrl,
     NODE_ENV: nodeEnv,

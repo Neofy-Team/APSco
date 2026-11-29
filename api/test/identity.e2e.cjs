@@ -357,12 +357,12 @@ test('auth routes enforce per-endpoint rate limits, proxy trust, Retry-After, no
     assert.match(rf4.headers.get('retry-after') ?? '', /^[1-9][0-9]*$/);
   });
 
-  await t.test('TRUST_PROXY=1 isolates client buckets safely and AUTH_BODY_LIMIT_BYTES bounds auth payloads', async subT => {
+  await t.test('explicit CIDR proxy trust isolates canonicalized clients and keeps 413 browser-readable', async subT => {
     await withEnvOverrides(subT, {
       DATABASE_URL: database.url,
       CORS_ORIGINS: origin,
       CHECKOUT_CURRENCY: 'USD',
-      TRUST_PROXY: '1',
+      TRUST_PROXY: '127.0.0.1/8',
       AUTH_LOGIN_RATE_LIMIT_MAX: '2',
       AUTH_LOGIN_RATE_LIMIT_WINDOW_SECONDS: '30',
       AUTH_REGISTER_RATE_LIMIT_MAX: '10',
@@ -386,7 +386,7 @@ test('auth routes enforce per-endpoint rate limits, proxy trust, Retry-After, no
         body: JSON.stringify(body),
       });
 
-    // Client A exhausts its 2-request bucket; adding an untrusted left-hand IP does not bypass hop-1 trust.
+    // Client A exhausts its 2-request bucket; adding an untrusted left-hand IP does not bypass explicit peer CIDR trust.
     assert.equal((await postWithForwarded('/auth/login', {}, '203.0.113.10')).status, 400);
     assert.equal((await postWithForwarded('/auth/login', {}, '203.0.113.10')).status, 400);
     assert.equal((await postWithForwarded('/auth/login', {}, '198.51.100.99, 203.0.113.10')).status, 429);
@@ -394,11 +394,17 @@ test('auth routes enforce per-endpoint rate limits, proxy trust, Retry-After, no
     // Distinct client B behind the same proxy still has its own bucket.
     assert.equal((await postWithForwarded('/auth/login', {}, '203.0.113.11')).status, 400);
 
-    // Auth endpoints reject bodies > AUTH_BODY_LIMIT_BYTES (512 B) with 413 before validation/Argon2.
+    // Equivalent IPv6 spellings canonicalize to the same client key.
+    assert.equal((await postWithForwarded('/auth/login', {}, '2001:0DB8:0000:0000:0000:0000:0000:0001')).status, 400);
+    assert.equal((await postWithForwarded('/auth/login', {}, '2001:db8::1')).status, 400);
+    assert.equal((await postWithForwarded('/auth/login', {}, '2001:0db8::0:1')).status, 429);
+
+    // Auth endpoints reject bodies > AUTH_BODY_LIMIT_BYTES (512 B) with 413 and CORS headers readable by browsers.
     const oversizedAuth = { email: 'big@example.test', name: 'x'.repeat(600), password: 'twelve-chars' };
     for (const path of ['/auth/register', '/auth/login', '/auth/refresh']) {
       const res = await postWithForwarded(path, oversizedAuth, '203.0.113.20');
       assert.equal(res.status, 413, `${path} should reject oversized auth JSON with 413`);
+      assert.equal(res.headers.get('access-control-allow-origin'), origin);
       assert.equal(res.headers.get('cache-control'), 'no-store');
     }
 

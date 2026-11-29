@@ -52,6 +52,7 @@ test('configuration parses allowed origins and rejects invalid environment value
   }), /Invalid REFRESH_TOKEN_TTL_SECONDS/);
 
   const defaults = validateEnvironment({ DATABASE_URL: databaseUrl });
+  assert.equal(defaults.HOST, '127.0.0.1');
   assert.equal(defaults.TRUST_PROXY, false);
   assert.equal(defaults.AUTH_REGISTER_RATE_LIMIT_MAX, 10);
   assert.equal(defaults.AUTH_REGISTER_RATE_LIMIT_WINDOW_SECONDS, 60);
@@ -63,13 +64,34 @@ test('configuration parses allowed origins and rejects invalid environment value
   assert.equal(defaults.ARGON2_MAX_CONCURRENCY, 4);
   assert.equal(defaults.ARGON2_MAX_QUEUE, 32);
 
-  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: '1' }).TRUST_PROXY, 1);
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, HOST: '::1' }).HOST, '::1');
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, HOST: '0.0.0.0' }).HOST, '0.0.0.0');
+  for (const badHost of ['localhost', 'example.test', '127.0.0.1:3001']) {
+    assert.throws(() => validateEnvironment({ DATABASE_URL: databaseUrl, HOST: badHost }), /Invalid HOST/);
+  }
+
   assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: 'loopback' }).TRUST_PROXY, 'loopback');
+  assert.equal(validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: '::1/128' }).TRUST_PROXY, '::1/128');
   assert.deepEqual(
     validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: '127.0.0.1, 10.0.0.0/8' }).TRUST_PROXY,
     ['127.0.0.1', '10.0.0.0/8'],
   );
-  for (const badProxy of ['11', '-1', 'invalid-preset', '127.0.0.1/33']) {
+  for (const badProxy of [
+    true,
+    'true',
+    '0',
+    '1',
+    '11',
+    '-1',
+    'linklocal',
+    'uniquelocal',
+    'invalid-preset',
+    '0.0.0.0/0',
+    '127.0.0.1/0',
+    '::/0',
+    '127.0.0.1/08',
+    '127.0.0.1/33',
+  ]) {
     assert.throws(() => validateEnvironment({ DATABASE_URL: databaseUrl, TRUST_PROXY: badProxy }), /Invalid TRUST_PROXY/);
   }
   for (const [key, badValue] of [
