@@ -1,0 +1,166 @@
+.mega-menu {
+    visibility: hidden;
+    pointer-events: none;
+    transition: top 500ms ease-out, left 500ms ease-out, right 500ms ease-out, visibility 0s linear 600ms;
+}
+
+[dir="rtl"] .mega-menu {
+    --mega-dir: -1;
+}
+
+.mega-surface {
+    opacity: 0;
+    transform: translate3d(0, -.75rem, 0);
+    clip-path: polygon(-10% -10%, -10% -10%, -25% 120%, -25% 120%);
+    transition: clip-path 450ms ease-in, opacity 300ms ease-in, transform 450ms ease-in;
+}
+
+.mega-panel {
+    display: none;
+    flex-direction: column;
+}
+
+.mega-item:first-child .mega-panel {
+    display: flex;
+}
+
+.mega-row::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    background-color: var(--accent);
+    transform: scaleY(0);
+    transition: transform 400ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.mega-row,
+.mega-row-icon {
+    transition: color 300ms ease-out, background-color 300ms ease-out, transform 400ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.mega-list:has(.mega-item:is(:hover, :has(:focus-visible))) .mega-item:first-child:not(:is(:hover, :has(:focus-visible))) .mega-panel {
+    display: none;
+}
+
+.mega-item:is(:hover, :has(:focus-visible)) .mega-panel {
+    display: flex;
+}
+
+.mega-item:first-child .mega-row,
+.mega-item:is(:hover, :has(:focus-visible)) .mega-row {
+    color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.mega-item:first-child .mega-row::before,
+.mega-item:is(:hover, :has(:focus-visible)) .mega-row::before {
+    transform: scaleY(1);
+}
+
+.mega-item:first-child .mega-row-icon,
+.mega-item:is(:hover, :has(:focus-visible)) .mega-row-icon {
+    transform: translate3d(.25rem, 0, 0);
+}
+
+.mega-list:has(.mega-item:is(:hover, :has(:focus-visible))) .mega-item:first-child:not(:is(:hover, :has(:focus-visible))) .mega-row {
+    color: var(--primary-80);
+    background-color: transparent;
+}
+
+.mega-list:has(.mega-item:is(:hover, :has(:focus-visible))) .mega-item:first-child:not(:is(:hover, :has(:focus-visible))) .mega-row::before {
+    transform: scaleY(0);
+}
+
+.mega-list:has(.mega-item:is(:hover, :has(:focus-visible))) .mega-item:first-child:not(:is(:hover, :has(:focus-visible))) .mega-row-icon {
+    transform: translate3d(0, 0, 0);
+}
+
+.categories-trigger a {
+    position: relative;
+}
+
+.categories-trigger a::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 2rem;
+    pointer-events: none;
+}
+
+header:has(.categories-trigger a:is(:hover, :focus-visible), .mega-menu:is(:hover, :has(:focus-visible))) {
+    & .categories-trigger a::after {
+        pointer-events: auto;
+    }
+
+    & .mega-menu {
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
+
+    & .mega-surface {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        clip-path: polygon(-10% -10%, 110% -10%, 110% 120%, -10% 120%);
+        transition: clip-path 900ms cubic-bezier(.16, 1, .3, 1), opacity 600ms ease-out, transform 900ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    & .mega-row {
+        animation: mega-slide 700ms cubic-bezier(.16, 1, .3, 1) both;
+        animation-delay: calc(var(--i) * 55ms + 200ms);
+    }
+
+    & .mega-link {
+        animation: mega-rise 600ms cubic-bezier(.16, 1, .3, 1) both;
+        animation-delay: calc(var(--i) * 35ms + 150ms);
+    }
+
+    & .categories-trigger a {
+        border-color: var(--accent);
+        background-color: var(--accent-shades-20);
+        color: var(--w);
+    }
+
+    & .categories-trigger svg {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes mega-slide {
+    from {
+        opacity: 0;
+        transform: translate3d(calc(var(--mega-dir, 1) * -1.25rem), 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes mega-rise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, .75rem, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mega-menu,
+    .mega-surface,
+    .mega-row,
+    .mega-row::before,
+    .mega-row-icon,
+    .mega-link {
+        transition-duration: 1ms !important;
+        animation: none !important;
+    }
+}

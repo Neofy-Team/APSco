@@ -26,10 +26,16 @@ export default function Footer() {
     ]
 
     return (
-        <div className="w-full p-5 bg-bg">
-            <div className="flex justify-between p-5 border-b-2 border-primary-60">
+        <div className="glass w-full p-4 bg-primary-10/60 md:p-5">
+            <div
+                className="grid grid-cols-2 gap-x-6 gap-y-8 p-2 border-b-2 border-primary-60
+                           md:grid-cols-3 md:pb-8 lg:flex lg:justify-between lg:p-5"
+            >
 
-                <div className="flex flex-col justify-center flex-1 pe-5 border-e-2 border-primary-60">
+                <div
+                    className="col-span-2 flex flex-col justify-center gap-y-1 md:col-span-3
+                               lg:flex-1 lg:pe-5 lg:border-e-2 lg:border-primary-60"
+                >
 
                     <div className="flex items-center gap-x-2">
                         <h1 className="font-extrabold text-d2xl">APSco</h1>
@@ -42,7 +48,7 @@ export default function Footer() {
                 {Columns.map(column => (
                     <div
                         key={column.id}
-                        className="flex justify-center flex-1 px-5 border-e-2 border-primary-60"
+                        className="flex md:justify-center lg:flex-1 lg:px-5 lg:border-e-2 lg:border-primary-60"
                     >
                         <div className="flex flex-col gap-y-1">
                             <h3 className="font-bold">{column.title}</h3>
@@ -56,7 +62,7 @@ export default function Footer() {
                     </div>
                 ))}
 
-                <div className="flex justify-center flex-1 ps-5">
+                <div className="col-span-2 flex md:col-span-1 md:justify-center lg:flex-1 lg:ps-5">
                     <div className="flex flex-col">
                         <h3 className="font-bold">Contact</h3>
 
@@ -68,10 +74,12 @@ export default function Footer() {
                 </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-y-3 md:mt-3">
                 <p className="font-bold"><span className="text-accent-shades-10">EN</span> / FA</p>
 
-                <p>APSco, All rights reserved.</p>
+                <p className="order-last w-full text-center text-ds md:order-none md:w-auto md:text-dm">
+                    APSco, All rights reserved.
+                </p>
 
                 <CircleArrowUp className="text-accent-shades-10 size-8" />
             </div>

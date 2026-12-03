@@ -7,11 +7,11 @@ import HomeProductsSection from "./components/HomeProductsSection"
 
 export default function HomePage() {
     return (
-        <main className="-mx-5">
+        <main className="flex flex-col gap-y-3 md:gap-y-4">
             <HomeHero />
-            <HomeAboutSection />
             <HomeProductsSection />
             <HomeFeaturedProduct />
+            <HomeAboutSection />
             <HomeProcessSection />
             <HomeContactSection />
         </main>

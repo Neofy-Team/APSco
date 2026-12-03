@@ -8,15 +8,15 @@ export default function HomeProductsSection() {
         <section
             id="our-products"
             aria-labelledby="home-products-title"
-            className="border-b border-primary-40 bg-bg px-5 pt-6 pb-5 text-primary
-                       bg-[radial-gradient(ellipse_at_48%_72%,#293c44,#1b2c33_78%)]
+            className="glass bg-primary-10/50 px-5 pt-6 pb-5 text-primary
+                       bg-[radial-gradient(ellipse_at_48%_72%,var(--primary-30),transparent_78%)]
                        md:px-[4.25%] lg:pe-[3.2%] lg:pt-[clamp(.65rem,1.05vw,1.35rem)]
                        lg:pb-[clamp(.5rem,.85vw,1.1rem)]"
         >
             <div className="grid gap-y-3 md:grid-cols-[1fr_auto] md:items-start">
                 <div className="md:col-start-2 md:row-start-1 md:text-end">
                     <p className="text-sm leading-tight font-bold text-accent lg:text-[clamp(.85rem,1.35vw,1.5rem)]">
-                        02 / What we do
+                        What we do
                     </p>
                     <h2
                         id="home-products-title"
