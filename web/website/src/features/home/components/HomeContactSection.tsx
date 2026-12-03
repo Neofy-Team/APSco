@@ -6,7 +6,7 @@ export default function HomeContactSection() {
         <section
             id="start-a-conversation"
             aria-labelledby="home-contact-title"
-            className="grid items-center bg-accent-shades-30 px-5 py-6 text-primary
+            className="glass grid items-center bg-accent-shades-30/85 px-5 py-6 text-primary
                        lg:grid-cols-[minmax(0,45.5fr)_minmax(0,54.5fr)] lg:px-[2.9%]
                        lg:py-[clamp(.55rem,.8vw,1.1rem)]"
         >

@@ -13,10 +13,10 @@ export default function HomeProductCard({ category }: HomeProductCardProps) {
             <div className="relative isolate flex aspect-[2.18/1] items-end justify-center">
                 <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-1 -z-10 h-[32%]
-                               bg-[radial-gradient(ellipse_at_50%_72%,#75909952_0%,#4f697333_33%,transparent_72%)]"
+                    className="absolute inset-x-0 -bottom-1 -z-10 h-[32%] opacity-30
+                               bg-[radial-gradient(ellipse_at_50%_72%,var(--accent)_0%,var(--accent-shades-20)_33%,transparent_72%)]"
                 />
-                <div className={`relative w-[94%] ${category.imageHeight}`}>
+                <div className={`relative flex-1 ${category.imageHeight}`}>
                     <Image
                         src={category.image}
                         alt={category.imageAlt}

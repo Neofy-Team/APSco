@@ -1,0 +1,28 @@
+.slider .swiper-pagination {
+    position: absolute;
+    inset-inline: 0;
+    bottom: .75rem;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.slider .swiper-pagination-bullet {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--primary) 55%, transparent);
+    cursor: pointer;
+    transition: width .3s, background-color .3s;
+}
+
+.slider .swiper-pagination-bullet-active {
+    width: 1.5rem;
+    background: var(--accent);
+}
+
+.slider .swiper-pagination-bullet:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

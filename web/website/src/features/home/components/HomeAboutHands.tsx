@@ -1,0 +1,42 @@
+"use client"
+
+import Image from "next/image"
+import { useRef } from "react"
+import useScrollProgress from "@/hooks/useScrollProgress"
+import "./HomeAboutHands.css"
+
+export default function HomeAboutHands() {
+    const stageRef = useRef<HTMLDivElement>(null)
+
+    useScrollProgress(stageRef)
+
+    return (
+        <div
+            ref={stageRef}
+            role="img"
+            aria-label="Two hands reaching toward each other"
+            className="about-hands"
+        >
+            <span aria-hidden="true" className="about-hands-aura" />
+            <Image
+                src="/images/home-about-hand-left.webp"
+                alt=""
+                width={1188}
+                height={615}
+                sizes="(min-width: 64rem) 50vw, (min-width: 48rem) 54vw, 72vw"
+                draggable={false}
+                className="about-hand about-hand-left"
+            />
+            <Image
+                src="/images/home-about-hand-right.webp"
+                alt=""
+                width={1188}
+                height={615}
+                sizes="(min-width: 64rem) 50vw, (min-width: 48rem) 54vw, 72vw"
+                draggable={false}
+                className="about-hand about-hand-right"
+            />
+            <span aria-hidden="true" className="about-hands-spark" />
+        </div>
+    )
+}

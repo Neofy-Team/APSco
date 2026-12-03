@@ -1,0 +1,92 @@
+.about-hands {
+    --p: 0;
+    --hand-w: 72;
+    --hand-near: 23.75;
+    --hand-far: 42;
+    --hand-offset: calc(var(--hand-near) + (var(--hand-far) - var(--hand-near)) * (1 - var(--p)));
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    aspect-ratio: 2.2 / 1;
+    overflow: hidden;
+    user-select: none;
+}
+
+@media (min-width: 48rem) {
+    .about-hands {
+        --hand-w: 54;
+        --hand-near: 5.75;
+        --hand-far: 22;
+        aspect-ratio: 3.1 / 1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .about-hands {
+        --hand-w: 50;
+        --hand-near: 1.75;
+        --hand-far: 17;
+        aspect-ratio: 3.4 / 1;
+    }
+}
+
+.about-hands-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 50% 44% at 50% 48%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 100%);
+    opacity: calc(.4 + var(--p) * .6);
+}
+
+.about-hand {
+    position: absolute;
+    top: 50%;
+    width: calc(var(--hand-w) * 1cqw);
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 1.25rem 1.5rem color-mix(in srgb, var(--b) 45%, transparent));
+}
+
+.about-hand-left {
+    left: 0;
+    transform: translate3d(calc(var(--hand-offset) * -1cqw), -50%, 0);
+}
+
+.about-hand-right {
+    right: 0;
+    transform: translate3d(calc(var(--hand-offset) * 1cqw), -50%, 0);
+}
+
+.about-hands-spark {
+    position: absolute;
+    top: calc(50% - var(--hand-w) * .0834cqw);
+    left: 50%;
+    width: 18cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, color-mix(in srgb, var(--accent-tints-10) 96%, transparent) 0%, color-mix(in srgb, var(--accent-tints-30) 62%, transparent) 8%, color-mix(in srgb, var(--accent) 26%, transparent) 28%, transparent 66%);
+    opacity: calc(var(--p) * var(--p) * var(--p));
+    transform: translate(-50%, -50%) scale(calc(.35 + var(--p) * .75));
+    animation: about-spark-breathe 4.8s ease-in-out infinite;
+}
+
+@keyframes about-spark-breathe {
+    0%,
+    100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.12;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-hands-spark {
+        animation: none;
+    }
+}

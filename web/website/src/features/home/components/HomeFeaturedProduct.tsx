@@ -7,13 +7,13 @@ export default function HomeFeaturedProduct() {
         <section
             id="featured-product"
             aria-labelledby="home-featured-title"
-            className="grid gap-y-5 border-b border-primary-40 bg-primary-20 px-5 py-6 text-primary
+            className="glass grid gap-y-5 bg-primary-20/55 px-5 py-6 text-primary
                        lg:grid-cols-[minmax(0,66fr)_minmax(0,34fr)] lg:gap-x-[4.8%]
                        lg:ps-[1.5%] lg:pe-[2.8%] lg:py-[clamp(.45rem,.75vw,.95rem)]"
         >
             <div className="flex flex-col lg:col-start-2 lg:row-start-1 lg:pb-[.65vw]">
                 <p className="text-sm leading-tight font-bold lg:text-end lg:text-[clamp(.85rem,1.3vw,1.4rem)]">
-                    03 / A closer look
+                    A closer look
                 </p>
                 <h2
                     id="home-featured-title"

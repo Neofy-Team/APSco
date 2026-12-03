@@ -2,25 +2,25 @@ import { Box, CircleCheck, Factory, Lightbulb } from "lucide-react"
 
 const processSteps = [
     {
-        number: "01",
+        number: "1",
         title: "Ideas & design",
         description: "Understanding needs",
         Icon: Lightbulb,
     },
     {
-        number: "02",
+        number: "2",
         title: "Manufacturing",
         description: "Bringing designs to life",
         Icon: Factory,
     },
     {
-        number: "03",
+        number: "3",
         title: "Product review",
         description: "Checking the details",
         Icon: CircleCheck,
     },
     {
-        number: "04",
+        number: "4",
         title: "Sales & supply",
         description: "Direct from the maker",
         Icon: Box,
@@ -32,13 +32,13 @@ export default function HomeProcessSection() {
         <section
             id="our-process"
             aria-labelledby="home-process-title"
-            className="grid gap-y-5 bg-[#1c2d34] px-5 py-6 text-primary
+            className="glass grid gap-y-5 bg-primary-10/60 px-5 py-6 text-primary
                        lg:grid-cols-[minmax(0,70fr)_minmax(0,30fr)] lg:gap-x-[4.2%]
                        lg:px-[2.8%] lg:py-[clamp(.55rem,.95vw,1.25rem)]"
         >
             <div className="lg:col-start-2 lg:row-start-1">
                 <p className="text-sm leading-tight font-bold text-accent lg:text-end lg:text-[clamp(.85rem,1.37vw,1.5rem)]">
-                    04 / How products come to life
+                    How products come to life
                 </p>
                 <h2
                     id="home-process-title"
