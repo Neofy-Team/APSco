@@ -1,0 +1,113 @@
+@property --header-bar {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 64px;
+}
+
+.header-shell {
+    --header-angle: 27deg;
+    --header-border: 1px;
+    --header-bar-full: 4rem;
+    --header-bar: 4rem;
+    --header-notch: 0px;
+    --header-h: calc(var(--header-bar) + var(--header-notch));
+    --header-h-full: calc(var(--header-bar-full) + var(--header-notch));
+    --tab-gap: 0.5rem;
+    --tab-top: 2px;
+    --tab-start: 0.625rem;
+    --tab-w: 0px;
+    --tab-h: calc(var(--header-notch) - var(--tab-top));
+    --tab-t: calc(var(--tab-h) / 2 * tan(var(--header-angle)));
+    --slant: calc(var(--header-notch) * tan(var(--header-angle)));
+    --notch-w: 0px;
+    --edge: calc(var(--header-border) * (1 - sin(var(--header-angle))) / cos(var(--header-angle)));
+    transition: --header-bar 500ms ease-out;
+}
+
+.header-shell[data-scrolled="true"] {
+    --header-bar: 3.25rem;
+}
+
+@media (min-width: 1024px) {
+    .header-shell {
+        --header-bar-full: 4.25rem;
+        --header-bar: 4.25rem;
+        --header-notch: 2.5rem;
+        --tab-w: 8.5rem;
+        --notch-w: calc(var(--tab-start) + 2 * var(--tab-t) + 4 * var(--tab-w) + 4 * var(--tab-gap) - var(--slant));
+    }
+}
+
+@media (min-width: 1280px) {
+    .header-shell {
+        --tab-w: 10rem;
+    }
+}
+
+.header-shell {
+    --shape-outer: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        calc(var(--notch-w) + var(--slant)) 100%,
+        var(--notch-w) calc(100% - var(--header-notch)),
+        0 calc(100% - var(--header-notch))
+    );
+    --shape-inner: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - var(--header-border)),
+        calc(var(--notch-w) + var(--slant) + var(--edge)) calc(100% - var(--header-border)),
+        calc(var(--notch-w) + var(--edge)) calc(100% - var(--header-notch) - var(--header-border)),
+        0 calc(100% - var(--header-notch) - var(--header-border))
+    );
+}
+
+[dir="rtl"] .header-shell {
+    --shape-outer: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - var(--header-notch)),
+        calc(100% - var(--notch-w)) calc(100% - var(--header-notch)),
+        calc(100% - var(--notch-w) - var(--slant)) 100%,
+        0 100%
+    );
+    --shape-inner: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - var(--header-notch) - var(--header-border)),
+        calc(100% - var(--notch-w) - var(--edge)) calc(100% - var(--header-notch) - var(--header-border)),
+        calc(100% - var(--notch-w) - var(--slant) - var(--edge)) calc(100% - var(--header-border)),
+        0 calc(100% - var(--header-border))
+    );
+}
+
+.header-edge {
+    clip-path: var(--shape-outer);
+    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.header-glass {
+    clip-path: var(--shape-inner);
+}
+
+.header-logo {
+    filter:
+        drop-shadow(0 0 1px color-mix(in srgb, var(--primary) 90%, transparent))
+        drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 45%, transparent));
+}
+
+.header-tab {
+    width: var(--tab-w);
+    height: var(--tab-h);
+}
+
+.header-tabs {
+    margin-inline-start: calc(var(--tab-start) + var(--tab-t));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-shell {
+        transition-duration: 1ms;
+    }
+}

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import type { MouseEvent, ReactNode } from "react"
 import { useLenis } from "lenis/react"
 import useScrolled from "@/hooks/useScrolled"
+import HeaderMenuIcon from "./HeaderMenuIcon"
+import "./HeaderShell.css"
 
 type HeaderShellProps = {
     children: ReactNode,
@@ -48,11 +50,18 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
         <header
             data-scrolled={scrolled}
             data-menu-open={open}
-            className="group pointer-events-none sticky top-3 z-50 h-16 md:top-5 lg:h-22"
+            className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full) md:-mx-5 md:-mt-5"
         >
             <div
-                className="glass pointer-events-auto relative isolate flex h-16 items-center justify-between bg-primary-10/60 px-5 transition-[height,margin,background-color] duration-500 ease-out group-data-[scrolled=true]:mx-2 group-data-[scrolled=true]:h-13 group-data-[scrolled=true]:bg-primary-10/80 lg:h-22 lg:group-data-[scrolled=true]:mx-6 lg:group-data-[scrolled=true]:h-15"
+                className="pointer-events-none relative isolate flex h-(--header-h) items-center justify-between px-3 md:px-5 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[var(--header-bar)_var(--header-notch)] lg:px-0"
             >
+                <span aria-hidden="true" className="header-edge pointer-events-none absolute inset-0 -z-30" />
+
+                <span
+                    aria-hidden="true"
+                    className="header-glass pointer-events-auto absolute inset-0 -z-20 bg-primary-10/60 backdrop-blur-3xl backdrop-saturate-150 transition-colors duration-500 group-data-[scrolled=true]:bg-primary-10/80"
+                />
+
                 {children}
 
                 <button
@@ -61,13 +70,14 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
                     aria-expanded={open}
                     aria-controls="mobile-menu"
                     onClick={() => setOpen(current => !current)}
-                    className="ms-3 grid size-10 shrink-0 cursor-pointer place-items-center rounded-[.2rem] border border-primary/25 bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent hover:bg-accent-shades-20 hover:text-w lg:hidden"
+                    className="circuit-obstacle circuit-target pointer-events-auto ms-3 grid h-10 w-11 shrink-0
+                               cursor-pointer place-items-center rounded-[.2rem] border border-primary/25
+                               bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent
+                               hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent
+                               group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w
+                               lg:hidden"
                 >
-                    <span aria-hidden="true" className="relative block h-3.5 w-5">
-                        <span className="absolute inset-x-0 top-0 h-0.5 rounded-full bg-current transition-[top,rotate] duration-300 group-data-[menu-open=true]:top-1.5 group-data-[menu-open=true]:rotate-45" />
-                        <span className="absolute inset-x-0 top-1.5 h-0.5 rounded-full bg-current transition-opacity duration-200 group-data-[menu-open=true]:opacity-0" />
-                        <span className="absolute inset-x-0 top-3 h-0.5 rounded-full bg-current transition-[top,rotate] duration-300 group-data-[menu-open=true]:top-1.5 group-data-[menu-open=true]:-rotate-45" />
-                    </span>
+                    <HeaderMenuIcon />
                 </button>
             </div>
 

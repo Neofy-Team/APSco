@@ -10,7 +10,7 @@ export const homeHeroSlides: HomeHeroSlideItem[] = [
         id: "products",
         image: "/images/home-hero-products.webp",
         imageAlt: "A patient monitor, a stainless-steel espresso machine and a wooden construction crane toy",
-        imageClassName: "object-contain",
+        imageClassName: "object-cover object-[50%_center] md:object-contain",
     },
     {
         id: "espresso-detail",

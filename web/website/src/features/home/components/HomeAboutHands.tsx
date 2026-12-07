@@ -14,24 +14,24 @@ export default function HomeAboutHands() {
         <div
             ref={stageRef}
             role="img"
-            aria-label="Two hands reaching toward each other"
+            aria-label="Two robotic hands reaching toward each other"
             className="about-hands"
         >
             <span aria-hidden="true" className="about-hands-aura" />
             <Image
-                src="/images/home-about-hand-left.webp"
+                src="/images/home-about-robot-hand-left.webp"
                 alt=""
-                width={1188}
-                height={615}
+                width={1602}
+                height={1073}
                 sizes="(min-width: 64rem) 50vw, (min-width: 48rem) 54vw, 72vw"
                 draggable={false}
                 className="about-hand about-hand-left"
             />
             <Image
-                src="/images/home-about-hand-right.webp"
+                src="/images/home-about-robot-hand-right.webp"
                 alt=""
-                width={1188}
-                height={615}
+                width={1602}
+                height={1073}
                 sizes="(min-width: 64rem) 50vw, (min-width: 48rem) 54vw, 72vw"
                 draggable={false}
                 className="about-hand about-hand-right"

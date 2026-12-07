@@ -144,7 +144,7 @@
 }
 
 @utility glass {
-    @apply overflow-hidden rounded-2xl border border-primary/15 backdrop-blur-xl backdrop-saturate-150;
+    @apply overflow-hidden rounded-sm border border-primary/15 backdrop-blur-3xl backdrop-saturate-150;
     box-shadow:
         inset 0 1px 0 color-mix(in srgb, var(--primary) 16%, transparent),
         0 1.5rem 3rem -1.25rem color-mix(in srgb, var(--b) 60%, transparent);
@@ -155,33 +155,33 @@
     :root {
         color-scheme: dark;
 
-        --bg: #021542;
+        --bg: #586D89;
         --b: #000;
         --w: #fff;
 
-        --primary: #E8F1FB;
-        --primary-10: #051F4F;
-        --primary-20: #0B2F6A;
-        --primary-30: #274980;
-        --primary-40: #406192;
-        --primary-50: #5A79A4;
-        --primary-60: #7691B6;
-        --primary-70: #8EA7C7;
-        --primary-80: #A8BDD7;
-        --primary-90: #BFD0E4;
-        --primary-100: #D2E0EF;
+        --primary: #EDF0F6;
+        --primary-10: #0F1720;
+        --primary-20: #1A232F;
+        --primary-30: #2E3946;
+        --primary-40: #46515F;
+        --primary-50: #5F6A79;
+        --primary-60: #798493;
+        --primary-70: #959FAE;
+        --primary-80: #AFB8C4;
+        --primary-90: #C9D0D9;
+        --primary-100: #DCE2E9;
 
-        --accent: #71BFFF;
-        --accent-tints-10: #F0F8FF;
-        --accent-tints-20: #DEEFFF;
-        --accent-tints-30: #CCE7FE;
-        --accent-tints-40: #B9DEFE;
-        --accent-tints-50: #A6D5FF;
-        --accent-tints-60: #8FCBFE;
+        --accent: #92BBE1;
+        --accent-tints-10: #F0F6FC;
+        --accent-tints-20: #E3EEFA;
+        --accent-tints-30: #D3E5F7;
+        --accent-tints-40: #C4DCF4;
+        --accent-tints-50: #B5D3F0;
+        --accent-tints-60: #A4C9EB;
 
-        --accent-shades-10: #63AFF7;
-        --accent-shades-20: #2D7CD8;
-        --accent-shades-30: #1952B6;
+        --accent-shades-10: #7DA8D0;
+        --accent-shades-20: #4B77A0;
+        --accent-shades-30: #294B69;
 
         --category: var(--accent);
         --category-tints-10: var(--accent-tints-10);
@@ -225,10 +225,10 @@
         z-index: -1;
         pointer-events: none;
         background:
-            radial-gradient(48rem 34rem at 8% 6%, color-mix(in srgb, var(--accent-shades-20) 70%, transparent), transparent 70%),
-            radial-gradient(42rem 30rem at 92% 30%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
-            radial-gradient(54rem 38rem at 24% 96%, color-mix(in srgb, var(--accent-shades-10) 90%, transparent), transparent 70%),
-            linear-gradient(165deg, var(--primary-10), var(--bg) 70%);
+            radial-gradient(48rem 34rem at 8% 6%, color-mix(in srgb, var(--accent-shades-20) 45%, transparent), transparent 70%),
+            radial-gradient(42rem 30rem at 92% 30%, color-mix(in srgb, var(--primary-60) 26%, transparent), transparent 70%),
+            radial-gradient(54rem 38rem at 24% 96%, color-mix(in srgb, var(--accent-shades-20) 40%, transparent), transparent 70%),
+            linear-gradient(165deg, var(--primary-60), var(--bg) 70%);
     }
 
     input:-webkit-autofill,
