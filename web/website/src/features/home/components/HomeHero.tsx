@@ -6,7 +6,7 @@ import "./HomeHero.css"
 export default function HomeHero() {
     return (
         <section className="glass home-hero w-full">
-            <Slider label="Featured products" className="aspect-video w-full md:aspect-[3/1]">
+            <Slider label="Featured products" className="aspect-[4/5] w-full md:aspect-[3/1]">
                 {homeHeroSlides.map((slide, index) => (
                     <Image
                         key={slide.id}

@@ -1,6 +1,6 @@
 .home-hero {
     background:
-        radial-gradient(ellipse at 40% 74%, color-mix(in srgb, var(--accent-shades-20) 55%, transparent) 0%, transparent 45%),
-        radial-gradient(ellipse at 63% 34%, color-mix(in srgb, var(--accent-shades-30) 65%, transparent) 0%, transparent 54%),
+        radial-gradient(ellipse at 40% 74%, color-mix(in srgb, var(--accent-shades-20) 40%, transparent) 0%, transparent 45%),
+        radial-gradient(ellipse at 63% 34%, color-mix(in srgb, var(--accent-shades-30) 50%, transparent) 0%, transparent 54%),
         linear-gradient(105deg, color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--primary-10) 62%, transparent) 62%, color-mix(in srgb, var(--primary-20) 55%, transparent));
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MessageCircleMore, CircleArrowUp } from 'lucide-react';
+import Image from "next/image";
+import { MessageCircleMore } from 'lucide-react';
 
 export default function Footer() {
 
@@ -74,14 +75,41 @@ export default function Footer() {
                 </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-y-3 md:mt-3">
-                <p className="font-bold"><span className="text-accent-shades-10">EN</span> / FA</p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:mt-3">
+                <p className="font-bold whitespace-nowrap md:flex-1">
+                    <span className="text-accent-shades-10">EN</span> / FA
+                </p>
 
                 <p className="order-last w-full text-center text-ds md:order-none md:w-auto md:text-dm">
                     APSco, All rights reserved.
                 </p>
 
-                <CircleArrowUp className="text-accent-shades-10 size-8" />
+                <div className="flex shrink-0 items-center justify-end gap-x-2.5 md:flex-1 md:gap-x-3.5 lg:gap-x-5">
+                    <Image
+                        src="/icons/telegram.svg"
+                        width={40}
+                        height={40}
+                        alt="telegram"
+                        className="size-7 shrink-0 transition-transform duration-300 hover:scale-110
+                                   md:size-8 lg:size-10"
+                    />
+                    <Image
+                        src="/icons/instagram.svg"
+                        width={40}
+                        height={40}
+                        alt="instagram"
+                        className="size-7 shrink-0 transition-transform duration-300 hover:scale-110
+                                   md:size-8 lg:size-10"
+                    />
+                    <Image
+                        src="/icons/whatsapp.svg"
+                        width={40}
+                        height={40}
+                        alt="whatsapp"
+                        className="size-7 shrink-0 transition-transform duration-300 hover:scale-110
+                                   md:size-8 lg:size-10"
+                    />
+                </div>
             </div>
         </div>
     )

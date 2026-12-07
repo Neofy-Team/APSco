@@ -17,8 +17,8 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
     return (
         <div
             id="mobile-menu"
-            className="mobile-menu absolute inset-x-0 top-16 pt-2
-                       group-data-[scrolled=true]:inset-x-2 group-data-[scrolled=true]:top-13 lg:hidden"
+            className="mobile-menu absolute inset-x-3 top-16 pt-2
+                       group-data-[scrolled=true]:top-13 md:inset-x-5 lg:hidden"
         >
             <div className="glass bg-primary-10/95">
                 <nav

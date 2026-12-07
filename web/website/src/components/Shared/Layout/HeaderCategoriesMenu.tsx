@@ -11,9 +11,7 @@ function formatNumber(index: number) {
 export default function HeaderCategoriesMenu() {
     return (
         <div
-            className="mega-menu absolute inset-x-0 top-22 hidden pt-2
-                       group-data-[scrolled=true]:top-15 lg:block
-                       lg:group-data-[scrolled=true]:inset-x-6"
+            className="mega-menu absolute inset-x-5 top-(--header-h) hidden pt-2 lg:block"
         >
             <div className="mega-surface glass bg-primary-10/95">
                 <div className="relative flex min-h-96">
