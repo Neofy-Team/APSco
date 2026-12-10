@@ -1,4 +1,5 @@
 import BaseButton from "@/components/Ui/BaseButton"
+import HeaderAssemblyMotion from "./HeaderAssemblyMotion"
 import HeaderCategoriesMenu from "./HeaderCategoriesMenu"
 import HeaderGeometricMotion from "./HeaderGeometricMotion"
 import HeaderMobileMenu from "./HeaderMobileMenu"
@@ -73,6 +74,8 @@ export default function Header() {
                     </li>
                 ))}
             </ul>
+
+            <HeaderAssemblyMotion />
 
             <div
                 className="pointer-events-auto flex items-center gap-x-5 font-bold max-lg:ms-auto

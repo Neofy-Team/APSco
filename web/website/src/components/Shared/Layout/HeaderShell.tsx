@@ -70,12 +70,7 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
                     aria-expanded={open}
                     aria-controls="mobile-menu"
                     onClick={() => setOpen(current => !current)}
-                    className="circuit-obstacle circuit-target pointer-events-auto ms-3 grid h-10 w-11 shrink-0
-                               cursor-pointer place-items-center rounded-[.2rem] border border-primary/25
-                               bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent
-                               hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent
-                               group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w
-                               lg:hidden"
+                    className="circuit-obstacle circuit-target pointer-events-auto ms-3 grid h-10 w-11 shrink-0 cursor-pointer place-items-center rounded-[.2rem] border border-primary/25 bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w lg:hidden"
                 >
                     <HeaderMenuIcon />
                 </button>
