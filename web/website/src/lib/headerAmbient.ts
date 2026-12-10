@@ -8,44 +8,43 @@ import {
 
 const FALLBACK_CELL = 14
 const EDGE_MARGIN = 3
-const OBSTACLE_PAD = 4
-const NOTCH_ANGLE_RAD = (27 * Math.PI) / 180
-const TAB_GAP_PX = 8
+const OBSTACLE_PAD = 5
 const DIAG_OFFSET = 100000
-const PLACEMENT_ATTEMPTS = 18
-const WALK_RETRIES = 6
-const NODE_OPACITY = 0.78
-const MID_NODE_CHANCE = 0.38
-const BRIGHT_CHANCE = 0.35
+const PLACEMENT_ATTEMPTS = 26
+const NODE_OPACITY = 0.82
+const BRIGHT_CHANCE = 0.42
+const BRANCH_CHANCE = 0.24
 
 const DESKTOP_PROFILE = {
-    drawTime: [850, 1450],
-    holdTime: [650, 1650],
-    eraseTime: [800, 1350],
-    restTime: [220, 950],
-    burstJitter: 180,
-    waveSpacing: 520,
+    baseSpeed: 135,
+    minDraw: 780,
+    maxDraw: 1750,
+    holdTime: [950, 2200] as const,
+    minErase: 720,
+    maxErase: 1550,
+    restTime: [200, 820] as const,
+    burstJitter: 200,
+    waveSpacing: 480,
     burstSize: [2, 4] as const,
     minWaves: 4,
     maxWaves: 6,
-    cellsPerWave: 70,
-    segments: [3, 6] as const,
-    runSpan: [1, 3] as const,
+    cellsPerWave: 68,
 }
 
 const COMPACT_PROFILE = {
-    drawTime: [700, 1200],
-    holdTime: [550, 1300],
-    eraseTime: [650, 1100],
-    restTime: [180, 720],
-    burstJitter: 140,
-    waveSpacing: 440,
+    baseSpeed: 120,
+    minDraw: 680,
+    maxDraw: 1350,
+    holdTime: [750, 1650] as const,
+    minErase: 620,
+    maxErase: 1200,
+    restTime: [180, 680] as const,
+    burstJitter: 150,
+    waveSpacing: 420,
     burstSize: [2, 3] as const,
     minWaves: 3,
     maxWaves: 4,
     cellsPerWave: 32,
-    segments: [3, 5] as const,
-    runSpan: [1, 2] as const,
 }
 
 const SMOOTH_IN = "cubic-bezier(.4, 0, .2, 1)"
@@ -75,17 +74,16 @@ type GridMap = {
     zones: GridCell[][]
 }
 
-type Archetype = "chamfer" | "orthogonal" | "hybrid"
-
-type StepCandidate = {
+type SegmentStep = {
     dc: number
     dr: number
     steps: number
 }
 
-type Junction = {
-    x: number
-    y: number
+type TraceBranch = {
+    path: string
+    length: number
+    end: { x: number; y: number }
     progress: number
 }
 
@@ -94,17 +92,23 @@ type Shape = {
     length: number
     start: { x: number; y: number }
     end: { x: number; y: number }
-    mid?: Junction
+    branch?: TraceBranch
     keys: number[]
     bright: boolean
 }
 
-function between([min, max]: readonly [number, number] | number[]) {
+type LengthTier = "long" | "medium" | "short"
+
+function between([min, max]: readonly [number, number]) {
     return min + Math.random() * (max - min)
 }
 
 function intBetween(min: number, max: number) {
     return min + Math.floor(Math.random() * (max - min + 1))
+}
+
+function clamp(value: number, min: number, max: number) {
+    return Math.max(min, Math.min(max, value))
 }
 
 function pick<T>(list: T[]) {
@@ -142,7 +146,7 @@ function buildGridMap(container: HTMLElement, header: Element, cell: number): Gr
     const cols = Math.floor((width - EDGE_MARGIN) / cell) + 1
     const rows = Math.floor((height - EDGE_MARGIN) / cell) + 1
 
-    if (cols < 4 || rows < 3) return null
+    if (cols < 5 || rows < 3) return null
 
     const barScope = container.parentElement ?? header
     const obstacles: Box[] = Array.from(
@@ -162,25 +166,11 @@ function buildGridMap(container: HTMLElement, header: Element, cell: number): Gr
 
     const tabsEl = barScope.querySelector<HTMLElement>(".header-tabs")
     const hasNotch = tabsEl !== null && tabsEl.offsetParent !== null
-    const isRtl = getComputedStyle(container).direction === "rtl"
     let barY = height
-    let notchHeight = 0
-    let slant = 0
-    let notchBase = 0
 
     if (hasNotch && tabsEl) {
         const tabsRect = tabsEl.getBoundingClientRect()
         barY = tabsRect.top - containerRect.top - 2
-        notchHeight = Math.max(1, height - barY)
-        slant = notchHeight * Math.tan(NOTCH_ANGLE_RAD)
-
-        if (isRtl) {
-            const tabsLeft = tabsRect.left - containerRect.left
-            notchBase = tabsLeft - TAB_GAP_PX + slant
-        } else {
-            const tabsRight = tabsRect.right - containerRect.left
-            notchBase = tabsRight + TAB_GAP_PX - slant
-        }
     }
 
     const isInsideGlass = (x: number, y: number) => {
@@ -188,16 +178,8 @@ function buildGridMap(container: HTMLElement, header: Element, cell: number): Gr
             return false
         }
 
-        if (hasNotch && y > barY - 4) {
-            const ratio = Math.max(0, Math.min(1, (y - barY) / notchHeight))
-
-            if (isRtl) {
-                const maxAllowed = notchBase - ratio * slant - EDGE_MARGIN
-                if (x > maxAllowed) return false
-            } else {
-                const minAllowed = notchBase + ratio * slant + EDGE_MARGIN
-                if (x < minAllowed) return false
-            }
+        if (hasNotch && y >= barY - 2) {
+            return false
         }
 
         return !obstacles.some((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)
@@ -205,7 +187,7 @@ function buildGridMap(container: HTMLElement, header: Element, cell: number): Gr
 
     const free: boolean[][] = Array.from({ length: rows }, () => Array<boolean>(cols).fill(false))
     const lowerRow = hasNotch ? Math.max(1, Math.floor(barY / cell)) : rows
-    const zoneBuckets: GridCell[][] = hasNotch ? [[], [], [], []] : [[], [], []]
+    const zoneBuckets: GridCell[][] = [[], [], []]
     let freeCount = 0
 
     for (let row = 0; row < rows; row++) {
@@ -219,11 +201,9 @@ function buildGridMap(container: HTMLElement, header: Element, cell: number): Gr
             free[row][col] = true
             freeCount++
 
-            if (hasNotch && row >= lowerRow) {
-                zoneBuckets[3].push({ col, row })
-            } else if (x < width * 0.34) {
+            if (x < width * 0.35) {
                 zoneBuckets[0].push({ col, row })
-            } else if (x < width * 0.68) {
+            } else if (x < width * 0.7) {
                 zoneBuckets[1].push({ col, row })
             } else {
                 zoneBuckets[2].push({ col, row })
@@ -287,179 +267,275 @@ function tryStep(
     return { target: { col, row }, keys }
 }
 
-function buildCandidateSteps(
-    archetype: Archetype,
+function pickTier(compact: boolean): LengthTier {
+    const roll = Math.random()
+
+    if (compact) {
+        if (roll < 0.25) return "long"
+        if (roll < 0.7) return "medium"
+        return "short"
+    }
+
+    if (roll < 0.42) return "long"
+    if (roll < 0.78) return "medium"
+    return "short"
+}
+
+function buildPcbRecipes(tier: LengthTier, dirX: 1 | -1, vy: 1 | -1, compact: boolean): SegmentStep[][] {
+    const invVy = (-vy) as 1 | -1
+
+    if (tier === "long") {
+        const bridgeRun = compact ? intBetween(3, 5) : intBetween(5, 9)
+        const leadRun = compact ? intBetween(1, 3) : intBetween(2, 4)
+        const tailRun = compact ? intBetween(1, 3) : intBetween(2, 4)
+        const rampA = Math.random() < 0.55 ? 2 : 1
+        const rampB = Math.random() < 0.45 ? 2 : 1
+
+        return shuffle([
+            [
+                { dc: dirX, dr: vy, steps: rampA },
+                { dc: dirX, dr: 0, steps: bridgeRun },
+                { dc: dirX, dr: invVy, steps: 1 },
+                { dc: dirX, dr: 0, steps: intBetween(1, 3) },
+                { dc: dirX, dr: invVy, steps: 1 },
+                { dc: dirX, dr: 0, steps: tailRun },
+            ],
+            [
+                { dc: dirX, dr: 0, steps: leadRun },
+                { dc: dirX, dr: vy, steps: rampA },
+                { dc: dirX, dr: 0, steps: bridgeRun },
+                { dc: dirX, dr: invVy, steps: rampB },
+                { dc: dirX, dr: 0, steps: tailRun },
+            ],
+            [
+                { dc: dirX, dr: 0, steps: intBetween(4, compact ? 6 : 9) },
+                { dc: dirX, dr: vy, steps: rampA },
+                { dc: dirX, dr: 0, steps: intBetween(3, compact ? 5 : 8) },
+            ],
+            [
+                { dc: dirX, dr: 0, steps: leadRun },
+                { dc: dirX, dr: vy, steps: 1 },
+                { dc: dirX, dr: 0, steps: bridgeRun },
+                { dc: dirX, dr: vy, steps: 1 },
+                { dc: dirX, dr: 0, steps: tailRun },
+            ],
+        ])
+    }
+
+    if (tier === "medium") {
+        const midRun = compact ? intBetween(2, 4) : intBetween(3, 6)
+        const wingA = intBetween(1, 3)
+        const wingB = intBetween(2, 4)
+        const diagLen = Math.random() < 0.4 ? 2 : 1
+
+        return shuffle([
+            [
+                { dc: dirX, dr: 0, steps: wingA },
+                { dc: dirX, dr: vy, steps: diagLen },
+                { dc: dirX, dr: 0, steps: midRun },
+                { dc: dirX, dr: invVy, steps: diagLen },
+                { dc: dirX, dr: 0, steps: wingB },
+            ],
+            [
+                { dc: dirX, dr: 0, steps: intBetween(2, 5) },
+                { dc: dirX, dr: vy, steps: diagLen },
+                { dc: dirX, dr: 0, steps: midRun },
+            ],
+            [
+                { dc: dirX, dr: vy, steps: diagLen },
+                { dc: dirX, dr: 0, steps: midRun },
+                { dc: dirX, dr: invVy, steps: 1 },
+                { dc: dirX, dr: 0, steps: wingB },
+            ],
+            [
+                { dc: 0, dr: vy, steps: intBetween(2, 3) },
+                { dc: dirX, dr: 0, steps: intBetween(3, 6) },
+            ],
+        ])
+    }
+
+    return shuffle([
+        [
+            { dc: 0, dr: vy, steps: intBetween(2, 3) },
+            { dc: dirX, dr: 0, steps: intBetween(2, 4) },
+        ],
+        [
+            { dc: dirX, dr: 0, steps: intBetween(2, 4) },
+            { dc: 0, dr: vy, steps: intBetween(2, 3) },
+        ],
+        [
+            { dc: dirX, dr: 0, steps: intBetween(2, 3) },
+            { dc: dirX, dr: vy, steps: 1 },
+            { dc: dirX, dr: 0, steps: intBetween(2, 3) },
+        ],
+    ])
+}
+
+function tryAttachBranch(
+    map: GridMap,
+    vertices: GridCell[],
+    points: { x: number; y: number }[],
+    cumulative: number[],
+    totalLength: number,
     dirX: 1 | -1,
-    prevDc: number,
-    prevDr: number,
-    lastVy: 1 | -1 | 0,
-    preferDown: boolean,
-    runSpan: readonly [number, number],
-): StepCandidate[] {
-    const baseOrder: (1 | -1)[] = preferDown
-        ? [1, -1]
-        : Math.random() < 0.5
-          ? [1, -1]
-          : [-1, 1]
-    const flippedVy = lastVy !== 0 ? (-lastVy as 1 | -1) : baseOrder[0]
-    const verticalOrder: (1 | -1)[] =
-        lastVy === 0
-            ? baseOrder
-            : preferDown && Math.random() < 0.5
-              ? [1, -1]
-              : Math.random() < 0.65
-                ? [flippedVy, -flippedVy as 1 | -1]
-                : [-flippedVy as 1 | -1, flippedVy]
-    const wasHorizontal = prevDr === 0 && prevDc !== 0
-    const candidates: { dc: number; dr: number; steps: number }[] = []
+    used: Set<number>,
+    claimed: Set<number>,
+): TraceBranch | undefined {
+    if (vertices.length < 3 || Math.random() > BRANCH_CHANCE) return undefined
 
-    if (wasHorizontal) {
-        if (archetype === "chamfer") {
-            verticalOrder.forEach((vy) => {
-                candidates.push({ dc: dirX, dr: vy, steps: Math.random() < 0.35 ? 2 : 1 })
-                candidates.push({ dc: dirX, dr: vy, steps: 1 })
-            })
-            verticalOrder.forEach((vy) => candidates.push({ dc: 0, dr: vy, steps: 1 }))
-        } else if (archetype === "orthogonal") {
-            verticalOrder.forEach((vy) => {
-                candidates.push({ dc: 0, dr: vy, steps: Math.random() < 0.3 ? 2 : 1 })
-                candidates.push({ dc: 0, dr: vy, steps: 1 })
-            })
-            verticalOrder.forEach((vy) => candidates.push({ dc: dirX, dr: vy, steps: 1 }))
-        } else {
-            verticalOrder.forEach((vy) => {
-                if (Math.random() < 0.55) {
-                    candidates.push({ dc: dirX, dr: vy, steps: intBetween(1, 2) })
-                    candidates.push({ dc: 0, dr: vy, steps: 1 })
-                } else {
-                    candidates.push({ dc: 0, dr: vy, steps: intBetween(1, 2) })
-                    candidates.push({ dc: dirX, dr: vy, steps: 1 })
-                }
-            })
-        }
-    } else {
-        const primaryLen = intBetween(runSpan[0], runSpan[1])
-        candidates.push({ dc: dirX, dr: 0, steps: primaryLen })
-        if (primaryLen > 1) candidates.push({ dc: dirX, dr: 0, steps: 1 })
+    const candidateIndices: number[] = []
+    for (let index = 1; index < vertices.length - 1; index++) {
+        const prev = vertices[index - 1]
+        const curr = vertices[index]
+        const next = vertices[index + 1]
+        const horizontalBefore = curr.row === prev.row && Math.abs(curr.col - prev.col) >= 2
+        const horizontalAfter = next.row === curr.row && Math.abs(next.col - curr.col) >= 2
 
-        if (archetype !== "orthogonal") {
-            candidates.push({ dc: dirX, dr: flippedVy, steps: 1 })
+        if (horizontalBefore || horizontalAfter) {
+            candidateIndices.push(index)
         }
     }
 
-    return candidates
+    if (candidateIndices.length === 0) return undefined
+
+    const anchorIndex = pick(candidateIndices)
+    const anchor = vertices[anchorIndex]
+    const branchDirs: (1 | -1)[] = Math.random() < 0.5 ? [-1, 1] : [1, -1]
+
+    for (const branchVy of branchDirs) {
+        const diag = tryStep(map, anchor, dirX, branchVy, 1, used, claimed)
+        if (!diag) continue
+
+        const tempUsed = new Set<number>(used)
+        diag.keys.forEach((key) => tempUsed.add(key))
+
+        const runSteps = intBetween(2, 4)
+        const flat = tryStep(map, diag.target, dirX, 0, runSteps, tempUsed, claimed)
+        if (!flat) continue
+
+        diag.keys.forEach((key) => used.add(key))
+        flat.keys.forEach((key) => used.add(key))
+
+        const p0 = points[anchorIndex]
+        const p1 = { x: diag.target.col * map.cell + 0.5, y: diag.target.row * map.cell + 0.5 }
+        const p2 = { x: flat.target.col * map.cell + 0.5, y: flat.target.row * map.cell + 0.5 }
+        const branchLength = Math.hypot(p1.x - p0.x, p1.y - p0.y) + Math.hypot(p2.x - p1.x, p2.y - p1.y)
+
+        return {
+            path: `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,
+            length: branchLength,
+            end: p2,
+            progress: cumulative[anchorIndex] / totalLength,
+        }
+    }
+
+    return undefined
 }
 
-function createZigzagShape(
+function createPcbShape(
     map: GridMap,
     zone: GridCell[],
     claimed: Set<number>,
-    segmentRange: readonly [number, number],
-    runSpan: readonly [number, number],
+    compact: boolean,
 ): Shape | null {
-    const archetypes: Archetype[] = ["chamfer", "orthogonal", "hybrid"]
+    const preferredTier = pickTier(compact)
+    const tierFallbacks: LengthTier[] =
+        preferredTier === "long"
+            ? ["long", "medium", "short"]
+            : preferredTier === "medium"
+              ? ["medium", "short"]
+              : ["short", "medium"]
 
-    for (let attempt = 0; attempt < PLACEMENT_ATTEMPTS; attempt++) {
-        const origin = pick(zone)
-        const startVKey = vertexKey(origin.col, origin.row, map.cols)
+    for (const tier of tierFallbacks) {
+        const attemptsForTier = tier === preferredTier ? PLACEMENT_ATTEMPTS : 10
 
-        if (claimed.has(startVKey)) continue
+        for (let attempt = 0; attempt < attemptsForTier; attempt++) {
+            const origin = pick(zone)
+            const startVKey = vertexKey(origin.col, origin.row, map.cols)
 
-        const archetype = pick(archetypes)
-        const edgeRatio = origin.col / Math.max(1, map.cols - 1)
-        const dirX: 1 | -1 =
-            edgeRatio < 0.2 ? 1 : edgeRatio > 0.8 ? -1 : Math.random() < 0.5 ? 1 : -1
-        const targetSegments = intBetween(segmentRange[0], segmentRange[1])
-        const minTurns = attempt < PLACEMENT_ATTEMPTS - 3 ? 2 : 1
-        const preferDown = map.lowerRow < map.rows && origin.row < map.lowerRow && Math.random() < 0.65
+            if (claimed.has(startVKey)) continue
 
-        const vertices: GridCell[] = [origin]
-        const used = new Set<number>([startVKey])
-        let prevDc = 0
-        let prevDr = 0
-        let lastVy: 1 | -1 | 0 = 0
-        let turns = 0
+            const edgeRatio = origin.col / Math.max(1, map.cols - 1)
+            const dirX: 1 | -1 =
+                edgeRatio < 0.28 ? 1 : edgeRatio > 0.72 ? -1 : Math.random() < 0.58 ? 1 : -1
+            const rowRatio = origin.row / Math.max(1, map.rows - 1)
+            const primaryVy: 1 | -1 =
+                rowRatio < 0.35 ? 1 : rowRatio > 0.65 ? -1 : Math.random() < 0.5 ? 1 : -1
 
-        for (let seg = 0; seg < targetSegments; seg++) {
-            const startHorizontal = seg === 0 ? Math.random() < 0.65 : false
-            const candidates: StepCandidate[] =
-                seg === 0 && startHorizontal
-                    ? [
-                          { dc: dirX, dr: 0, steps: intBetween(1, runSpan[1]) },
-                          { dc: dirX, dr: 0, steps: 1 },
-                      ]
-                    : buildCandidateSteps(archetype, dirX, prevDc, prevDr, lastVy, preferDown, runSpan)
+            const recipes = buildPcbRecipes(tier, dirX, primaryVy, compact)
 
-            let advanced = false
+            for (const recipe of recipes) {
+                const vertices: GridCell[] = [origin]
+                const used = new Set<number>([startVKey])
+                let valid = true
 
-            for (let retry = 0; retry < Math.min(WALK_RETRIES, candidates.length); retry++) {
-                const candidate = candidates[retry]
-                if (seg > 0 && candidate.dc === -prevDc && candidate.dr === -prevDr) continue
+                for (const segment of recipe) {
+                    const stepResult = tryStep(
+                        map,
+                        vertices[vertices.length - 1],
+                        segment.dc,
+                        segment.dr,
+                        segment.steps,
+                        used,
+                        claimed,
+                    )
 
-                const result = tryStep(
-                    map,
-                    vertices[vertices.length - 1],
-                    candidate.dc,
-                    candidate.dr,
-                    candidate.steps,
-                    used,
-                    claimed,
-                )
+                    if (!stepResult) {
+                        valid = false
+                        break
+                    }
 
-                if (!result) continue
-
-                if (seg > 0 && (candidate.dc !== prevDc || candidate.dr !== prevDr)) {
-                    turns++
+                    stepResult.keys.forEach((key) => used.add(key))
+                    vertices.push(stepResult.target)
                 }
 
-                result.keys.forEach((key) => used.add(key))
-                vertices.push(result.target)
-                prevDc = candidate.dc
-                prevDr = candidate.dr
-                if (candidate.dr !== 0) lastVy = candidate.dr > 0 ? 1 : -1
-                advanced = true
-                break
+                if (!valid || vertices.length < 3) continue
+
+                const orderedVertices = Math.random() < 0.42 ? [...vertices].reverse() : vertices
+                const orderedDirX = orderedVertices === vertices ? dirX : (-dirX as 1 | -1)
+                const points = orderedVertices.map(({ col, row }) => ({
+                    x: col * map.cell + 0.5,
+                    y: row * map.cell + 0.5,
+                }))
+
+                const cumulative: number[] = [0]
+                for (let index = 1; index < points.length; index++) {
+                    const dist = Math.hypot(
+                        points[index].x - points[index - 1].x,
+                        points[index].y - points[index - 1].y,
+                    )
+                    cumulative.push(cumulative[index - 1] + dist)
+                }
+
+                const totalLength = cumulative[cumulative.length - 1]
+                const minCells = tier === "long" ? 9 : tier === "medium" ? 5.2 : 3.2
+
+                if (totalLength < map.cell * minCells) continue
+
+                const branch =
+                    tier !== "short"
+                        ? tryAttachBranch(
+                              map,
+                              orderedVertices,
+                              points,
+                              cumulative,
+                              totalLength,
+                              orderedDirX,
+                              used,
+                              claimed,
+                          )
+                        : undefined
+
+                return {
+                    path: points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" "),
+                    length: totalLength,
+                    start: points[0],
+                    end: points[points.length - 1],
+                    branch,
+                    keys: [...used],
+                    bright: tier === "long" ? Math.random() < 0.58 : Math.random() < BRIGHT_CHANCE,
+                }
             }
-
-            if (!advanced) break
-        }
-
-        if (turns < minTurns || vertices.length < 3) continue
-
-        const points = vertices.map(({ col, row }) => ({
-            x: col * map.cell + 0.5,
-            y: row * map.cell + 0.5,
-        }))
-
-        if (Math.random() < 0.45) points.reverse()
-
-        const cumulative: number[] = [0]
-        for (let index = 1; index < points.length; index++) {
-            const dist = Math.hypot(points[index].x - points[index - 1].x, points[index].y - points[index - 1].y)
-            cumulative.push(cumulative[index - 1] + dist)
-        }
-
-        const totalLength = cumulative[cumulative.length - 1]
-        if (totalLength < map.cell * 2.2) continue
-
-        let mid: Junction | undefined
-        if (points.length >= 4 && Math.random() < MID_NODE_CHANCE) {
-            const midIndex = intBetween(1, points.length - 2)
-            mid = {
-                x: points[midIndex].x,
-                y: points[midIndex].y,
-                progress: cumulative[midIndex] / totalLength,
-            }
-        }
-
-        return {
-            path: points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" "),
-            length: totalLength,
-            start: points[0],
-            end: points[points.length - 1],
-            mid,
-            keys: [...used],
-            bright: Math.random() < BRIGHT_CHANCE,
         }
     }
 
@@ -469,7 +545,7 @@ function createZigzagShape(
 export function mountAmbient(svg: SVGSVGElement, container: HTMLElement, header: Element, compact: boolean) {
     const profile = compact ? COMPACT_PROFILE : DESKTOP_PROFILE
     const cell = parseFloat(getComputedStyle(container).getPropertyValue("--cell")) || FALLBACK_CELL
-    const map = buildGridMap(container, header, cell)
+    let map = buildGridMap(container, header, cell)
 
     if (!map) return () => {}
 
@@ -481,6 +557,7 @@ export function mountAmbient(svg: SVGSVGElement, container: HTMLElement, header:
     const claimed = new Set<number>()
     const timers = new Set<number>()
     const running = new Set<Animation>()
+    let maxHeight = map.height
     let stopped = false
 
     const later = (callback: () => void, delay: number) => {
@@ -494,19 +571,21 @@ export function mountAmbient(svg: SVGSVGElement, container: HTMLElement, header:
 
     const launchSingleTrace = (group: SVGGElement, shape: Shape, onDone: () => void) => {
         const traceLayer = createSvgElement("g")
-        const draw = between(profile.drawTime)
+        const scaledDraw = (shape.length / profile.baseSpeed) * 1000 * (0.85 + Math.random() * 0.3)
+        const draw = clamp(scaledDraw, profile.minDraw, profile.maxDraw)
         const hold = between(profile.holdTime)
-        const erase = between(profile.eraseTime)
+        const erase = clamp(draw * 0.88, profile.minErase, profile.maxErase)
         const eraseStart = draw + hold
         const eraseEnd = eraseStart + erase
         const total = eraseEnd + FADE_TIME
         const dash = shape.length + 2
+        const lineClass = shape.bright ? "circuit-line circuit-ambient-bright" : "circuit-line circuit-ambient"
 
         const line = createSvgElement("path", {
             d: shape.path,
             "stroke-dasharray": dash,
             "stroke-dashoffset": dash,
-            class: shape.bright ? "circuit-line circuit-ambient-bright" : "circuit-line circuit-ambient",
+            class: lineClass,
         })
         const startNode = createNode(shape.start)
         const endNode = createNode(shape.end)
@@ -526,22 +605,45 @@ export function mountAmbient(svg: SVGSVGElement, container: HTMLElement, header:
                 1,
             ),
             ...playNode(startNode, total, 0, eraseStart, { iterations: 1, peak: NODE_OPACITY }),
-            ...playNode(endNode, total, draw, Math.max(draw + 80, eraseEnd - FADE_TIME), {
+            ...playNode(endNode, total, draw, Math.max(draw + 90, eraseEnd - FADE_TIME), {
                 iterations: 1,
                 peak: NODE_OPACITY,
             }),
         ]
 
-        if (shape.mid) {
-            const midNode = createNode({ x: shape.mid.x, y: shape.mid.y })
-            const appearAt = draw * shape.mid.progress
-            const vanishAt = eraseStart + erase * shape.mid.progress
+        if (shape.branch) {
+            const branchDash = shape.branch.length + 2
+            const branchStart = draw * shape.branch.progress
+            const branchDuration = Math.max(240, (shape.branch.length / Math.max(1, shape.length)) * draw)
+            const branchEnd = Math.min(eraseStart - 60, branchStart + branchDuration)
+            const branchEraseStart = eraseStart + erase * shape.branch.progress
+            const branchEraseEnd = Math.min(eraseEnd, branchEraseStart + branchDuration * 0.9)
 
-            traceLayer.append(midNode)
+            const branchPath = createSvgElement("path", {
+                d: shape.branch.path,
+                "stroke-dasharray": branchDash,
+                "stroke-dashoffset": branchDash,
+                class: lineClass,
+            })
+            const branchNode = createNode(shape.branch.end)
+
+            traceLayer.append(branchPath, branchNode)
             animations.push(
-                ...playNode(midNode, total, appearAt, Math.max(appearAt + 90, vanishAt), {
+                play(
+                    branchPath,
+                    total,
+                    [
+                        { time: 0, strokeDashoffset: branchDash },
+                        { time: branchStart, strokeDashoffset: branchDash, easing: SMOOTH_IN },
+                        { time: branchEnd, strokeDashoffset: 0 },
+                        { time: branchEraseStart, strokeDashoffset: 0, easing: SMOOTH_OUT },
+                        { time: Math.max(branchEraseStart + 120, branchEraseEnd), strokeDashoffset: -branchDash },
+                    ],
+                    1,
+                ),
+                ...playNode(branchNode, total, branchEnd, Math.max(branchEnd + 90, branchEraseEnd - FADE_TIME), {
                     iterations: 1,
-                    peak: NODE_OPACITY * 0.85,
+                    peak: NODE_OPACITY * 0.92,
                 }),
             )
         }
@@ -564,15 +666,25 @@ export function mountAmbient(svg: SVGSVGElement, container: HTMLElement, header:
     const runWave = (waveGroup: SVGGElement) => {
         if (stopped) return
 
+        const freshMap = buildGridMap(container, header, cell)
+        if (freshMap && freshMap.cols === map!.cols) {
+            map = freshMap
+            if (freshMap.height > maxHeight) {
+                maxHeight = freshMap.height
+                svg.setAttribute("height", String(maxHeight))
+            }
+        }
+
+        const activeMap = map!
         waveGroup.replaceChildren()
 
         const desiredCount = intBetween(profile.burstSize[0], profile.burstSize[1])
-        const orderedZones = shuffle(map.zones)
+        const orderedZones = shuffle(activeMap.zones)
         const shapes: Shape[] = []
 
         for (let index = 0; index < desiredCount; index++) {
             const zone = orderedZones[index % orderedZones.length]
-            const shape = createZigzagShape(map, zone, claimed, profile.segments, profile.runSpan)
+            const shape = createPcbShape(activeMap, zone, claimed, compact)
 
             if (!shape) continue
 
@@ -602,7 +714,7 @@ export function mountAmbient(svg: SVGSVGElement, container: HTMLElement, header:
     }
 
     svg.setAttribute("width", String(map.width))
-    svg.setAttribute("height", String(map.height))
+    svg.setAttribute("height", String(maxHeight))
     svg.replaceChildren()
 
     Array.from({ length: waveCount }, (_, waveIndex) => {
