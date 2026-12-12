@@ -47,14 +47,12 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
     }
 
     return (
-        <header
-            data-scrolled={scrolled}
-            data-menu-open={open}
-            className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full) md:-mx-5 md:-mt-5"
+        <header data-scrolled={scrolled}
+                data-menu-open={open}
+                className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full) 
+                           md:-mx-5 md:-mt-5"
         >
-            <div
-                className="pointer-events-none relative isolate flex h-(--header-h) items-center justify-between px-3 md:px-5 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[var(--header-bar)_var(--header-notch)] lg:px-0"
-            >
+            <div className="pointer-events-none relative isolate flex h-(--header-h) items-center justify-between px-3 md:px-5 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[var(--header-bar)_var(--header-notch)] lg:px-0">
                 <span aria-hidden="true" className="header-edge pointer-events-none absolute inset-0 -z-30" />
 
                 <span
@@ -64,22 +62,20 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
 
                 {children}
 
-                <button
-                    type="button"
-                    aria-label={open ? "Close menu" : "Open menu"}
-                    aria-expanded={open}
-                    aria-controls="mobile-menu"
-                    onClick={() => setOpen(current => !current)}
-                    className="circuit-obstacle circuit-target pointer-events-auto ms-3 grid h-10 w-11 shrink-0 cursor-pointer place-items-center rounded-[.2rem] border border-primary/25 bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w lg:hidden"
+                <button type="button"
+                        aria-label={open ? "Close menu" : "Open menu"}
+                        aria-expanded={open}
+                        aria-controls="mobile-menu"
+                        onClick={() => setOpen(current => !current)}
+                        className="circuit-obstacle circuit-target pointer-events-auto ms-3 grid h-10 w-11 shrink-0 cursor-pointer place-items-center rounded-[.2rem] border border-primary/25 bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w lg:hidden"
                 >
                     <HeaderMenuIcon />
                 </button>
             </div>
 
-            <div
-                aria-hidden="true"
-                onClick={() => setOpen(false)}
-                className="pointer-events-auto invisible fixed inset-0 -z-10 bg-bg/60 opacity-0 backdrop-blur-sm transition-[opacity,visibility] duration-300 group-data-[menu-open=true]:visible group-data-[menu-open=true]:opacity-100 lg:hidden"
+            <div aria-hidden="true"
+                 onClick={() => setOpen(false)}
+                 className="pointer-events-auto invisible fixed inset-0 -z-10 bg-bg/60 opacity-0 backdrop-blur-sm transition-[opacity,visibility] duration-300 group-data-[menu-open=true]:visible group-data-[menu-open=true]:opacity-100 lg:hidden"
             />
 
             {menu}

@@ -28,18 +28,16 @@ export default function Footer() {
 
     return (
         <div className="glass w-full p-4 bg-primary-10/60 md:p-5">
-            <div
-                className="grid grid-cols-2 gap-x-6 gap-y-8 p-2 border-b-2 border-primary-60
-                           md:grid-cols-3 md:pb-8 lg:flex lg:justify-between lg:p-5"
+            <div className="grid grid-cols-2 gap-x-6 gap-y-8 p-2 border-b-2 border-primary-60
+                            md:grid-cols-3 md:pb-8 lg:flex lg:justify-between lg:p-5"
             >
 
-                <div
-                    className="col-span-2 flex flex-col justify-center gap-y-1 md:col-span-3
-                               lg:flex-1 lg:pe-5 lg:border-e-2 lg:border-primary-60"
+                <div className="col-span-2 flex flex-col justify-center gap-y-1 md:col-span-3
+                                lg:flex-1 lg:pe-5 lg:border-e-2 lg:border-primary-60"
                 >
 
                     <div className="flex items-center gap-x-2">
-                        <h1 className="font-extrabold text-d2xl">APSco</h1>
+                        <h1 className="font-extrabold text-2xl">APSco</h1>
                         <span className="w-6 h-6 rounded-[.2rem] bg-accent-shades-10" />
                     </div>
 
@@ -47,9 +45,8 @@ export default function Footer() {
                 </div>
 
                 {Columns.map(column => (
-                    <div
-                        key={column.id}
-                        className="flex md:justify-center lg:flex-1 lg:px-5 lg:border-e-2 lg:border-primary-60"
+                    <div key={column.id}
+                         className="flex md:justify-center lg:flex-1 lg:px-5 lg:border-e-2 lg:border-primary-60"
                     >
                         <div className="flex flex-col gap-y-1">
                             <h3 className="font-bold">{column.title}</h3>
@@ -80,7 +77,7 @@ export default function Footer() {
                     <span className="text-accent-shades-10">EN</span> / FA
                 </p>
 
-                <p className="order-last w-full text-center text-ds md:order-none md:w-auto md:text-dm">
+                <p className="order-last w-full text-center text-s md:order-none md:w-auto">
                     APSco, All rights reserved.
                 </p>
 

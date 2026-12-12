@@ -18,10 +18,9 @@ export default function HeaderGeometricMotion() {
     }, [])
 
     return (
-        <div
-            ref={containerRef}
-            aria-hidden="true"
-            className="header-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        <div ref={containerRef}
+             aria-hidden="true"
+             className="header-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
             <span className="header-grid-glow absolute inset-0" />
 
