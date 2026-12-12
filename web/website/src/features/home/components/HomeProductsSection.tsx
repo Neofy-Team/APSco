@@ -5,36 +5,33 @@ import HomeProductCard from "./HomeProductCard"
 
 export default function HomeProductsSection() {
     return (
-        <section
-            id="our-products"
-            aria-labelledby="home-products-title"
-            className="glass bg-primary-10/50 px-5 pt-6 pb-5 text-primary
-                       bg-[radial-gradient(ellipse_at_48%_72%,var(--primary-30),transparent_78%)]
-                       md:px-[4.25%] lg:pe-[3.2%] lg:pt-[clamp(.65rem,1.05vw,1.35rem)]
-                       lg:pb-[clamp(.5rem,.85vw,1.1rem)]"
+        <section id="our-products"
+                 aria-labelledby="home-products-title"
+                 className="glass bg-primary-10/50 px-5 pt-6 pb-5 text-primary
+                            bg-[radial-gradient(ellipse_at_48%_72%,var(--primary-30),transparent_78%)]
+                            md:px-[4.25%] lg:pe-[3.2%] lg:pt-[clamp(.65rem,1.05vw,1.35rem)]
+                            lg:pb-[clamp(.5rem,.85vw,1.1rem)]"
         >
             <div className="grid gap-y-3 md:grid-cols-[1fr_auto] md:items-start">
                 <div className="md:col-start-2 md:row-start-1 md:text-end">
-                    <p className="text-sm leading-tight font-bold text-accent lg:text-[clamp(.85rem,1.35vw,1.5rem)]">
+                    <p className="text-s leading-tight font-bold text-accent">
                         What we do
                     </p>
                     <h2
                         id="home-products-title"
-                        className="mt-0.5 text-[clamp(1.85rem,5.5vw,2.75rem)] leading-none
-                                   font-extrabold tracking-tight lg:text-[clamp(1.95rem,3.25vw,3.85rem)]"
+                        className="mt-0.5 text-3xl leading-none font-extrabold tracking-tight"
                     >
                         Our product world
                     </h2>
-                    <p className="mt-0.5 text-sm leading-tight font-bold text-accent lg:text-[clamp(.9rem,1.48vw,1.6rem)]">
+                    <p className="mt-0.5 text-s leading-tight font-bold text-accent">
                         Made by APSco
                     </p>
                 </div>
 
                 <BaseButton
                     title="All products"
-                    className="inline-flex w-fit items-center gap-1.5 text-sm font-bold
-                               underline underline-offset-6 md:col-start-1 md:row-start-1 md:mt-[.65vw]
-                               lg:text-[clamp(.9rem,1.42vw,1.5rem)]"
+                    className="inline-flex w-fit items-center gap-1.5 text-s font-bold
+                               underline underline-offset-6 md:col-start-1 md:row-start-1 md:mt-[.65vw]"
                     icon={<ArrowRight aria-hidden="true" className="size-[1.15em] rtl:rotate-180" />}
                     disabled
                 />

@@ -1,10 +1,14 @@
-import type { ReactNode } from "react"
+import type { MouseEventHandler, ReactNode } from "react"
 
-type baseButtonProps = {
+type BaseButtonProps = {
     title: string,
     className: string,
     disabled?: boolean,
     icon?: ReactNode,
+    iconPosition?: "start" | "end",
+    type?: "button" | "submit" | "reset",
+    onClick?: MouseEventHandler<HTMLButtonElement>,
+    ariaLabel?: string,
 }
 
 export default function BaseButton(
@@ -13,16 +17,22 @@ export default function BaseButton(
         className,
         disabled,
         icon,
-    }: baseButtonProps
+        iconPosition = "end",
+        type = "button",
+        onClick,
+        ariaLabel,
+    }: BaseButtonProps
 ) {
     return (
-        <button
-            type="button"
-            disabled={disabled}
-            className={`rounded-[.2rem] cursor-pointer disabled:cursor-default ${className}`}
+        <button type={type}
+                disabled={disabled}
+                onClick={onClick}
+                aria-label={ariaLabel}
+                className={`rounded-[.2rem] cursor-pointer disabled:cursor-default ${className}`}
         >
+            {iconPosition === "start" && icon}
             {title}
-            {icon}
+            {iconPosition === "end" && icon}
         </button>
     )
 }
