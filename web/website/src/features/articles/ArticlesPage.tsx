@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Search } from "lucide-react"
+import { ChevronDown, Search } from "lucide-react"
 import BaseButton from "@/components/Ui/BaseButton"
 import BaseInput from "@/components/Ui/BaseInput"
 import ArticleRow from "./components/ArticleRow"
@@ -12,6 +12,7 @@ const topics = Array.from(new Set(articles.map(article => article.topic)))
 const heading = "border-s-3 border-accent ps-3 text-xl leading-tight font-bold"
 
 export default function ArticlesPage({ page = 1 }: { page?: number }) {
+    const [expanded, setExpanded] = useState(false)
     const [query, setQuery] = useState("")
     const [topic, setTopic] = useState("")
     const [resultPage, setResultPage] = useState(1)
@@ -54,28 +55,55 @@ export default function ArticlesPage({ page = 1 }: { page?: number }) {
                     </section>
                 )}
                 <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[1fr_25%] lg:gap-14">
-                    <aside data-lenis-prevent
-                           className="sticky top-14 z-10 self-start bg-primary-10/95 px-2 py-2
-                                      lg:top-32 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-9rem)]
-                                      lg:overflow-y-auto lg:bg-transparent lg:p-0"
+                    <aside className="sticky top-14 z-10 self-start rounded-lg bg-primary-10/95
+                                      lg:top-32 lg:col-start-2 lg:row-start-1 lg:bg-transparent"
                     >
-                        <h2 className={`sr-only lg:not-sr-only ${heading}`}>Categories</h2>
-                        <div className="flex gap-2 overflow-x-auto lg:mt-4 lg:flex-col lg:gap-0 lg:divide-y lg:divide-primary/10">
-                            {["", ...topics].map(name => (
-                                <BaseButton
-                                    key={name}
-                                    title={name || "All categories"}
-                                    onClick={() => {
-                                        setTopic(name)
-                                        setResultPage(1)
-                                        document.getElementById("article-list")?.scrollIntoView()
-                                    }}
-                                    ariaLabel={`${name || "All categories"}${topic === name ? ", selected" : ""}`}
-                                    className={`flex shrink-0 items-center justify-between gap-3 px-3 py-3 text-s hover:text-accent
-                                                ${topic === name ? "bg-accent/10 font-bold text-accent" : "text-primary-90"}`}
-                                    icon={<span>{name ? articles.filter(item => item.topic === name).length : articles.length}</span>}
+                        <h2 className={`hidden lg:block ${heading}`}>Categories</h2>
+                        <h2 className="lg:hidden">
+                            <button type="button"
+                                    aria-expanded={expanded}
+                                    aria-controls="article-categories"
+                                    onClick={() => setExpanded(open => !open)}
+                                    className="flex min-h-14 w-full items-center justify-between gap-3 rounded-lg
+                                               px-4 py-3 text-start text-l font-bold focus-visible:outline-accent"
+                            >
+                                <span className="flex flex-wrap items-baseline gap-x-3">
+                                    Categories
+                                    {topic && <span className="text-s font-medium text-accent">{topic}</span>}
+                                </span>
+                                <ChevronDown
+                                    aria-hidden="true"
+                                    className={`size-5 shrink-0 text-accent motion-safe:transition-transform duration-300 ease-in-out
+                                                ${expanded ? "rotate-180" : ""}`}
                                 />
-                            ))}
+                            </button>
+                        </h2>
+                        <div id="article-categories"
+                             className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-in-out
+                                         motion-reduce:transition-none lg:visible lg:grid-rows-[1fr] lg:opacity-100
+                                         ${expanded ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}
+                        >
+                            <div data-lenis-prevent
+                                 className="flex max-h-[calc(100dvh-9rem)] min-h-0 flex-col divide-y divide-primary/10
+                                            overflow-y-auto px-2 lg:mt-4 lg:px-0"
+                            >
+                                {["", ...topics].map(name => (
+                                    <BaseButton
+                                        key={name}
+                                        title={name || "All categories"}
+                                        onClick={() => {
+                                            setExpanded(false)
+                                            setTopic(name)
+                                            setResultPage(1)
+                                            requestAnimationFrame(() => document.getElementById("article-list")?.scrollIntoView())
+                                        }}
+                                        ariaLabel={`${name || "All categories"}${topic === name ? ", selected" : ""}`}
+                                        className={`flex shrink-0 items-center justify-between gap-3 px-3 py-3 text-s hover:text-accent
+                                                    ${topic === name ? "bg-accent/10 font-bold text-accent" : "text-primary-90"}`}
+                                        icon={<span>{name ? articles.filter(item => item.topic === name).length : articles.length}</span>}
+                                    />
+                                ))}
+                            </div>
                         </div>
                     </aside>
                     <section id="article-list" className="scroll-mt-36 lg:col-start-1 lg:row-start-1">
