@@ -69,7 +69,7 @@
     pointer-events: none;
 }
 
-header:has(.categories-trigger a:is(:hover, :focus-visible), .mega-menu:is(:hover, :has(:focus-visible))) {
+header:not([data-mega-dismissed="true"]):has(.categories-trigger a:is(:hover, :focus-visible), .mega-menu:is(:hover, :has(:focus-visible))) {
     & .categories-trigger a::after {
         pointer-events: auto;
     }

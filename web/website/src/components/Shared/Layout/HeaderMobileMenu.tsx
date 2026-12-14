@@ -2,7 +2,7 @@ import type { CSSProperties } from "react"
 import Link from "next/link"
 import { ArrowRight, ChevronDown } from "lucide-react"
 import BaseButton from "@/components/Ui/BaseButton"
-import { menuCategories } from "@/lib/menuCategories"
+import { MEGA_MENU_PREVIEW_COUNT, menuCategories } from "@/lib/menuCategories"
 import "./HeaderMobileMenu.css"
 
 type HeaderMobileMenuProps = {
@@ -25,8 +25,7 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                 >
                     <ul className="flex flex-col">
                         {links.map((link, index) => (
-                            <li
-                                key={link.id}
+                            <li key={link.id}
                                 className="mobile-row border-b border-primary/10 last:border-b-0"
                                 style={{ "--i": index } as CSSProperties}
                             >
@@ -45,64 +44,71 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                                         </summary>
 
                                         <ul className="flex flex-col gap-y-1 pb-3">
-                                            {menuCategories.map((category, categoryIndex) => (
-                                                <li key={category.id}>
-                                                    <details
-                                                        name="mobile-category"
-                                                        className="group/category rounded-[.2rem]
-                                                                   transition-colors duration-300
-                                                                   open:bg-accent/10"
-                                                    >
-                                                        <summary className="mobile-summary flex cursor-pointer items-center
-                                                                            justify-between gap-x-3 px-3 py-3 font-bold
-                                                                            text-primary-80 group-open/category:text-accent"
+                                            {menuCategories.map((category, categoryIndex) => {
+                                                const previewItems = category.items.slice(0, MEGA_MENU_PREVIEW_COUNT)
+
+                                                return (
+                                                    <li key={category.id}>
+                                                        <details name="mobile-category"
+                                                                 className="group/category rounded-[.2rem]
+                                                                            transition-colors duration-300
+                                                                            open:bg-accent/10"
                                                         >
-                                                            <span className="flex items-baseline gap-x-3">
-                                                                <span className="text-xs text-accent">
-                                                                    {formatNumber(categoryIndex)}
-                                                                </span>
-                                                                {category.title}
-                                                            </span>
-
-                                                            <ChevronDown
-                                                                aria-hidden="true"
-                                                                className="size-4 transition-transform duration-300
-                                                                           group-open/category:rotate-180"
-                                                            />
-                                                        </summary>
-
-                                                        <div className="px-3 pb-3">
-                                                            <Link href={category.href}
-                                                                  className="mb-1 inline-flex items-center gap-x-1.5 text-xs
-                                                                             font-bold text-accent underline underline-offset-6"
+                                                            <summary className="mobile-summary flex cursor-pointer items-center
+                                                                                justify-between gap-x-3 px-3 py-3 font-bold
+                                                                                text-primary-80 group-open/category:text-accent"
                                                             >
-                                                                View all
-                                                                <ArrowRight aria-hidden="true" className="size-[1.15em] rtl:rotate-180" />
-                                                            </Link>
+                                                                <span className="flex items-baseline gap-x-3">
+                                                                    <span className="text-xs text-accent">
+                                                                        {formatNumber(categoryIndex)}
+                                                                    </span>
+                                                                    {category.title}
+                                                                </span>
 
-                                                            <ul className="grid gap-x-8 md:grid-cols-2">
-                                                                {category.items.map(item => (
-                                                                    <li key={item.id}>
-                                                                        <Link
-                                                                            href={item.href}
-                                                                            className="flex flex-col border-b border-primary/10
-                                                                                       py-2.5 transition-colors hover:text-accent"
-                                                                        >
-                                                                            <span className="text-m font-bold">{item.title}</span>
-                                                                            <span className="text-xs text-primary-70">{item.subtitle}</span>
-                                                                        </Link>
-                                                                    </li>
-                                                                ))}
-                                                            </ul>
-                                                        </div>
-                                                    </details>
-                                                </li>
-                                            ))}
+                                                                <ChevronDown
+                                                                    aria-hidden="true"
+                                                                    className="size-4 transition-transform duration-300
+                                                                               group-open/category:rotate-180"
+                                                                />
+                                                            </summary>
+
+                                                            <div className="px-3 pb-3">
+                                                                <ul className="grid gap-x-8 md:grid-cols-2">
+                                                                    {previewItems.map(item => (
+                                                                        <li key={item.id}>
+                                                                            <Link
+                                                                                href={item.href}
+                                                                                className="flex flex-col border-b border-primary/10
+                                                                                           py-2.5 transition-colors hover:text-accent"
+                                                                            >
+                                                                                <span className="text-m font-bold">{item.title}</span>
+                                                                                <span className="text-xs text-primary-70">{item.subtitle}</span>
+                                                                            </Link>
+                                                                        </li>
+                                                                    ))}
+                                                                </ul>
+
+                                                                <Link
+                                                                    href={category.href}
+                                                                    className="mt-3 inline-flex w-full items-center justify-center
+                                                                               gap-x-2 rounded-[.2rem] bg-accent px-4 py-2 text-xs
+                                                                               font-extrabold text-b transition-colors duration-200
+                                                                               hover:bg-accent-tints-40"
+                                                                >
+                                                                    View more
+                                                                    <ArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+                                                                </Link>
+                                                            </div>
+                                                        </details>
+                                                    </li>
+                                                )
+                                            })}
                                         </ul>
                                     </details>
                                 ) : (
-                                    <Link href={link.href}
-                                          className="block py-4 text-m font-bold transition-colors hover:text-accent"
+                                    <Link
+                                        href={link.href}
+                                        className="block py-4 text-m font-bold transition-colors hover:text-accent"
                                     >
                                         {link.title}
                                     </Link>

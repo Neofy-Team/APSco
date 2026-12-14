@@ -1,7 +1,7 @@
 import type { MouseEventHandler, ReactNode } from "react"
 
 type BaseButtonProps = {
-    title: string,
+    title?: string,
     className: string,
     disabled?: boolean,
     icon?: ReactNode,
@@ -9,6 +9,7 @@ type BaseButtonProps = {
     type?: "button" | "submit" | "reset",
     onClick?: MouseEventHandler<HTMLButtonElement>,
     ariaLabel?: string,
+    ariaPressed?: boolean,
 }
 
 export default function BaseButton(
@@ -21,6 +22,7 @@ export default function BaseButton(
         type = "button",
         onClick,
         ariaLabel,
+        ariaPressed,
     }: BaseButtonProps
 ) {
     return (
@@ -28,6 +30,7 @@ export default function BaseButton(
                 disabled={disabled}
                 onClick={onClick}
                 aria-label={ariaLabel}
+                aria-pressed={ariaPressed}
                 className={`rounded-[.2rem] cursor-pointer disabled:cursor-default ${className}`}
         >
             {iconPosition === "start" && icon}

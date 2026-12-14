@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import type { MouseEvent, ReactNode } from "react"
+import type { MouseEvent, PointerEvent, ReactNode } from "react"
 import { useLenis } from "lenis/react"
 import useScrolled from "@/hooks/useScrolled"
 import HeaderMenuIcon from "./HeaderMenuIcon"
@@ -16,6 +16,7 @@ type HeaderShellProps = {
 export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellProps) {
     const scrolled = useScrolled(24)
     const [open, setOpen] = useState(false)
+    const [megaDismissed, setMegaDismissed] = useState(false)
     const lenis = useLenis()
 
     useEffect(() => {
@@ -42,6 +43,21 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
         }
     }, [open, lenis])
 
+    const handleMegaMenuClick = (event: MouseEvent<HTMLDivElement>) => {
+        if ((event.target as HTMLElement).closest("a")) {
+            setMegaDismissed(true)
+            if (document.activeElement instanceof HTMLElement) {
+                document.activeElement.blur()
+            }
+        }
+    }
+
+    const handleHeaderPointerOver = (event: PointerEvent<HTMLElement>) => {
+        if (megaDismissed && (event.target as HTMLElement).closest(".categories-trigger")) {
+            setMegaDismissed(false)
+        }
+    }
+
     const handleMobileMenuClick = (event: MouseEvent<HTMLDivElement>) => {
         if ((event.target as HTMLElement).closest("a")) setOpen(false)
     }
@@ -49,15 +65,19 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
     return (
         <header data-scrolled={scrolled}
                 data-menu-open={open}
-                className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full) 
+                data-mega-dismissed={megaDismissed || undefined}
+                onPointerOver={handleHeaderPointerOver}
+                onPointerLeave={() => {
+                    if (megaDismissed) setMegaDismissed(false)
+                }}
+                className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full)
                            md:-mx-5 md:-mt-5"
         >
             <div className="pointer-events-none relative isolate flex h-(--header-h) items-center justify-between px-3 md:px-5 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[var(--header-bar)_var(--header-notch)] lg:px-0">
                 <span aria-hidden="true" className="header-edge pointer-events-none absolute inset-0 -z-30" />
 
-                <span
-                    aria-hidden="true"
-                    className="header-glass pointer-events-auto absolute inset-0 -z-20 bg-primary-10/60 backdrop-blur-3xl backdrop-saturate-150 transition-colors duration-500 group-data-[scrolled=true]:bg-primary-10/80"
+                <span aria-hidden="true"
+                      className="header-glass pointer-events-auto absolute inset-0 -z-20 bg-primary-10/60 backdrop-blur-3xl backdrop-saturate-150 transition-colors duration-500 group-data-[scrolled=true]:bg-primary-10/80"
                 />
 
                 {children}
@@ -78,7 +98,9 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
                  className="pointer-events-auto invisible fixed inset-0 -z-10 bg-bg/60 opacity-0 backdrop-blur-sm transition-[opacity,visibility] duration-300 group-data-[menu-open=true]:visible group-data-[menu-open=true]:opacity-100 lg:hidden"
             />
 
-            {menu}
+            <div className="contents" onClick={handleMegaMenuClick}>
+                {menu}
+            </div>
 
             <div className="contents" onClick={handleMobileMenuClick}>
                 {mobileMenu}
