@@ -1,0 +1,104 @@
+{
+    "meta": {
+        "title": "APSco — Design, Manufacturing & Direct Supply",
+        "description": "At APSco, ideas become precision-built products across medical equipment, espresso machines, learning kits, home, and workspace essentials."
+    },
+    "hero": {
+        "sliderLabel": "Featured products",
+        "slides": {
+            "products": "A patient monitor, a stainless-steel espresso machine and a wooden construction crane toy",
+            "espresso-detail": "Close-up of the controls, group head and portafilter on an espresso machine",
+            "assembly": "Hands adjusting a metal assembly with a precision screwdriver"
+        }
+    },
+    "products": {
+        "eyebrow": "What we do",
+        "title": "Our product world",
+        "madeBy": "Made by APSco",
+        "allProducts": "All products",
+        "items": {
+            "medical-products": {
+                "title": "Medical products",
+                "imageAlt": "A patient monitor displaying a green waveform"
+            },
+            "espresso-machines": {
+                "title": "Espresso machines",
+                "imageAlt": "A brushed stainless-steel espresso machine"
+            },
+            "learning-kits": {
+                "title": "Learning kits",
+                "imageAlt": "A learning kit with perforated wooden pieces and a storage case"
+            },
+            "toys": {
+                "title": "Toys",
+                "imageAlt": "A wooden construction crane toy with green blocks"
+            },
+            "home-essentials": {
+                "title": "Home essentials",
+                "imageAlt": "Ceramic vases with a leafy branch"
+            },
+            "office-equipment": {
+                "title": "Office equipment",
+                "imageAlt": "A desk lamp beside notebooks and a pencil cup"
+            }
+        }
+    },
+    "featured": {
+        "eyebrow": "A closer look",
+        "titleLine1": "Precision in every detail.",
+        "titleLine2": "A better experience.",
+        "description": "Thoughtful design and attention to detail make everyday use simpler and more enjoyable.",
+        "cta": "View product",
+        "imageAlt": "Close-up of the controls, group head and portafilter on an espresso machine",
+        "caption": "Espresso machine / Concept product"
+    },
+    "about": {
+        "eyebrow": "About us",
+        "titlePart1": "Six areas.",
+        "titlePart2": "One vision.",
+        "description": "At APSco, ideas become products for the varied needs of everyday life and business.",
+        "handsAriaLabel": "Two robotic hands reaching toward each other",
+        "highlights": {
+            "creativeThinking": {
+                "title": "Creative thinking",
+                "description": "Ideas with purpose"
+            },
+            "precisionManufacturing": {
+                "title": "Precision manufacturing",
+                "description": "Turning ideas into products"
+            },
+            "directAccess": {
+                "title": "Direct access",
+                "description": "Products from the maker"
+            }
+        }
+    },
+    "process": {
+        "eyebrow": "How products come to life",
+        "titleLine1": "From an idea",
+        "titleLine2": "to everyday life.",
+        "steps": {
+            "ideasDesign": {
+                "title": "Ideas & design",
+                "description": "Understanding needs"
+            },
+            "manufacturing": {
+                "title": "Manufacturing",
+                "description": "Bringing designs to life"
+            },
+            "productReview": {
+                "title": "Product review",
+                "description": "Checking the details"
+            },
+            "salesSupply": {
+                "title": "Sales & supply",
+                "description": "Direct from the maker"
+            }
+        }
+    },
+    "contact": {
+        "title": "Building tomorrow, together.",
+        "description": "For product enquiries and partnerships, connect with APSco.",
+        "cta": "Start a conversation"
+    }
+}

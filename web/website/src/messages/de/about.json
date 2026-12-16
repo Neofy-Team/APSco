@@ -1,0 +1,36 @@
+{
+    "meta": {
+        "title": "Über uns",
+        "description": "Erfahren Sie, wie APSco Design, Fertigung und Direktvertrieb für Lebens-, Lern- und Arbeitswelten vereint."
+    },
+    "hero": {
+        "imageAlt": "Ein Techniker nimmt eine Feinjustierung an einer Espressomaschinen-Baugruppe vor",
+        "eyebrow": "Über APSco",
+        "titleLine1": "Für den Einsatz gedacht.",
+        "titleLine2": "Gefertigt von APSco.",
+        "description": "Wir entwickeln, fertigen und liefern Produkte für die Orte, an denen Menschen leben, lernen und arbeiten.",
+        "cta": "Unsere Arbeit entdecken"
+    },
+    "approach": {
+        "eyebrow": "Unser Ansatz",
+        "title": "Was steckt hinter einer einfachen Drehung am Regler?",
+        "principles": {
+            "person": {
+                "title": "Beim Menschen beginnen",
+                "text": "Stellen Sie sich vor, Sie schäumen Milch auf und behalten dabei das Kännchen im Blick. Finden Sie den Dampfregler, ohne wegzuschauen? Solche Fragen helfen uns zu entscheiden, wohin ein Bedienelement gehört und wie es sich anfühlen muss."
+            },
+            "details": {
+                "title": "Details im Zusammenspiel denken",
+                "text": "Ein Drehregler ist nur ein Teil einer gesamten Baugruppe. Seine Form, das Spaltmaß rundherum und die Kopplung an die Mechanik bestimmen gemeinsam das Drehgefühl. Genau dort treffen Design und Fertigung aufeinander."
+            },
+            "maker": {
+                "title": "Den Hersteller greifbar halten",
+                "text": "Wir liefern unsere Produkte direkt aus. Wenn Sie ein Konstruktionsdetail, einen speziellen Einsatzzweck oder eine Partnerschaft besprechen möchten, sprechen Sie unmittelbar mit den Menschen, die das Produkt herstellen."
+            }
+        }
+    },
+    "cta": {
+        "title": "Sie planen ein Produkt oder eine Partnerschaft?",
+        "button": "Kontakt aufnehmen"
+    }
+}

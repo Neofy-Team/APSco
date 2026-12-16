@@ -6,9 +6,13 @@ export const POP_TIME = 280
 export const FADE_TIME = 220
 export const WAVE_TIME = 1800
 
-type Point = {
+export type Point = {
     x: number
     y: number
+}
+
+export function snap(value: number) {
+    return Math.round(value - 0.5) + 0.5
 }
 
 export type Frame = {

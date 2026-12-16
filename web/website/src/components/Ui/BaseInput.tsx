@@ -35,6 +35,7 @@ export default function BaseInput(
         wrapperClassName = "h-13",
         inputClassName = "",
         disabled,
+        dir,
         ...rest
     }: BaseInputProps
 ) {
@@ -43,17 +44,21 @@ export default function BaseInput(
     const messageId = `${inputId}-message`
     const resolvedPlaceholder = placeholder ?? placeHolder
     const isInvalid = Boolean(error) || hasError
+    const isForcedLtr = dir === "ltr"
+
+    const inlinePaddingClasses = isForcedLtr
+        ? `${icon ? "ltr:ps-11 rtl:pe-11" : "ltr:ps-3.5 rtl:pe-3.5"} ${endSlot ? "ltr:pe-11 rtl:ps-11" : "ltr:pe-3.5 rtl:ps-3.5"} rtl:text-right`
+        : `${icon ? "ps-11" : "ps-3.5"} ${endSlot ? "pe-11" : "pe-3.5"}`
 
     if (!label) {
         return (
             <div className={containerClassName}>
                 <div className={`relative flex items-center ${wrapperClassName}`}>
                     {icon && (
-                        <span
-                            aria-hidden="true"
-                            className={`pointer-events-none absolute start-3.5 flex items-center
-                                        transition-colors duration-200
-                                        ${isInvalid ? "text-danger" : "text-primary-70"}`}
+                        <span aria-hidden="true"
+                              className={`pointer-events-none absolute start-3.5 flex items-center
+                                          transition-colors duration-200
+                                          ${isInvalid ? "text-danger" : "text-primary-70"}`}
                         >
                             {icon}
                         </span>
@@ -61,6 +66,7 @@ export default function BaseInput(
 
                     <input id={inputId}
                            type={type}
+                           dir={dir}
                            disabled={disabled}
                            placeholder={resolvedPlaceholder}
                            aria-invalid={isInvalid || undefined}
@@ -69,15 +75,12 @@ export default function BaseInput(
                                        outline-none transition-all duration-200
                                        placeholder:text-primary-60 disabled:cursor-not-allowed
                                        disabled:opacity-50
-                                       ${align === "center"
-                                           ? "px-1 text-center"
-                                           : `${icon ? "ps-11" : "ps-3.5"} ${endSlot ? "pe-11" : "pe-3.5"}`
-                                       }
+                                       ${align === "center" ? "px-1 text-center" : inlinePaddingClasses}
                                        ${isInvalid
-                                           ? "border-danger/80 bg-danger/8 focus:border-danger focus:ring-2 focus:ring-danger/20"
+                                           ? "border-danger/80 bg-danger/10 focus:border-danger focus:ring-2 focus:ring-danger/25"
                                            : isFilled
-                                               ? "border-accent/60 bg-accent/14 hover:border-accent/80 focus:border-accent focus:bg-primary-20/70 focus:ring-2 focus:ring-accent/25"
-                                               : "border-primary/25 bg-primary-20/42 hover:border-primary/40 focus:border-accent focus:bg-primary-20/70 focus:ring-2 focus:ring-accent/25"
+                                               ? "border-accent/60 bg-accent/10 hover:border-accent/80 focus:border-accent focus:bg-primary-20/70 focus:ring-2 focus:ring-accent/25"
+                                               : "border-primary/25 bg-primary-20/50 hover:border-primary/40 focus:border-accent focus:bg-primary-20/70 focus:ring-2 focus:ring-accent/25"
                                        }
                                        ${inputClassName}`}
                            {...rest}
@@ -107,6 +110,7 @@ export default function BaseInput(
             <div className={`isolate relative flex items-center ${wrapperClassName}`}>
                 <input id={inputId}
                        type={type}
+                       dir={dir}
                        disabled={disabled}
                        placeholder={resolvedPlaceholder || " "}
                        aria-invalid={isInvalid || undefined}
@@ -116,8 +120,7 @@ export default function BaseInput(
                                    placeholder:transition-colors placeholder:duration-200
                                    focus:placeholder:text-primary-60 disabled:cursor-not-allowed
                                    disabled:opacity-50
-                                   ${icon ? "ps-11" : "ps-3.5"}
-                                   ${endSlot ? "pe-11" : "pe-3.5"}
+                                   ${inlinePaddingClasses}
                                    ${inputClassName}`}
                        {...rest}
                 />
@@ -155,11 +158,11 @@ export default function BaseInput(
 
                 <fieldset aria-hidden="true"
                           className={`pointer-events-none absolute inset-x-0 -top-[7px] bottom-0 -z-10
-                                      m-0 min-w-0 rounded-sm border bg-primary-20/42 px-2
-                                      transition-all duration-200 peer-focus:bg-primary-20/68
+                                      m-0 min-w-0 rounded-sm border bg-primary-20/50 px-2
+                                      transition-all duration-200 peer-focus:bg-primary-20/70
                                       ${isInvalid
-                                          ? "border-danger/80 peer-focus:border-danger peer-focus:ring-2 peer-focus:ring-danger/20"
-                                          : "border-primary/26 peer-hover:border-primary/42 peer-focus:border-accent peer-focus:ring-2 peer-focus:ring-accent/20"
+                                          ? "border-danger/80 peer-focus:border-danger peer-focus:ring-2 peer-focus:ring-danger/25"
+                                          : "border-primary/25 peer-hover:border-primary/40 peer-focus:border-accent peer-focus:ring-2 peer-focus:ring-accent/25"
                                       }`}
                 >
                     <legend className="h-3.5 max-w-0 overflow-hidden px-0 text-xs leading-3.5

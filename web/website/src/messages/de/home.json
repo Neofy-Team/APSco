@@ -1,0 +1,104 @@
+{
+    "meta": {
+        "title": "APSco — Entwicklung, Fertigung & Direktvertrieb",
+        "description": "Bei APSco werden Ideen zu präzise gefertigten Produkten für Medizintechnik, Espressomaschinen, Lernsets, Zuhause und Arbeitsplatz."
+    },
+    "hero": {
+        "sliderLabel": "Ausgewählte Produkte",
+        "slides": {
+            "products": "Ein Patientenmonitor, eine Espressomaschine aus Edelstahl und ein Baukran aus Holz",
+            "espresso-detail": "Nahaufnahme der Bedienelemente, der Brühgruppe und des Siebträgers einer Espressomaschine",
+            "assembly": "Hände justieren eine Metallbaugruppe mit einem Präzisionsschraubendreher"
+        }
+    },
+    "products": {
+        "eyebrow": "Was wir tun",
+        "title": "Unsere Produktwelt",
+        "madeBy": "Hergestellt von APSco",
+        "allProducts": "Alle Produkte",
+        "items": {
+            "medical-products": {
+                "title": "Medizinprodukte",
+                "imageAlt": "Ein Patientenmonitor mit grüner Vitalkurve"
+            },
+            "espresso-machines": {
+                "title": "Espressomaschinen",
+                "imageAlt": "Eine Espressomaschine aus gebürstetem Edelstahl"
+            },
+            "learning-kits": {
+                "title": "Lernsets",
+                "imageAlt": "Ein Lernset mit gelochten Holzteilen und Aufbewahrungskoffer"
+            },
+            "toys": {
+                "title": "Konstruktionsspielzeug",
+                "imageAlt": "Ein Holzbaukran mit grünen Bausteinen"
+            },
+            "home-essentials": {
+                "title": "Wohnaccessoires",
+                "imageAlt": "Keramikvasen mit einem grünen Zweig"
+            },
+            "office-equipment": {
+                "title": "Büroausstattung",
+                "imageAlt": "Eine Schreibtischlampe neben Notizbüchern und einem Stiftebecher"
+            }
+        }
+    },
+    "featured": {
+        "eyebrow": "Aus nächster Nähe",
+        "titleLine1": "Präzision in jedem Detail.",
+        "titleLine2": "Ein besseres Erlebnis.",
+        "description": "Durchdachtes Design und Sorgfalt im Detail machen den täglichen Gebrauch einfacher und angenehmer.",
+        "cta": "Produkt ansehen",
+        "imageAlt": "Nahaufnahme der Bedienelemente, der Brühgruppe und des Siebträgers einer Espressomaschine",
+        "caption": "Espressomaschine / Konzeptprodukt"
+    },
+    "about": {
+        "eyebrow": "Über uns",
+        "titlePart1": "Sechs Bereiche.",
+        "titlePart2": "Eine Vision.",
+        "description": "Bei APSco werden Ideen zu Produkten für die vielfältigen Anforderungen von Alltag und Unternehmen.",
+        "handsAriaLabel": "Zwei Roboterhände, die aufeinander zugreifen",
+        "highlights": {
+            "creativeThinking": {
+                "title": "Kreatives Denken",
+                "description": "Ideen mit klarem Zweck"
+            },
+            "precisionManufacturing": {
+                "title": "Präzisionsfertigung",
+                "description": "Ideen in Produkte verwandeln"
+            },
+            "directAccess": {
+                "title": "Direkter Bezug",
+                "description": "Produkte direkt vom Hersteller"
+            }
+        }
+    },
+    "process": {
+        "eyebrow": "Wie Produkte entstehen",
+        "titleLine1": "Von der Idee",
+        "titleLine2": "in den Alltag.",
+        "steps": {
+            "ideasDesign": {
+                "title": "Ideen & Design",
+                "description": "Bedürfnisse verstehen"
+            },
+            "manufacturing": {
+                "title": "Fertigung",
+                "description": "Entwürfe verwirklichen"
+            },
+            "productReview": {
+                "title": "Qualitätsprüfung",
+                "description": "Jedes Detail kontrollieren"
+            },
+            "salesSupply": {
+                "title": "Vertrieb & Lieferung",
+                "description": "Direkt vom Hersteller"
+            }
+        }
+    },
+    "contact": {
+        "title": "Gemeinsam an morgen bauen.",
+        "description": "Für Produktanfragen und Partnerschaften sprechen Sie direkt mit APSco.",
+        "cta": "Gespräch starten"
+    }
+}

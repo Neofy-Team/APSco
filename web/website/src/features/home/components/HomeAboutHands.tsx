@@ -2,20 +2,21 @@
 
 import Image from "next/image"
 import { useRef } from "react"
+import { useTranslations } from "next-intl"
 import useScrollProgress from "@/hooks/useScrollProgress"
 import "./HomeAboutHands.css"
 
 export default function HomeAboutHands() {
+    const t = useTranslations("home.about")
     const stageRef = useRef<HTMLDivElement>(null)
 
     useScrollProgress(stageRef)
 
     return (
-        <div
-            ref={stageRef}
-            role="img"
-            aria-label="Two robotic hands reaching toward each other"
-            className="about-hands"
+        <div ref={stageRef}
+             role="img"
+             aria-label={t("handsAriaLabel")}
+             className="about-hands"
         >
             <span aria-hidden="true" className="about-hands-aura" />
             <Image

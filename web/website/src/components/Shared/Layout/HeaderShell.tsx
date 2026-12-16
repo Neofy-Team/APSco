@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import type { MouseEvent, PointerEvent, ReactNode } from "react"
 import { useLenis } from "lenis/react"
+import { useTranslations } from "next-intl"
 import useScrolled from "@/hooks/useScrolled"
 import HeaderMenuIcon from "./HeaderMenuIcon"
 import "./HeaderShell.css"
@@ -14,6 +15,7 @@ type HeaderShellProps = {
 }
 
 export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellProps) {
+    const t = useTranslations("layout.header")
     const scrolled = useScrolled(24)
     const [open, setOpen] = useState(false)
     const [megaDismissed, setMegaDismissed] = useState(false)
@@ -70,8 +72,7 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
                 onPointerLeave={() => {
                     if (megaDismissed) setMegaDismissed(false)
                 }}
-                className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full)
-                           md:-mx-5 md:-mt-5"
+                className="header-shell group pointer-events-none sticky top-0 z-50 -mx-3 -mt-3 h-(--header-h-full) md:-mx-5 md:-mt-5"
         >
             <div className="pointer-events-none relative isolate flex h-(--header-h) items-center justify-between px-3 md:px-5 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[var(--header-bar)_var(--header-notch)] lg:px-0">
                 <span aria-hidden="true" className="header-edge pointer-events-none absolute inset-0 -z-30" />
@@ -80,17 +81,17 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
                       className="header-glass pointer-events-auto absolute inset-0 -z-20 bg-primary-10/60 backdrop-blur-3xl backdrop-saturate-150 transition-colors duration-500 group-data-[scrolled=true]:bg-primary-10/80"
                 />
 
-                {children}
-
                 <button type="button"
-                        aria-label={open ? "Close menu" : "Open menu"}
+                        aria-label={open ? t("closeMenu") : t("openMenu")}
                         aria-expanded={open}
                         aria-controls="mobile-menu"
                         onClick={() => setOpen(current => !current)}
-                        className="circuit-obstacle circuit-target pointer-events-auto ms-3 grid h-10 w-11 shrink-0 cursor-pointer place-items-center rounded-[.2rem] border border-primary/25 bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w lg:hidden"
+                        className="circuit-obstacle circuit-target pointer-events-auto me-2.5 grid h-8.5 w-9.5 shrink-0 cursor-pointer place-items-center rounded-[.2rem] border border-primary/25 bg-accent-shades-10 text-b transition-colors duration-300 hover:border-accent hover:bg-accent-shades-20 hover:text-w group-data-[menu-open=true]:border-accent group-data-[menu-open=true]:bg-accent-shades-20 group-data-[menu-open=true]:text-w md:me-3.5 md:h-9 md:w-10 lg:hidden"
                 >
                     <HeaderMenuIcon />
                 </button>
+
+                {children}
             </div>
 
             <div aria-hidden="true"

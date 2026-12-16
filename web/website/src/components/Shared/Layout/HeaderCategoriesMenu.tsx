@@ -1,20 +1,28 @@
 import type { CSSProperties } from "react"
-import Link from "next/link"
 import { ArrowRight, ChevronRight } from "lucide-react"
-import { MEGA_MENU_PREVIEW_COUNT, menuCategories } from "@/lib/menuCategories"
+import { getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
+import { MEGA_MENU_PREVIEW_COUNT } from "@/lib/menuCategories"
+import type { MenuCategory } from "@/lib/menuCategories"
 import "./HeaderCategoriesMenu.css"
+
+type HeaderCategoriesMenuProps = {
+    categories: MenuCategory[],
+}
 
 function formatNumber(index: number) {
     return String(index + 1).padStart(2, "0")
 }
 
-export default function HeaderCategoriesMenu() {
+export default async function HeaderCategoriesMenu({ categories }: HeaderCategoriesMenuProps) {
+    const t = await getTranslations("layout.header.megaMenu")
+
     return (
         <div className="mega-menu absolute inset-x-5 top-(--header-h) hidden pt-2 lg:block">
             <div className="mega-surface glass bg-primary-10/95">
                 <div className="relative flex min-h-96">
                     <ul className="mega-list w-72 shrink-0 border-e border-primary/10 py-3">
-                        {menuCategories.map((category, index) => {
+                        {categories.map((category, index) => {
                             const previewItems = category.items.slice(0, MEGA_MENU_PREVIEW_COUNT)
 
                             return (
@@ -36,7 +44,7 @@ export default function HeaderCategoriesMenu() {
                                     <div className="mega-panel absolute inset-y-0 start-72 end-0 gap-y-4 p-8">
                                         <div>
                                             <p className="text-xs font-bold text-accent">
-                                                {category.items.length} subcategories
+                                                {t("subcategoriesCount", { count: category.items.length })}
                                             </p>
                                             <h3 className="text-xl leading-tight font-extrabold">
                                                 {category.title}
@@ -70,7 +78,10 @@ export default function HeaderCategoriesMenu() {
                                                         border-primary/10 pt-3.5"
                                         >
                                             <p className="text-xs text-primary-70">
-                                                Showing {previewItems.length} of {category.items.length} subcategories
+                                                {t("showingSubcategories", {
+                                                    shown: previewItems.length,
+                                                    total: category.items.length,
+                                                })}
                                             </p>
 
                                             <Link
@@ -79,7 +90,7 @@ export default function HeaderCategoriesMenu() {
                                                            bg-accent px-4 py-2 text-xs font-extrabold text-b
                                                            transition-colors duration-200 hover:bg-accent-tints-40"
                                             >
-                                                View more
+                                                {t("viewMore")}
                                                 <ArrowRight
                                                     aria-hidden="true"
                                                     className="size-3.5 transition-transform duration-200

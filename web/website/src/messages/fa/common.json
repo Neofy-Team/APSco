@@ -1,0 +1,30 @@
+{
+    "siteName": "APSco",
+    "defaultTitle": "APSco — آینده‌نگر باش. فردا را بساز",
+    "defaultDescription": "APSco طراح، تولیدکننده و عرضه‌کننده مستقیم محصولات دقیق برای زندگی روزمره، آموزش و کسب‌وکار است.",
+    "languageSwitcher": {
+        "label": "انتخاب زبان",
+        "menuLabel": "زبان‌های موجود"
+    },
+    "breadcrumbs": {
+        "ariaLabel": "مسیر صفحه",
+        "home": "خانه",
+        "categories": "دسته‌بندی‌ها",
+        "articles": "مقالات"
+    },
+    "slider": {
+        "carousel": "اسلایدر",
+        "slide": "اسلاید",
+        "prevSlide": "اسلاید قبلی",
+        "nextSlide": "اسلاید بعدی",
+        "goToSlide": "رفتن به اسلاید {index}"
+    },
+    "notFound": {
+        "metaTitle": "صفحه یافت نشد",
+        "metaDescription": "صفحه موردنظر شما وجود ندارد یا جابه‌جا شده است.",
+        "badge": "خطای ۴۰۴",
+        "title": "صفحه موردنظر پیدا نشد",
+        "description": "صفحه‌ای که به دنبال آن هستید وجود ندارد یا آدرس آن تغییر کرده است.",
+        "backHome": "بازگشت به صفحه اصلی"
+    }
+}

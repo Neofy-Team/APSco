@@ -1,65 +1,67 @@
+import { Boxes, ChevronDown, Info, LayoutGrid, Mail } from "lucide-react"
+import { getTranslations } from "next-intl/server"
+import LanguageSwitcher from "@/components/Shared/General/LanguageSwitcher"
 import BaseButton from "@/components/Ui/BaseButton"
+import { Link } from "@/i18n/navigation"
+import { getMenuCategories } from "@/lib/menuCategories"
 import HeaderAssemblyMotion from "./HeaderAssemblyMotion"
 import HeaderCategoriesMenu from "./HeaderCategoriesMenu"
 import HeaderGeometricMotion from "./HeaderGeometricMotion"
+import HeaderLogo from "./HeaderLogo"
 import HeaderMobileMenu from "./HeaderMobileMenu"
 import HeaderShell from "./HeaderShell"
-import Image from "next/image"
-import Link from "next/link"
-import { Boxes, ChevronDown, Info, LayoutGrid, Mail } from "lucide-react"
 
-export default function Header() {
+export default async function Header() {
+    const [t, categories] = await Promise.all([
+        getTranslations("layout.header"),
+        getMenuCategories(),
+    ])
 
-    const Links = [
-        { id: 1, title: "Categories", href: "/", hasMenu: true, Icon: LayoutGrid },
-        { id: 2, title: "What we do", href: "/", Icon: Boxes },
-        { id: 3, title: "About us", href: "/about-us", Icon: Info },
-        { id: 4, title: "Contact", href: "/contact-us", Icon: Mail },
+    const links = [
+        { id: 1, title: t("nav.categories"), href: "/", hasMenu: true, Icon: LayoutGrid },
+        { id: 2, title: t("nav.whatWeDo"), href: "/#our-products", Icon: Boxes },
+        { id: 3, title: t("nav.aboutUs"), href: "/about-us", Icon: Info },
+        { id: 4, title: t("nav.contact"), href: "/contact-us", Icon: Mail },
     ]
 
     return (
-        <HeaderShell menu={<HeaderCategoriesMenu />} mobileMenu={<HeaderMobileMenu links={Links} />}>
+        <HeaderShell
+            menu={<HeaderCategoriesMenu categories={categories} />}
+            mobileMenu={<HeaderMobileMenu links={links} categories={categories} />}
+        >
             <HeaderGeometricMotion />
 
-            <div
-                className="circuit-obstacle pointer-events-auto flex items-center gap-x-3
-                           lg:col-start-1 lg:row-start-1 lg:ms-5 lg:justify-self-start"
+            <div className="circuit-obstacle pointer-events-auto flex items-center
+                            lg:col-start-1 lg:row-start-1 lg:ms-5 lg:justify-self-start"
             >
-                <div className="relative h-[calc(var(--header-bar)*.7)] aspect-[1423/422]">
-                    <Image
-                        src="/images/APSco.png"
-                        alt="APSco"
-                        width={1536}
-                        height={1024}
-                        sizes="160px"
-                        priority
-                        className="header-logo absolute max-w-none"
-                        style={{ width: "107.94%", height: "242.65%", left: "-4.146%", top: "-69.67%" }}
-                    />
-                </div>
-
+                <Link
+                    href="/"
+                    aria-label={t("logoAlt")}
+                    className="inline-flex items-center rounded-[.2rem] py-0.5 transition-opacity
+                               duration-200 hover:opacity-90 focus-visible:ring-2
+                               focus-visible:ring-accent/25 focus-visible:outline-none"
+                >
+                    <HeaderLogo className="h-6.5 w-auto md:h-7.5 lg:h-9" />
+                </Link>
             </div>
 
-            <ul
-                className="header-tabs pointer-events-auto hidden items-end gap-x-(--tab-gap)
+            <ul className="header-tabs pointer-events-auto hidden items-end gap-x-(--tab-gap)
                            lg:col-start-1 lg:row-start-2 lg:flex lg:self-end"
             >
-                {Links.map(link => (
-                    <li
-                        key={link.id}
+                {links.map(link => (
+                    <li key={link.id}
                         className={`flex ${link.hasMenu ? "categories-trigger" : ""}`}
                     >
                         <Link
                             href={link.href}
                             className="circuit-target header-tab flex items-center justify-center border
-                                       border-primary/25 bg-accent-shades-30 font-bold whitespace-nowrap
-                                       text-w rounded-[.2rem] skew-x-(--header-angle)
+                                       border-primary/25 bg-accent-shades-30 text-s font-bold
+                                       whitespace-nowrap text-w rounded-[.2rem] skew-x-(--header-angle)
                                        rtl:-skew-x-(--header-angle) transition-colors duration-300
                                        hover:border-accent hover:bg-accent-shades-20"
                         >
-                            <span
-                                className="flex items-center gap-x-2 -skew-x-(--header-angle)
-                                           rtl:skew-x-(--header-angle)"
+                            <span className="flex items-center gap-x-2 -skew-x-(--header-angle)
+                                             rtl:skew-x-(--header-angle)"
                             >
                                 <link.Icon aria-hidden="true" className="size-[1.1em] max-xl:hidden" />
                                 {link.title}
@@ -77,18 +79,24 @@ export default function Header() {
 
             <HeaderAssemblyMotion />
 
-            <div
-                className="pointer-events-auto flex items-center gap-x-5 font-bold max-lg:ms-auto
-                           lg:col-start-2 lg:row-start-1 lg:me-5"
+            <div className="pointer-events-auto flex items-center gap-x-2 font-bold max-lg:ms-auto
+                            md:gap-x-2.5 lg:col-start-2 lg:row-start-1 lg:me-5 lg:gap-x-3.5"
             >
                 <BaseButton
-                    title="View Products"
-                    className="circuit-obstacle circuit-target bg-accent-shades-10 text-b p-2 max-md:hidden"
+                    title={t("viewProducts")}
+                    className="circuit-obstacle circuit-target inline-flex items-center justify-center
+                               bg-accent-shades-10 text-b transition-colors duration-200
+                               hover:bg-accent max-md:hidden md:h-9 md:px-2.5 md:text-xs
+                               lg:h-10 lg:px-3.5 lg:text-s"
                 />
 
-                <p className="circuit-obstacle max-lg:hidden"><span className="text-accent-shades-10">EN</span> / FA</p>
+                <LanguageSwitcher
+                    placement="bottom"
+                    align="end"
+                    showFullLabelOnDesktop
+                    className="circuit-obstacle"
+                />
             </div>
-
         </HeaderShell>
     )
 }

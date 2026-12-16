@@ -1,81 +1,79 @@
 import { Box, CircleCheck, Factory, Lightbulb } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
-const processSteps = [
+const processStepDefinitions = [
     {
+        id: "ideasDesign" as const,
         number: "1",
-        title: "Ideas & design",
-        description: "Understanding needs",
         Icon: Lightbulb,
     },
     {
+        id: "manufacturing" as const,
         number: "2",
-        title: "Manufacturing",
-        description: "Bringing designs to life",
         Icon: Factory,
     },
     {
+        id: "productReview" as const,
         number: "3",
-        title: "Product review",
-        description: "Checking the details",
         Icon: CircleCheck,
     },
     {
+        id: "salesSupply" as const,
         number: "4",
-        title: "Sales & supply",
-        description: "Direct from the maker",
         Icon: Box,
     },
 ]
 
-export default function HomeProcessSection() {
+export default async function HomeProcessSection() {
+    const t = await getTranslations("home.process")
+
     return (
         <section id="our-process"
                  aria-labelledby="home-process-title"
-                 className="glass grid gap-y-5 bg-primary-10/60 px-5 py-6 text-primary
-                            lg:grid-cols-[minmax(0,70fr)_minmax(0,30fr)] lg:gap-x-[4.2%]
-                            lg:px-[2.8%] lg:py-[clamp(.55rem,.95vw,1.25rem)]"
+                 className="glass grid items-center gap-y-6 bg-primary-10/60 px-5 py-6 text-primary
+                            lg:grid-cols-[minmax(0,68fr)_minmax(0,32fr)] lg:gap-x-[4%]
+                            lg:px-[2.8%] lg:py-7"
         >
-            <div className="lg:col-start-2 lg:row-start-1">
-                <p className="text-s leading-tight font-bold text-accent lg:text-end">
-                    How products come to life
+            <div className="text-start lg:col-start-2 lg:row-start-1">
+                <p className="text-xs leading-snug font-bold text-accent md:text-s">
+                    {t("eyebrow")}
                 </p>
-                <h2
-                    id="home-process-title"
-                    className="mt-2 text-3xl leading-[1.02] font-extrabold tracking-tight lg:mt-[.5vw]"
+                <h2 id="home-process-title"
+                    className="mt-1.5 text-xl leading-snug font-extrabold tracking-tight md:text-2xl"
                 >
-                    <span className="block">From an idea</span>
-                    <span className="block">to everyday life.</span>
+                    <span className="block">{t("titleLine1")}</span>
+                    <span className="block">{t("titleLine2")}</span>
                 </h2>
             </div>
 
-            <ol className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4
-                           lg:col-start-1 lg:row-start-1 lg:self-end
-                           lg:border-e lg:border-primary-50 lg:pe-[.9vw] lg:pb-[.65vw]">
-                {processSteps.map(({ number, title, description, Icon }) => (
+            <ol className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-4
+                           lg:col-start-1 lg:row-start-1 lg:border-e lg:border-primary/25
+                           lg:pe-6"
+            >
+                {processStepDefinitions.map(({ id, number, Icon }) => (
                     <li key={number}
-                        className="relative min-w-0 text-center md:after:absolute md:after:start-[84%]
-                                   md:after:top-[.95em] md:after:h-px md:after:w-[42%]
-                                   md:after:bg-primary-50 md:last:after:hidden"
+                        className="relative min-w-0 text-center md:after:absolute md:after:start-[82%]
+                                   md:after:top-3.5 md:after:h-px md:after:w-[36%]
+                                   md:after:bg-primary/25 md:last:after:hidden"
                     >
-                        <div className="flex items-center justify-center gap-3 lg:gap-[1.45vw]">
+                        <div className="flex items-center justify-center gap-2.5">
                             <Icon
                                 aria-hidden="true"
-                                className="size-[clamp(1.5rem,2.65vw,2.95rem)]"
-                                strokeWidth={1.4}
+                                className="size-6 text-primary-90 md:size-7 lg:size-8"
+                                strokeWidth={1.45}
                             />
-                            <span
-                                aria-hidden="true"
-                                className="rounded-sm bg-accent px-[.5em] py-[.2em] text-xs
-                                           leading-tight font-extrabold text-b"
+                            <span aria-hidden="true"
+                                  className="rounded-sm bg-accent px-1.5 py-0.5 text-xs
+                                             leading-none font-extrabold text-b"
                             >
                                 {number}
                             </span>
                         </div>
-                        <h3 className="mt-1.5 text-s leading-tight font-bold">
-                            {title}
+                        <h3 className="mt-2 text-xs leading-snug font-bold text-primary md:text-s">
+                            {t(`steps.${id}.title`)}
                         </h3>
-                        <p className="mt-0.5 text-xs leading-tight">
-                            {description}
+                        <p className="mt-1 text-xs leading-relaxed text-primary-80">
+                            {t(`steps.${id}.description`)}
                         </p>
                     </li>
                 ))}

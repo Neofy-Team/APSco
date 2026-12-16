@@ -1,6 +1,7 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import type { Article } from "../articles"
 
 type ArticleRowProps = {
@@ -9,6 +10,7 @@ type ArticleRowProps = {
 }
 
 export default function ArticleRow({ article, featured = false }: ArticleRowProps) {
+    const t = useTranslations("articles.ui")
     const cutout = article.image.includes("home-category-")
 
     return (
@@ -20,7 +22,8 @@ export default function ArticleRow({ article, featured = false }: ArticleRowProp
                             ${featured ? "md:grid-cols-[46%_1fr] md:gap-10" : "sm:grid-cols-[34%_1fr]"}`}
             >
                 <div className={`relative overflow-hidden rounded-lg bg-primary-10/50
-                                 ${featured ? "aspect-video" : "aspect-video sm:aspect-[4/3]"}`}>
+                                 ${featured ? "aspect-video" : "aspect-video sm:aspect-[4/3]"}`}
+                >
                     <Image
                         src={article.image}
                         alt={article.alt}
@@ -34,16 +37,20 @@ export default function ArticleRow({ article, featured = false }: ArticleRowProp
                 <div>
                     <p className="text-s font-semibold text-accent">{article.topic}</p>
                     <h3 className={`mt-2 font-bold tracking-tight text-balance group-hover:text-accent-tints-40
-                                    ${featured ? "text-2xl leading-tight" : "text-xl leading-snug"}`}>
+                                    ${featured ? "text-2xl leading-tight" : "text-xl leading-snug"}`}
+                    >
                         {article.title}
                     </h3>
                     <p className={`mt-3 leading-relaxed text-primary-90 ${featured ? "text-m" : "text-s"}`}>
                         {article.summary}
                     </p>
                     <span className={`inline-flex items-center gap-2 text-s font-bold
-                                      ${featured ? "mt-6 rounded-sm bg-accent px-5 py-3 text-b group-hover:bg-accent-tints-40"
-                                                 : "mt-4 text-accent group-hover:underline"}`}>
-                        Read article
+                                      ${featured
+                                          ? "mt-6 rounded-sm bg-accent px-5 py-3 text-b group-hover:bg-accent-tints-40"
+                                          : "mt-4 text-accent group-hover:underline"
+                                      }`}
+                    >
+                        {t("readArticle")}
                         <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
                     </span>
                 </div>

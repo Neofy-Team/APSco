@@ -52,7 +52,7 @@
     }
 
     & .mega-row-icon {
-        transform: translate3d(.25rem, 0, 0);
+        transform: translate3d(calc(var(--mega-dir, 1) * .25rem), 0, 0);
     }
 }
 

@@ -1,19 +1,27 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowLeft, ChevronRight, Clock3, List } from "lucide-react"
-import { articles, articlesHref, type Article } from "./articles"
+import { getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
+import { articlesHref } from "./articles"
+import type { Article } from "./articles"
 import ArticleRow from "./components/ArticleRow"
 
 type ArticleDetailPageProps = {
     article: Article,
+    related: Article[],
     page: number,
 }
 
-export default function ArticleDetailPage({ article, page }: ArticleDetailPageProps) {
+export default async function ArticleDetailPage({ article, related, page }: ArticleDetailPageProps) {
+    const [tBreadcrumbs, tUi] = await Promise.all([
+        getTranslations("common.breadcrumbs"),
+        getTranslations("articles.ui"),
+    ])
+
     const words = [article.summary, ...article.body.map(section => section.text)].join(" ").trim().split(/\s+/)
-    const minutes = Math.ceil(words.length / 200)
-    const related = articles.filter(item => item.topic === article.topic && item.slug !== article.slug).slice(0, 3)
+    const minutes = Math.max(1, Math.ceil(words.length / 200))
     const cutout = article.image.includes("home-category-")
+
     const contents = (
         <ol className="mt-4 space-y-3 border-s border-primary/25 ps-4 text-s leading-relaxed text-primary-90">
             {article.body.map(({ heading }, index) => (
@@ -29,10 +37,12 @@ export default function ArticleDetailPage({ article, page }: ArticleDetailPagePr
     return (
         <main className="glass overflow-clip! bg-primary-10/70 text-primary">
             <div className="mx-auto max-w-7xl px-5 py-7 md:px-12 md:py-10">
-                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-s text-primary-90">
-                    <Link href="/" className="hover:text-accent">Home</Link>
+                <nav aria-label={tBreadcrumbs("ariaLabel")}
+                     className="flex items-center gap-2 text-s text-primary-90"
+                >
+                    <Link href="/" className="hover:text-accent">{tBreadcrumbs("home")}</Link>
                     <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
-                    <Link href={articlesHref(page)} className="hover:text-accent">Articles</Link>
+                    <Link href={articlesHref(page)} className="hover:text-accent">{tBreadcrumbs("articles")}</Link>
                     <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
                     <span aria-current="page" className="truncate">{article.title}</span>
                 </nav>
@@ -47,12 +57,13 @@ export default function ArticleDetailPage({ article, page }: ArticleDetailPagePr
                         </h1>
                         <p className="mt-4 flex items-center justify-center gap-2 text-s text-primary-90">
                             <Clock3 aria-hidden="true" className="size-4 text-accent" />
-                            {minutes} min read
+                            {tUi("readingTime", { minutes })}
                         </p>
                     </header>
 
                     <div className="relative mx-auto aspect-video max-w-5xl overflow-hidden rounded-2xl
-                                    bg-radial from-primary-40 to-primary-10 md:aspect-[2.4/1]">
+                                    bg-radial from-primary-40 to-primary-10 md:aspect-[2.4/1]"
+                    >
                         <Image
                             src={article.image}
                             alt={article.alt}
@@ -69,7 +80,7 @@ export default function ArticleDetailPage({ article, page }: ArticleDetailPagePr
                                 {article.summary}
                             </p>
                             <details className="mt-5 rounded-lg border border-primary/25 p-4 lg:hidden">
-                                <summary className="cursor-pointer font-bold">In this article</summary>
+                                <summary className="cursor-pointer font-bold">{tUi("inThisArticle")}</summary>
                                 {contents}
                             </details>
                             {article.body.map(({ heading, text }, index) => (
@@ -79,13 +90,13 @@ export default function ArticleDetailPage({ article, page }: ArticleDetailPagePr
                                 </section>
                             ))}
                         </div>
-                        <nav aria-label="In this article"
+                        <nav aria-label={tUi("inThisArticle")}
                              className="sticky top-32 hidden self-start rounded-xl border border-primary/25
                                         bg-primary-10/50 p-6 lg:block"
                         >
                             <h2 className="flex items-center gap-2 font-bold">
                                 <List aria-hidden="true" className="size-5 text-accent" />
-                                In this article
+                                {tUi("inThisArticle")}
                             </h2>
                             {contents}
                         </nav>
@@ -97,11 +108,13 @@ export default function ArticleDetailPage({ article, page }: ArticleDetailPagePr
                     className="mt-10 inline-flex items-center gap-2 py-2 text-s font-bold text-accent hover:underline"
                 >
                     <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
-                    Back to articles
+                    {tUi("backToArticles")}
                 </Link>
                 {related.length > 0 && (
                     <section className="mt-8 border-t border-primary/25 pt-8">
-                        <h2 className="mb-6 border-s-3 border-accent ps-3 text-xl font-bold">Related articles</h2>
+                        <h2 className="mb-6 border-s-3 border-accent ps-3 text-xl font-bold">
+                            {tUi("relatedArticles")}
+                        </h2>
                         {related.map(item => <ArticleRow key={item.slug} article={item} />)}
                     </section>
                 )}

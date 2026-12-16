@@ -1,0 +1,303 @@
+{
+    "meta": {
+        "title": "Artikel",
+        "description": "Entdecken Sie APSco-Artikel über Produktdesign, Konstruktion und praxisnahes Lernen.",
+        "pageTitle": "Artikel – Seite {number}",
+        "pageDescription": "Weitere Fachartikel von APSco."
+    },
+    "ui": {
+        "heading": "APSco Artikel",
+        "searchAriaLabel": "Artikel durchsuchen",
+        "searchPlaceholder": "Artikel durchsuchen...",
+        "latestArticle": "Neuester Artikel",
+        "categories": "Kategorien",
+        "allCategories": "Alle Kategorien",
+        "selectedSuffix": "{category}, ausgewählt",
+        "resultsCount": "Ergebnisse ({count})",
+        "moreArticles": "Weitere Artikel",
+        "articlesHeading": "Artikel",
+        "noArticlesFound": "Keine passenden Artikel gefunden.",
+        "clearFilters": "Filter zurücksetzen",
+        "paginationAriaLabel": "Artikelseiten",
+        "pageAriaLabel": "Seite {number}",
+        "currentPageAriaLabel": "Seite {number}, aktuell",
+        "readArticle": "Artikel lesen",
+        "readingTime": "{minutes} Min. Lesezeit",
+        "inThisArticle": "In diesem Artikel",
+        "backToArticles": "Zurück zu den Artikeln",
+        "relatedArticles": "Ähnliche Artikel"
+    },
+    "topics": {
+        "product-design": "Produktdesign",
+        "learning": "Praxislernen",
+        "engineering": "Ingenieurwesen",
+        "workspace": "Arbeitsplatz",
+        "home": "Zuhause"
+    },
+    "items": {
+        "espresso-machine-by-touch": {
+            "title": "Eine Espressomaschine über den Tastsinn gestalten",
+            "summary": "Ein geriffelter Drehregler, das Klicken eines Schalters und der Winkel eines Griffs prägen die Kaffeezubereitung. Was diese feinen Details über gutes Design verraten.",
+            "alt": "Bedienelemente und Siebträger einer Espressomaschine",
+            "body": [
+                {
+                    "heading": "Den Dampfregler blind ertasten",
+                    "text": "Stellen Sie sich vor, Sie regulieren den Dampf, während Sie beobachten, wie die Milch im Kännchen aufsteigt. Ihre Augen bleiben auf dem Schaum – also müssen Ihre Finger erkennen, welches Bedienelement Sie greifen. Ein geriffelter Regler hebt sich schon vor dem Drehen spürbar vom glatten Kippschalter daneben ab."
+                },
+                {
+                    "heading": "Woran sich der Daumen erinnert",
+                    "text": "Auch die Geometrie des Reglers verrät seine Bedienung. Ein breiter Rand lädt zum feinfühligen Drehen mit den Fingerspitzen ein. Eine erhabene Markierung bietet dem Daumen einen festen Orientierungspunkt, sodass die Rückkehr zur gewohnten Einstellung ohne Raten gelingt."
+                },
+                {
+                    "heading": "Bedienelemente im Alltag testen",
+                    "text": "Ein einfacher Designtest beginnt an der kalten Maschine: Bitten Sie jemanden, den Dampfregler zu finden, aufzudrehen und wieder in die Ausgangsposition zu bringen. Beobachten Sie jedes kurze Zögern – es verrät oft mehr als jede technische Zeichnung."
+                }
+            ]
+        },
+        "one-set-of-parts": {
+            "title": "Was lässt sich aus einem einzigen Teilesatz bauen?",
+            "summary": "Verwandeln Sie eine Handvoll Holzteile in eine anschauliche Lektion über Gleichgewicht und Bewegung.",
+            "alt": "Holzbauteile aus einem Konstruktions-Lernset",
+            "body": [
+                {
+                    "heading": "Eine einfache Wippe konstruieren",
+                    "text": "Beginnen Sie mit einer Holzleiste, einem kleinen Block und zwei gleichen Gewichten. Balancieren Sie die Leiste auf dem Block aus und legen Sie an jedes Ende ein Teil – schon entsteht eine Wippe mit verschiebbarem Drehpunkt."
+                },
+                {
+                    "heading": "Den Drehpunkt verschieben",
+                    "text": "Schieben Sie den Block etwas näher an ein Ende und überlegen Sie vor dem Loslassen, welche Seite absinken wird. Lassen Sie danach den Block stehen und verschieben Sie nur eines der Gewichte, bis die Leiste wieder im Gleichgewicht ruht."
+                },
+                {
+                    "heading": "Von der Wippe zur Brücke",
+                    "text": "Fotografieren Sie den ausbalancierten Aufbau und konstruieren Sie anschließend aus genau denselben Teilen eine Brücke. Welches Bauteil trägt am besten? Der direkte Vergleich verleiht jedem Teil eine neue Aufgabe und weckt Lust auf weitere Varianten."
+                }
+            ]
+        },
+        "toy-crane-balance": {
+            "title": "Wie ein Spielzeugkran das Gleichgewicht hält",
+            "summary": "Verschieben Sie die Last entlang des Auslegers und erleben Sie, warum das Gegengewicht entscheidend ist.",
+            "alt": "Holzbaukran mit schwebender Last",
+            "body": [
+                {
+                    "heading": "Warum der Turm kippt",
+                    "text": "Ein Spielzeugkran hebt einen Baustein nahe am Turm mühelos an, kippt jedoch, sobald derselbe Stein weiter nach außen wandert. Das Gewicht ist gleich geblieben – verändert hat sich der Abstand zum Turm."
+                },
+                {
+                    "heading": "Wie das Gegengewicht wirkt",
+                    "text": "Die Hebelwirkung einer Last hängt von ihrem Gewicht und ihrem horizontalen Abstand zum Drehpunkt ab. Verdoppelt sich dieser Abstand, verdoppelt sich auch das Kippmoment. Ein Gegengewicht auf der gegenüberliegenden Seite zieht gezielt in die Gegenrichtung."
+                },
+                {
+                    "heading": "Hebelarme skizzieren",
+                    "text": "Zeichnen Sie den Kran in der Seitenansicht. Markieren Sie Turm, Haken und Gegengewicht und tragen Sie dann eine zweite Hakenposition näher am Turm ein. Die kürzere Strecke zeigt sofort, warum das Heranziehen der Last die Stabilität wiederherstellt."
+                }
+            ]
+        },
+        "desk-lamp-placement": {
+            "title": "Den richtigen Platz für die Schreibtischlampe finden",
+            "summary": "Wenige gezielte Handgriffe halten Schatten vom Papier und Spiegelungen vom Bildschirm fern.",
+            "alt": "Schreibtischlampe neben einem Stapel Notizbücher",
+            "body": [
+                {
+                    "heading": "Die Schreibhand aus dem Lichtkegel halten",
+                    "text": "Schlagen Sie ein Notizbuch an Ihrem gewohnten Platz auf und schreiben Sie eine Zeile. Wirft Ihre Hand einen Schatten auf das nächste Wort, stellen Sie die Lampe auf die andere Seite: für Rechtshänder links, für Linkshänder rechts."
+                },
+                {
+                    "heading": "Blendung auf dem Monitor prüfen",
+                    "text": "Blicken Sie nun aus Ihrer normalen Sitzposition auf den Bildschirm. Ein dunkles Fenster auf dem Display macht Spiegelungen sofort sichtbar. Schwenken Sie den Lampenschirm seitlich, bis der Reflex verschwindet und das Notizbuch dennoch hell ausgeleuchtet bleibt."
+                },
+                {
+                    "heading": "Den Lichtkegel abstimmen",
+                    "text": "Prüfen Sie zuletzt die hintere Tischkante. Höher positioniert verteilt die Lampe das Licht breit über die Fläche, tiefer ausgerichtet bündelt sie es auf einen kleineren Arbeitsbereich. Wählen Sie die Höhe passend zu Ihren tatsächlichen Arbeitsmitteln."
+                }
+            ]
+        },
+        "from-parts-to-prototype": {
+            "title": "Was der erste Prototyp lehrt",
+            "summary": "Ein schnelles Funktionsmodell deckt Schwachstellen auf, die in einer Zeichnung kaum auffallen.",
+            "alt": "Montagebaugruppe aus präzisen Produktkomponenten",
+            "body": [
+                {
+                    "heading": "Eine einzige Leitfrage wählen",
+                    "text": "Ein erster Prototyp hilft am meisten, wenn er genau eine konkrete Frage beantwortet – etwa bei einem Tischgerät, ob sich alle Regler erreichen lassen, ohne versehentlich gegen den Gegenstand daneben zu stoßen."
+                },
+                {
+                    "heading": "Mit einem Kartonmodell testen",
+                    "text": "Schneiden Sie die Grundfläche aus Karton aus und legen Sie sie auf einen echten Tisch. Kleben Sie Papierkreise als Bedienelemente auf und bitten Sie jemanden, danach zu greifen, während die andere Hand eine Tasse hält."
+                },
+                {
+                    "heading": "Den Fingerspitzen folgen",
+                    "text": "Markieren Sie jede Stelle, an der Finger mit einer Kante kollidieren. Einen Papierkreis zu versetzen dauert Sekunden – wiederholen Sie den Test, bevor Sie Zeit in Oberflächen oder Materialauswahl investieren."
+                }
+            ]
+        },
+        "arranging-everyday-objects": {
+            "title": "Platz schaffen für Alltagsgegenstände",
+            "summary": "Wie ein wenig Freiraum ein Regal im Alltag deutlich zugänglicher macht.",
+            "alt": "Keramikvasen mit einem belaubten Zweig",
+            "body": [
+                {
+                    "heading": "Mit dem meistgenutzten Gegenstand beginnen",
+                    "text": "Stellen Sie den Gegenstand, nach dem Sie am häufigsten greifen, auf ein leeres Regalbrett. Nehmen Sie ihn mehrmals heraus und stellen Sie ihn zurück – achten Sie darauf, wie viel Griffraum Ihre Finger rechts und links benötigen."
+                },
+                {
+                    "heading": "Greifraum bewusst freihalten",
+                    "text": "Ordnen Sie die übrigen Dinge einzeln wieder ein und lassen Sie genau diesen Spielraum frei. Höhere Objekte dürfen hinter niedrigeren stehen, solange sie erreichbar bleiben, ohne die vordere Reihe zu verschieben."
+                },
+                {
+                    "heading": "Beobachten, was liegen bleibt",
+                    "text": "Erproben Sie die Ordnung einige Tage lang. Landet ein Gegenstand immer wieder auf der Arbeitsfläche statt im Regal, verdient er dort einen leichter erreichbaren Platz."
+                }
+            ]
+        },
+        "paper-bridge": {
+            "title": "Wie viel Gewicht trägt eine Papierbrücke?",
+            "summary": "Vergleichen Sie dieselbe Spannweite mit einem glatten und einem gefalteten Blatt Papier.",
+            "alt": "Modulare Holzbauteile eines Lernsets für Statikversuche",
+            "body": [
+                {
+                    "heading": "Das flache Blatt prüfen",
+                    "text": "Legen Sie zwei Bücher etwa eine Handbreit auseinander, überbrücken Sie die Lücke mit einem glatten Blatt Papier und legen Sie Münze für Münze auf, bis das Papier nachgibt."
+                },
+                {
+                    "heading": "Falten ergänzen und vergleichen",
+                    "text": "Falten Sie dasselbe Blatt längs wie eine Ziehharmonika und wiederholen Sie den Versuch. Durch die Faltung gewinnt das Profil an Bauhöhe, sodass dieselbe Menge Papier deutlich mehr Biegekraft aufnimmt."
+                }
+            ]
+        },
+        "dial-markings": {
+            "title": "Warum Skalenstriche auf einem Drehregler zählen",
+            "summary": "Feine Unterschiede in der Teilung machen Einstellungen im Alltag deutlich leichter reproduzierbar.",
+            "alt": "Präzise Skalenmarkierungen und Drehregler an einer Espressomaschine",
+            "body": [
+                {
+                    "heading": "Gleichförmige Striche erfassen",
+                    "text": "Zeichnen Sie eine Skala mit zwölf völlig identischen Teilstrichen. Decken Sie sie kurz ab und versuchen Sie anschließend, ohne Abzählen direkt auf den siebten Strich zu tippen."
+                },
+                {
+                    "heading": "Visuelle Ankerpunkte schaffen",
+                    "text": "Verlängern Sie nun jeden dritten Strich ein wenig und wiederholen Sie den Versuch. Wenige optische Anker gliedern eine lange Reihe in Gruppen, die das Auge sofort erfasst."
+                }
+            ]
+        },
+        "desk-layout": {
+            "title": "Eine Schreibtischordnung für schnelle Aufgabenwechsel",
+            "summary": "Schaffen Sie Platz für handschriftliche Notizen, ohne jedes Mal den halben Arbeitsplatz umzuräumen.",
+            "alt": "Aufgeräumter Schreibtisch mit Lampe und Notizbüchern",
+            "body": [
+                {
+                    "heading": "Eine feste Schreibzone freihalten",
+                    "text": "Umreißen Sie die Fläche eines aufgeschlagenen Notizbuchs auf einem Bogen Papier und halten Sie genau diesen Bereich einen Arbeitstag lang konsequent frei."
+                },
+                {
+                    "heading": "Einen Parkplatz für die Tastatur definieren",
+                    "text": "Achten Sie darauf, was zuerst in diese Zone rutscht. Liegt regelmäßig die Tastatur im Weg, geben Sie ihr einen festen Platz unter einer Monitorerhöhung oder direkt hinter dem Notizbuch."
+                }
+            ]
+        },
+        "assembly-order": {
+            "title": "Welches Bauteil wird zuerst montiert?",
+            "summary": "Die Montagereihenfolge kann die gesamte Formgebung einer Konstruktion beeinflussen.",
+            "alt": "Techniker bei der Montage präziser Metallbauteile",
+            "body": [
+                {
+                    "heading": "Werkzeugzugang mitdenken",
+                    "text": "Denken Sie an eine Schraube hinter einer Abdeckung: Auf der Zeichnung passen alle Teile perfekt ineinander, doch in der Werkstatt braucht der Schraubendreher realen Bewegungsraum."
+                },
+                {
+                    "heading": "Die Montage rückwärts durchspielen",
+                    "text": "Skizzieren Sie den Zusammenbau in umgekehrter Reihenfolge. Wer zuerst die Abdeckung abnimmt, erkennt sofort, welche Verbindungselemente am fertigen Produkt zugänglich bleiben müssen."
+                }
+            ]
+        },
+        "shelf-silhouettes": {
+            "title": "Ein Regal über Silhouetten gestalten",
+            "summary": "Betrachten Sie zuerst die Umrisse, bevor Sie über Farben entscheiden.",
+            "alt": "Keramikobjekte mit klar getrennten Silhouetten auf einem Regal",
+            "body": [
+                {
+                    "heading": "Überlappende Konturen erkennen",
+                    "text": "Treten Sie ans andere Ende des Raums und beobachten Sie, wo sich die Kanten benachbarter Objekte überschneiden. Zwei ähnliche Formen verschmelzen aus der Distanz schnell zu einem einzigen schweren Block."
+                },
+                {
+                    "heading": "Den Blickwinkel variieren",
+                    "text": "Schieben Sie das höhere Objekt leicht zur Seite, bis zwischen den Umrissen ein schmaler Streifen Wand sichtbar wird, und prüfen Sie die Wirkung sowohl von der Tür als auch vom gewohnten Sitzplatz aus."
+                }
+            ]
+        },
+        "wheel-size": {
+            "title": "Eine Umdrehung, zwei Wegstrecken",
+            "summary": "Vergleichen Sie zwei unterschiedlich große Räder mit einer Bleistiftmarkierung und einem Papierstreifen.",
+            "alt": "Mechanischer Bausatz mit Rädern und Krankonstruktion",
+            "body": [
+                {
+                    "heading": "Eine volle Umdrehung abrollen",
+                    "text": "Markieren Sie an jedem Rad einen Punkt und rollen Sie es auf dem Papier exakt von Markierung zu Markierung ab. Ziehen Sie am jeweiligen Endpunkt eine Linie."
+                },
+                {
+                    "heading": "Die Strecken ins Verhältnis setzen",
+                    "text": "Das größere Rad legt spürbar mehr Weg zurück. Messen Sie beide Linien nach und vergleichen Sie ihr Verhältnis mit dem Verhältnis der beiden Raddurchmesser."
+                }
+            ]
+        },
+        "handle-shapes": {
+            "title": "Was macht einen Griff sofort auffindbar?",
+            "summary": "Ein genauer Blick auf Formgebung, Kontrast und den Freiraum rund um den Griffbereich.",
+            "alt": "Espressomaschine aus Edelstahl mit ergonomischem Griff und Griffmulde",
+            "body": [
+                {
+                    "heading": "Den Griff aus der Distanz erkennen",
+                    "text": "Betrachten Sie ein Gerät aus einigen Schritten Entfernung: Welches Bauteil würden Sie intuitiv zuerst greifen – und wodurch hebt es sich vom Gehäuse ab?"
+                },
+                {
+                    "heading": "Freiraum für die Finger lassen",
+                    "text": "Ein klarer Abstand hinter dem Griff signalisiert sofort, wohin die Finger gehören. Eine kontrastierende Oberfläche macht diesen Bereich selbst im hektischen Küchenalltag auf Anhieb erkennbar."
+                }
+            ]
+        },
+        "gears": {
+            "title": "Bewegung durch ein Zahnradgetriebe verfolgen",
+            "summary": "Markieren Sie einen einzelnen Zahn, um zu sehen, wie sich die Drehrichtung von Rad zu Rad umkehrt.",
+            "alt": "Modulare MINT-Bauteile für Versuche mit Zahnradgetrieben",
+            "body": [
+                {
+                    "heading": "Zwei ineinandergreifende Zahnräder beobachten",
+                    "text": "Markieren Sie an zwei gekoppelten Zahnrädern jeweils einen Zahn. Drehen Sie das erste Rad im Uhrzeigersinn und verfolgen Sie, wie sich die Markierung des zweiten Rads entgegengesetzt bewegt."
+                },
+                {
+                    "heading": "Ein drittes Zahnrad ergänzen",
+                    "text": "Fügen Sie ein drittes Zahnrad hinzu: Seine Drehrichtung stimmt wieder mit dem ersten überein, weil sich die Bewegung am zweiten Eingriffspunkt erneut umkehrt."
+                }
+            ]
+        },
+        "lighting-materials": {
+            "title": "Wie Oberflächen reflektiertes Licht verändern",
+            "summary": "Vergleichen Sie eine glänzende Tischplatte mit einem matten Notizbuch unter derselben Lampe.",
+            "alt": "Schreibtischlampe beleuchtet matte Notizbücher auf einer Arbeitsfläche",
+            "body": [
+                {
+                    "heading": "Zwei Oberflächen nebeneinander legen",
+                    "text": "Legen Sie eine glänzende Mappe neben ein mattes Notizbuch und bewegen Sie den Kopf leicht hin und her, während Sie die Spiegelung der Lampe beobachten."
+                },
+                {
+                    "heading": "Dem Lichtreflex folgen",
+                    "text": "Auf der glänzenden Fläche wandert ein scharfer Lichtfleck mit jeder Bewegung mit. Der matte Einband streut das Licht hingegen über viele Winkel und nimmt der Reflexion ihre Blendwirkung."
+                }
+            ]
+        },
+        "coffee-corner": {
+            "title": "Eine kompakte Kaffee-Ecke sinnvoll planen",
+            "summary": "Ordnen Sie die Arbeitsfläche entlang der tatsächlichen Handgriffe Ihrer Morgenroutine.",
+            "alt": "Kompakte Edelstahl-Espressomaschine auf einer eingerichteten Kaffeestation",
+            "body": [
+                {
+                    "heading": "Den Ablauf trocken durchspielen",
+                    "text": "Gehen Sie die Zubereitung einmal mit einer leeren Tasse durch. Achten Sie darauf, wo Sie die Tasse abstellen, während Sie nach dem Kaffee greifen, und wohin der benutzte Löffel wandert."
+                },
+                {
+                    "heading": "Die Abstellfläche konsequent freihalten",
+                    "text": "Halten Sie genau diesen Abstellpunkt dauerhaft frei, gruppieren Sie zusammengehörige Utensilien griffbereit und lassen Sie einen direkten Weg zur Spüle für die schnelle Reinigung offen."
+                }
+            ]
+        }
+    }
+}

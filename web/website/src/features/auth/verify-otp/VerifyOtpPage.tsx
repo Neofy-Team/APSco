@@ -2,11 +2,12 @@
 
 import { Suspense, useEffect, useRef, useState } from "react"
 import type { ChangeEvent, ClipboardEvent, FocusEvent, FormEvent, KeyboardEvent } from "react"
-import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCw, ShieldCheck } from "lucide-react"
+import { useTranslations } from "next-intl"
 import BaseButton from "@/components/Ui/BaseButton"
 import BaseInput from "@/components/Ui/BaseInput"
+import { Link } from "@/i18n/navigation"
 
 const OTP_LENGTH = 6
 const RESEND_SECONDS = 90
@@ -25,11 +26,12 @@ function formatTimer(totalSeconds: number) {
 }
 
 function VerifyOtpContent() {
+    const t = useTranslations("auth.verifyOtp")
     const searchParams = useSearchParams()
     const phone = searchParams.get("phone")?.trim() || ""
 
     const [digits, setDigits] = useState<string[]>(() => Array(OTP_LENGTH).fill(""))
-    const [error, setError] = useState("")
+    const [hasIncompleteError, setHasIncompleteError] = useState(false)
     const [verified, setVerified] = useState(false)
     const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS)
     const inputRefs = useRef<(HTMLInputElement | null)[]>([])
@@ -65,7 +67,7 @@ function VerifyOtpContent() {
         }
 
         setDigits(next)
-        if (error) setError("")
+        if (hasIncompleteError) setHasIncompleteError(false)
         if (verified) setVerified(false)
 
         focusBox(Math.min(OTP_LENGTH - 1, cursor))
@@ -90,7 +92,7 @@ function VerifyOtpContent() {
         const next = [...digits]
         next[index] = cleaned
         setDigits(next)
-        if (error) setError("")
+        if (hasIncompleteError) setHasIncompleteError(false)
         if (verified) setVerified(false)
 
         if (index < OTP_LENGTH - 1) {
@@ -143,7 +145,7 @@ function VerifyOtpContent() {
 
     const handleResend = () => {
         setDigits(Array(OTP_LENGTH).fill(""))
-        setError("")
+        setHasIncompleteError(false)
         setVerified(false)
         setSecondsLeft(RESEND_SECONDS)
         focusBox(0)
@@ -154,25 +156,28 @@ function VerifyOtpContent() {
 
         const code = digits.join("")
         if (code.length < OTP_LENGTH) {
-            setError("Please enter all 6 digits of your verification code.")
+            setHasIncompleteError(true)
             const firstEmpty = digits.findIndex((digit) => !digit)
             if (firstEmpty !== -1) focusBox(firstEmpty)
             return
         }
 
-        setError("")
+        setHasIncompleteError(false)
         setVerified(true)
     }
 
+    const errorMessage = hasIncompleteError ? t("errorIncomplete") : ""
+
     return (
         <section aria-labelledby="verify-heading" className="w-full">
-            <Link href="/login"
-                  className="mb-5 inline-flex items-center gap-x-1.5 text-xs font-semibold
-                             text-primary-80 transition-colors duration-200
-                             hover:text-accent"
+            <Link
+                href="/login"
+                className="mb-5 inline-flex items-center gap-x-1.5 text-xs font-semibold
+                           text-primary-80 transition-colors duration-200
+                           hover:text-accent"
             >
-                <ArrowLeft aria-hidden="true" className="size-3.5" />
-                Change phone number
+                <ArrowLeft aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+                {t("changePhone")}
             </Link>
 
             <div>
@@ -181,27 +186,34 @@ function VerifyOtpContent() {
                                 font-semibold text-accent"
                 >
                     <ShieldCheck aria-hidden="true" className="size-3.5" />
-                    Security verification
+                    {t("badge")}
                 </div>
             </div>
 
             <h1 id="verify-heading"
                 className="text-2xl leading-tight font-extrabold tracking-tight text-primary"
             >
-                Enter verification code
+                {t("title")}
             </h1>
 
             <p className="mt-2 text-s leading-relaxed text-primary-80">
-                We sent a 6-digit code to{" "}
-                <span className="font-semibold text-primary">
-                    {phone || "your phone number"}
-                </span>
-                .{" "}
-                <Link href="/login"
-                      className="font-semibold text-accent underline underline-offset-4
-                                 transition-colors hover:text-accent-tints-30"
+                {t.rich("sentTo", {
+                    phone: phone || t("phoneFallback"),
+                    highlight: chunks => (
+                        <span dir={phone ? "ltr" : undefined}
+                              className="inline-block font-semibold text-primary"
+                        >
+                            {chunks}
+                        </span>
+                    ),
+                })}
+                {" "}
+                <Link
+                    href="/login"
+                    className="font-semibold text-accent underline underline-offset-4
+                               transition-colors hover:text-accent-tints-30"
                 >
-                    Edit
+                    {t("edit")}
                 </Link>
             </p>
 
@@ -211,7 +223,8 @@ function VerifyOtpContent() {
             >
                 <div>
                     <div role="group"
-                         aria-label="6-digit verification code"
+                         dir="ltr"
+                         aria-label={t("codeGroupAriaLabel")}
                          className="grid grid-cols-6 gap-2 sm:gap-3"
                     >
                         {digits.map((digit, index) => (
@@ -226,8 +239,8 @@ function VerifyOtpContent() {
                                 maxLength={OTP_LENGTH}
                                 align="center"
                                 isFilled={Boolean(digit)}
-                                hasError={Boolean(error)}
-                                aria-label={`Digit ${index + 1}`}
+                                hasError={Boolean(errorMessage)}
+                                aria-label={t("digitAriaLabel", { number: index + 1 })}
                                 value={digit}
                                 onChange={(event) => handleChange(index, event)}
                                 onKeyDown={(event) => handleKeyDown(index, event)}
@@ -239,35 +252,36 @@ function VerifyOtpContent() {
                         ))}
                     </div>
 
-                    {error && (
+                    {errorMessage && (
                         <p role="alert" className="mt-2 text-xs text-danger">
-                            {error}
+                            {errorMessage}
                         </p>
                     )}
 
-                    {verified && !error && (
+                    {verified && !errorMessage && (
                         <p role="status"
                            className="mt-2 inline-flex items-center gap-x-1.5 text-xs
                                       font-medium text-success"
                         >
                             <CheckCircle2 aria-hidden="true" className="size-3.5" />
-                            Verification code entered. Ready to connect authentication API.
+                            {t("verifiedStatus")}
                         </p>
                     )}
                 </div>
 
                 <BaseButton
                     type="submit"
-                    title="Verify & continue"
+                    title={t("submit")}
                     icon={
                         <ArrowRight
                             aria-hidden="true"
                             className="size-4 transition-transform duration-200
-                                       group-hover/verify:translate-x-0.5 sm:size-4.5"
+                                       group-hover/verify:translate-x-0.5 rtl:rotate-180
+                                       rtl:group-hover/verify:-translate-x-0.5 sm:size-4.5"
                         />
                     }
                     className="group/verify flex h-11 w-full items-center justify-center
-                               gap-x-2 bg-accent px-5 text-s font-bold text-primary-10
+                               gap-x-2 bg-accent px-5 text-s font-bold text-b
                                shadow-[0_12px_28px_-10px_color-mix(in_srgb,var(--accent)_65%,transparent)]
                                transition-all duration-200 hover:bg-accent-tints-40
                                active:scale-[0.99] sm:h-12"
@@ -275,19 +289,23 @@ function VerifyOtpContent() {
             </form>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-2
-                            border-t border-primary/12 pt-5 text-xs text-primary-70"
+                            border-t border-primary/10 pt-5 text-xs text-primary-70"
             >
-                <span>Didn’t receive the code?</span>
+                <span>{t("didNotReceive")}</span>
 
                 {secondsLeft > 0 ? (
                     <span className="font-semibold text-primary-90 tabular-nums">
-                        Resend in{" "}
-                        <span className="text-accent">{formatTimer(secondsLeft)}</span>
+                        {t.rich("resendIn", {
+                            time: formatTimer(secondsLeft),
+                            timer: chunks => (
+                                <span dir="ltr" className="inline-block text-accent">{chunks}</span>
+                            ),
+                        })}
                     </span>
                 ) : (
                     <BaseButton
                         type="button"
-                        title="Resend code"
+                        title={t("resendCode")}
                         onClick={handleResend}
                         iconPosition="start"
                         icon={<RotateCw aria-hidden="true" className="size-3.5" />}

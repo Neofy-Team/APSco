@@ -1,0 +1,45 @@
+{
+    "header": {
+        "logoAlt": "APSco",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "viewProducts": "View Products",
+        "nav": {
+            "categories": "Categories",
+            "whatWeDo": "What we do",
+            "aboutUs": "About us",
+            "contact": "Contact"
+        },
+        "megaMenu": {
+            "subcategoriesCount": "{count} subcategories",
+            "showingSubcategories": "Showing {shown} of {total} subcategories",
+            "viewMore": "View more"
+        }
+    },
+    "footer": {
+        "tagline": "Think ahead. Build tomorrow",
+        "aboutColumn": {
+            "title": "About APSco",
+            "aboutUs": "About us",
+            "whatWeDo": "What we do",
+            "ourProcess": "Our process"
+        },
+        "productsColumn": {
+            "title": "Products",
+            "medicalProducts": "Medical products",
+            "espressoMachine": "Espresso machine",
+            "learningKits": "Learning kits",
+            "moreProducts": "More Products"
+        },
+        "contact": {
+            "title": "Contact",
+            "subtitle": "Talk to the APSco team"
+        },
+        "copyright": "APSco, All rights reserved.",
+        "social": {
+            "telegram": "Telegram",
+            "instagram": "Instagram",
+            "whatsapp": "WhatsApp"
+        }
+    }
+}
