@@ -239,12 +239,11 @@ export default function AuthGlobe() {
 
             const isDesktop = window.matchMedia("(min-width: 1024px)").matches
             const isTablet = window.matchMedia("(min-width: 768px)").matches && !isDesktop
+            const isRtl = getComputedStyle(container).direction === "rtl"
+            const edgeFactor = isDesktop ? 0.98 : isTablet ? 0.96 : 0.98
+            const lightSign = isRtl ? -1 : 1
 
-            const cx = isDesktop
-                ? width * 0.98
-                : isTablet
-                    ? width * 0.96
-                    : width * 0.98
+            const cx = isRtl ? width * (1 - edgeFactor) : width * edgeFactor
 
             const cy = height * 0.5
 
@@ -272,7 +271,7 @@ export default function AuthGlobe() {
             }
 
             const ambientGlow = ctx.createRadialGradient(
-                cx - radius * 0.35,
+                cx - lightSign * radius * 0.35,
                 cy,
                 radius * 0.35,
                 cx,
@@ -288,7 +287,7 @@ export default function AuthGlobe() {
             ctx.fill()
 
             const coreFill = ctx.createRadialGradient(
-                cx - radius * 0.42,
+                cx - lightSign * radius * 0.42,
                 cy - radius * 0.16,
                 radius * 0.08,
                 cx,
@@ -340,9 +339,9 @@ export default function AuthGlobe() {
                     }
 
                     const rimFactor = Math.pow(Math.max(0, 1 - z2), 1.75)
-                    const leftHorizon = Math.max(0, -x3)
-                    const rimLight = rimFactor * (0.25 + leftHorizon * 0.95)
-                    const sunFacing = Math.max(0, -x3 * 0.62 + y3 * 0.18 + z2 * 0.62)
+                    const innerHorizon = Math.max(0, -lightSign * x3)
+                    const rimLight = rimFactor * (0.25 + innerHorizon * 0.95)
+                    const sunFacing = Math.max(0, -lightSign * x3 * 0.62 + y3 * 0.18 + z2 * 0.62)
                     const shimmer = reducedMotion.matches
                         ? 1
                         : 0.92 + 0.08 * Math.sin(timeSec * 1.6 + p.phase)
@@ -380,9 +379,9 @@ export default function AuthGlobe() {
             }
 
             const rimGlow = ctx.createLinearGradient(
-                cx - radius,
+                cx - lightSign * radius,
                 cy,
-                cx + radius * 0.2,
+                cx + lightSign * radius * 0.2,
                 cy
             )
             rimGlow.addColorStop(0, "rgba(227, 238, 250, 0.78)")

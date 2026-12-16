@@ -1,0 +1,45 @@
+{
+    "header": {
+        "logoAlt": "APSco",
+        "openMenu": "باز کردن منو",
+        "closeMenu": "بستن منو",
+        "viewProducts": "مشاهده محصولات",
+        "nav": {
+            "categories": "دسته‌بندی‌ها",
+            "whatWeDo": "حوزه‌های ما",
+            "aboutUs": "درباره ما",
+            "contact": "تماس با ما"
+        },
+        "megaMenu": {
+            "subcategoriesCount": "{count} زیردسته تخصصی",
+            "showingSubcategories": "نمایش {shown} از {total} زیردسته",
+            "viewMore": "مشاهده بیشتر"
+        }
+    },
+    "footer": {
+        "tagline": "آینده‌نگر باش. فردا را بساز",
+        "aboutColumn": {
+            "title": "درباره APSco",
+            "aboutUs": "درباره ما",
+            "whatWeDo": "حوزه‌های فعالیت",
+            "ourProcess": "فرآیند تولید"
+        },
+        "productsColumn": {
+            "title": "محصولات",
+            "medicalProducts": "تجهیزات پزشکی",
+            "espressoMachine": "دستگاه اسپرسوساز",
+            "learningKits": "کیت‌های آموزشی",
+            "moreProducts": "سایر محصولات"
+        },
+        "contact": {
+            "title": "ارتباط با ما",
+            "subtitle": "گفت‌وگو با تیم APSco"
+        },
+        "copyright": "APSco، تمامی حقوق محفوظ است.",
+        "social": {
+            "telegram": "تلگرام",
+            "instagram": "اینستاگرام",
+            "whatsapp": "واتس‌اپ"
+        }
+    }
+}

@@ -1,4 +1,15 @@
+import { getTranslations } from "next-intl/server"
+
+export type HomeProductCategoryId =
+    | "medical-products"
+    | "espresso-machines"
+    | "learning-kits"
+    | "toys"
+    | "home-essentials"
+    | "office-equipment"
+
 export type HomeProductCategory = {
+    id: HomeProductCategoryId,
     number: string,
     title: string,
     image: string,
@@ -6,47 +17,58 @@ export type HomeProductCategory = {
     imageHeight: string,
 }
 
-export const homeProductCategories: HomeProductCategory[] = [
+type HomeProductCategoryDefinition = {
+    id: HomeProductCategoryId,
+    number: string,
+    image: string,
+    imageHeight: string,
+}
+
+export const homeProductCategoryDefinitions: HomeProductCategoryDefinition[] = [
     {
+        id: "medical-products",
         number: "01",
-        title: "Medical products",
         image: "/images/home-category-medical.webp",
-        imageAlt: "A patient monitor displaying a green waveform",
         imageHeight: "h-[86%]",
     },
     {
+        id: "espresso-machines",
         number: "02",
-        title: "Espresso machines",
         image: "/images/home-category-espresso.webp",
-        imageAlt: "A brushed stainless-steel espresso machine",
         imageHeight: "h-full",
     },
     {
+        id: "learning-kits",
         number: "03",
-        title: "Learning kits",
         image: "/images/home-category-learning.webp",
-        imageAlt: "A learning kit with perforated wooden pieces and a storage case",
         imageHeight: "h-[82%]",
     },
     {
+        id: "toys",
         number: "04",
-        title: "Toys",
         image: "/images/home-category-toys.webp",
-        imageAlt: "A wooden construction crane toy with green blocks",
         imageHeight: "h-[91%]",
     },
     {
+        id: "home-essentials",
         number: "05",
-        title: "Home essentials",
         image: "/images/home-category-home.webp",
-        imageAlt: "Ceramic vases with a leafy branch",
         imageHeight: "h-[93%]",
     },
     {
+        id: "office-equipment",
         number: "06",
-        title: "Office equipment",
         image: "/images/home-category-office.webp",
-        imageAlt: "A desk lamp beside notebooks and a pencil cup",
         imageHeight: "h-[96%]",
     },
 ]
+
+export async function getHomeProductCategories(): Promise<HomeProductCategory[]> {
+    const t = await getTranslations("home.products")
+
+    return homeProductCategoryDefinitions.map(item => ({
+        ...item,
+        title: t(`items.${item.id}.title`),
+        imageAlt: t(`items.${item.id}.imageAlt`),
+    }))
+}

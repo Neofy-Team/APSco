@@ -1,0 +1,53 @@
+{
+    "meta": {
+        "title": "Häufig gestellte Fragen",
+        "description": "Antworten rund um APSco-Produkte, Entwicklung, Fertigung und Kooperationsanfragen."
+    },
+    "ui": {
+        "heading": "Häufig gestellte <accent>Fragen</accent>",
+        "browseByTopic": "Nach Thema filtern",
+        "questionsAriaLabel": "Fragen",
+        "emptyMessage": "Keine passenden Fragen in diesem Thema gefunden.",
+        "showAll": "Alle Fragen anzeigen",
+        "stillHaveQuestions": "Noch Fragen offen?",
+        "contactUs": "Kontakt aufnehmen"
+    },
+    "topics": {
+        "all": "Alle Fragen",
+        "products": "Produkte",
+        "process": "Unser Prozess",
+        "partnerships": "Partnerschaften"
+    },
+    "items": {
+        "whatApscoMakes": {
+            "question": "Was stellt APSco her?",
+            "answer": "Unsere sechs Produktbereiche umfassen Medizinprodukte, Espressomaschinen, Lernsets, Konstruktionsspielzeug, Wohnaccessoires und Büroausstattung.",
+            "linkTitle": "Unsere Produkte entdecken"
+        },
+        "checkSpecifications": {
+            "question": "Wie kann ich die technischen Daten eines Produkts prüfen?",
+            "answer": "Nennen Sie in Ihrer Anfrage den Produktnamen oder das Modell und geben Sie an, welche Angaben Sie benötigen – etwa Maße, Materialien oder Kompatibilität."
+        },
+        "buyDirectly": {
+            "question": "Kann ich direkt bei APSco einkaufen?",
+            "answer": "Ja. APSco liefert Produkte im Direktvertrieb aus. Für Verfügbarkeit und Konditionen geben Sie bitte Produkt, Stückzahl und Lieferziel in Ihrer Anfrage an."
+        },
+        "ideaToProduct": {
+            "question": "Wie wird aus einer Idee ein fertiges Produkt?",
+            "answer": "Zuerst klären wir präzise, welche Aufgabe das Produkt erfüllen soll. Darauf folgen Konstruktion und Fertigung, bevor wir das fertige Produkt vor dem Vertrieb eingehend prüfen.",
+            "linkTitle": "Unseren Prozess ansehen"
+        },
+        "whenProductReview": {
+            "question": "Wann findet die Produktprüfung statt?",
+            "answer": "Die Qualitätsprüfung erfolgt unmittelbar nach der Fertigung. So stellt unser Team sicher, dass alle Details der Ausführung vor der Auslieferung stimmen."
+        },
+        "partnershipIdea": {
+            "question": "Wie kann ich eine Kooperationsidee vorschlagen?",
+            "answer": "Stellen Sie kurz Ihr Unternehmen, den gewünschten Produktbereich und Ihr gemeinsames Vorhaben vor und nennen Sie eine Ansprechperson für die Rückmeldung."
+        },
+        "bulkEnquiry": {
+            "question": "Welche Angaben gehören in eine Großbestellungsanfrage?",
+            "answer": "Führen Sie die gewünschten Produkte, geschätzte Mengen, das Lieferziel sowie Ihren Zeitrahmen auf und erwähnen Sie eventuelle Verpackungsanforderungen."
+        }
+    }
+}

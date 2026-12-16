@@ -2,10 +2,11 @@
 
 import { useState } from "react"
 import type { ChangeEvent, FormEvent } from "react"
-import { useRouter } from "next/navigation"
 import { ArrowRight, Phone } from "lucide-react"
+import { useTranslations } from "next-intl"
 import BaseButton from "@/components/Ui/BaseButton"
 import BaseInput from "@/components/Ui/BaseInput"
+import { useRouter } from "@/i18n/navigation"
 
 function normalizePhoneDigits(value: string) {
     return value
@@ -46,14 +47,15 @@ function GoogleIcon() {
 }
 
 export default function LoginPage() {
+    const t = useTranslations("auth.login")
     const router = useRouter()
     const [phone, setPhone] = useState("")
-    const [error, setError] = useState("")
+    const [errorKey, setErrorKey] = useState<"errorEmpty" | "errorInvalid" | null>(null)
 
     const handlePhoneChange = (event: ChangeEvent<HTMLInputElement>) => {
         const normalized = normalizePhoneDigits(event.target.value)
         setPhone(normalized)
-        if (error) setError("")
+        if (errorKey) setErrorKey(null)
     }
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -61,16 +63,16 @@ export default function LoginPage() {
 
         const trimmed = phone.trim()
         if (!trimmed) {
-            setError("Please enter your phone number.")
+            setErrorKey("errorEmpty")
             return
         }
 
         if (!isValidPhone(trimmed)) {
-            setError("Please enter a valid phone number.")
+            setErrorKey("errorInvalid")
             return
         }
 
-        router.push(`/verify-otp?phone=${encodeURIComponent(trimmed)}`)
+        router.push({ pathname: "/verify-otp", query: { phone: trimmed } })
     }
 
     return (
@@ -80,17 +82,17 @@ export default function LoginPage() {
                             font-semibold text-accent"
             >
                 <span className="size-1.5 rounded-full bg-accent" />
-                Sign in or create account
+                {t("badge")}
             </div>
 
             <h1 id="login-heading"
                 className="text-2xl leading-tight font-extrabold tracking-tight text-primary"
             >
-                Welcome to APSco
+                {t("title")}
             </h1>
 
             <p className="mt-2 text-s leading-relaxed text-primary-80">
-                Enter your phone number to sign in or register automatically with a one-time verification code.
+                {t("description")}
             </p>
 
             <form onSubmit={handleSubmit}
@@ -104,26 +106,27 @@ export default function LoginPage() {
                     inputMode="tel"
                     autoComplete="tel"
                     dir="ltr"
-                    label="Phone number"
-                    placeholder="+1 (555) 000-0000"
+                    label={t("phoneLabel")}
+                    placeholder={t("phonePlaceholder")}
                     value={phone}
                     onChange={handlePhoneChange}
-                    error={error}
+                    error={errorKey ? t(errorKey) : undefined}
                     icon={<Phone aria-hidden="true" className="size-4.5" />}
                 />
 
                 <BaseButton
                     type="submit"
-                    title="Get verification code"
+                    title={t("submit")}
                     icon={
                         <ArrowRight
                             aria-hidden="true"
                             className="size-4 transition-transform duration-200
-                                       group-hover/submit:translate-x-0.5 sm:size-4.5"
+                                       group-hover/submit:translate-x-0.5 rtl:rotate-180
+                                       rtl:group-hover/submit:-translate-x-0.5 sm:size-4.5"
                         />
                     }
                     className="group/submit flex h-11 w-full items-center justify-center
-                               gap-x-2 bg-accent px-5 text-s font-bold text-primary-10
+                               gap-x-2 bg-accent px-5 text-s font-bold text-b
                                shadow-[0_12px_28px_-10px_color-mix(in_srgb,var(--accent)_65%,transparent)]
                                transition-all duration-200 hover:bg-accent-tints-40
                                active:scale-[0.99] sm:h-12"
@@ -131,27 +134,27 @@ export default function LoginPage() {
             </form>
 
             <div className="my-6 flex items-center gap-x-3">
-                <span aria-hidden="true" className="h-px flex-1 bg-primary/16" />
+                <span aria-hidden="true" className="h-px flex-1 bg-primary/25" />
                 <span className="text-xs font-medium tracking-wider text-primary-80 uppercase">
-                    or
+                    {t("or")}
                 </span>
-                <span aria-hidden="true" className="h-px flex-1 bg-primary/16" />
+                <span aria-hidden="true" className="h-px flex-1 bg-primary/25" />
             </div>
 
             <BaseButton
                 type="button"
-                title="Continue with Google"
+                title={t("continueWithGoogle")}
                 iconPosition="start"
                 icon={<GoogleIcon />}
                 className="flex h-11 w-full items-center justify-center gap-x-2.5 border
-                           border-primary/24 bg-primary-30/45 px-5 text-s font-semibold
+                           border-primary/25 bg-primary-30/50 px-5 text-s font-semibold
                            text-primary transition-all duration-200
-                           hover:border-accent/50 hover:bg-primary-30/70
+                           hover:border-accent hover:bg-primary-30/70
                            active:scale-[0.99] sm:h-12 sm:gap-x-3"
             />
 
             <p className="mt-6 text-center text-xs leading-relaxed text-primary-70 lg:text-start">
-                New to APSco? Your account will be created automatically once you verify your phone number or sign in with Google.
+                {t("autoAccountNote")}
             </p>
         </section>
     )

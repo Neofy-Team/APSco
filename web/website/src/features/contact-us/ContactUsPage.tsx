@@ -1,8 +1,11 @@
+import { getTranslations } from "next-intl/server"
 
-export default function ContactUsPage() {
+export default async function ContactUsPage() {
+    const t = await getTranslations("contact")
+
     return (
         <div>
-            ContactUsPage
+            {t("title")}
         </div>
     )
 }

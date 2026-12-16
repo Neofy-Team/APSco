@@ -1,0 +1,30 @@
+{
+    "siteName": "APSco",
+    "defaultTitle": "APSco — Weiterdenken. Morgen gestalten",
+    "defaultDescription": "APSco entwickelt, fertigt und liefert präzise Produkte direkt ab Werk für Alltag, Bildung und Unternehmen.",
+    "languageSwitcher": {
+        "label": "Sprache auswählen",
+        "menuLabel": "Verfügbare Sprachen"
+    },
+    "breadcrumbs": {
+        "ariaLabel": "Brotkrümelnavigation",
+        "home": "Startseite",
+        "categories": "Kategorien",
+        "articles": "Artikel"
+    },
+    "slider": {
+        "carousel": "Karussell",
+        "slide": "Folie",
+        "prevSlide": "Vorherige Folie",
+        "nextSlide": "Nächste Folie",
+        "goToSlide": "Zu Folie {index} wechseln"
+    },
+    "notFound": {
+        "metaTitle": "Seite nicht gefunden",
+        "metaDescription": "Die angeforderte Seite existiert nicht oder wurde verschoben.",
+        "badge": "404-Fehler",
+        "title": "Seite nicht gefunden",
+        "description": "Die gesuchte Seite existiert leider nicht oder befindet sich unter einer neuen Adresse.",
+        "backHome": "Zur Startseite"
+    }
+}

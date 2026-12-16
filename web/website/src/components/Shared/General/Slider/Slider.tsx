@@ -2,9 +2,11 @@
 
 import { Children, isValidElement } from "react"
 import type { ReactNode } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import type { Swiper as SwiperType } from "swiper"
 import { A11y, Autoplay, EffectFade, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
+import { getLocaleDirection } from "@/i18n/routing"
 import "swiper/css"
 import "swiper/css/effect-fade"
 import "./Slider.css"
@@ -39,8 +41,14 @@ export default function Slider(
         pagination = true,
     }: SliderProps
 ) {
+    const locale = useLocale()
+    const dir = getLocaleDirection(locale)
+    const t = useTranslations("common.slider")
+
     return (
         <Swiper
+            key={dir}
+            dir={dir}
             modules={sliderModules}
             effect={effect}
             fadeEffect={{ crossFade: true }}
@@ -51,8 +59,11 @@ export default function Slider(
             pagination={pagination ? { clickable: true } : false}
             a11y={{
                 containerMessage: label,
-                containerRoleDescriptionMessage: "carousel",
-                itemRoleDescriptionMessage: "slide",
+                containerRoleDescriptionMessage: t("carousel"),
+                itemRoleDescriptionMessage: t("slide"),
+                prevSlideMessage: t("prevSlide"),
+                nextSlideMessage: t("nextSlide"),
+                paginationBulletMessage: t("goToSlide", { index: "{{index}}" }),
             }}
             onInit={handleInit}
             className={`slider ${className}`}

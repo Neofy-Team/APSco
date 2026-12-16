@@ -1,0 +1,30 @@
+{
+    "siteName": "APSco",
+    "defaultTitle": "APSco — Think ahead. Build tomorrow",
+    "defaultDescription": "APSco designs, manufactures and directly supplies precision products for everyday life, learning and business.",
+    "languageSwitcher": {
+        "label": "Select language",
+        "menuLabel": "Available languages"
+    },
+    "breadcrumbs": {
+        "ariaLabel": "Breadcrumb",
+        "home": "Home",
+        "categories": "Categories",
+        "articles": "Articles"
+    },
+    "slider": {
+        "carousel": "carousel",
+        "slide": "slide",
+        "prevSlide": "Previous slide",
+        "nextSlide": "Next slide",
+        "goToSlide": "Go to slide {index}"
+    },
+    "notFound": {
+        "metaTitle": "Page Not Found",
+        "metaDescription": "The page you are looking for does not exist.",
+        "badge": "404 Error",
+        "title": "Page not found",
+        "description": "The page you are looking for doesn’t exist or may have moved.",
+        "backHome": "Back to home"
+    }
+}

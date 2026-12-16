@@ -1,6 +1,7 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ChevronRight } from "lucide-react"
+import { getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
 import type { MenuCategory } from "@/lib/menuCategories"
 
 type CategoryHeroSectionProps = {
@@ -8,25 +9,31 @@ type CategoryHeroSectionProps = {
     categories: MenuCategory[],
 }
 
-export default function CategoryHeroSection({ category, categories }: CategoryHeroSectionProps) {
+export default async function CategoryHeroSection({ category, categories }: CategoryHeroSectionProps) {
+    const [tBreadcrumbs, tUi] = await Promise.all([
+        getTranslations("common.breadcrumbs"),
+        getTranslations("categories.ui"),
+    ])
+
     return (
         <section aria-labelledby="category-page-title"
                  className="glass bg-primary-10/60 px-3.5 pt-4 pb-4 text-primary
                             bg-[radial-gradient(ellipse_at_82%_45%,color-mix(in_srgb,var(--category-shades-20)_32%,transparent),transparent_70%)]
+                            rtl:bg-[radial-gradient(ellipse_at_18%_45%,color-mix(in_srgb,var(--category-shades-20)_32%,transparent),transparent_70%)]
                             min-[420px]:px-5 md:px-7 md:pt-6 md:pb-5 lg:px-8"
         >
-            <nav aria-label="Breadcrumb">
+            <nav aria-label={tBreadcrumbs("ariaLabel")}>
                 <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-primary-70">
                     <li>
                         <Link href="/" className="transition-colors hover:text-category">
-                            Home
+                            {tBreadcrumbs("home")}
                         </Link>
                     </li>
                     <li aria-hidden="true">
                         <ChevronRight className="size-3.5 text-primary-60 rtl:rotate-180" />
                     </li>
                     <li>
-                        <span>Categories</span>
+                        <span>{tBreadcrumbs("categories")}</span>
                     </li>
                     <li aria-hidden="true">
                         <ChevronRight className="size-3.5 text-primary-60 rtl:rotate-180" />
@@ -66,13 +73,13 @@ export default function CategoryHeroSection({ category, categories }: CategoryHe
                         <span className="rounded-sm border border-category/25 bg-category/10
                                          px-3 py-1.5 text-xs font-bold text-category"
                         >
-                            {category.items.length} specialized subcategories
+                            {tUi("specializedCount", { count: category.items.length })}
                         </span>
 
                         <span className="rounded-sm border border-primary/10 bg-primary-20/60
                                          px-3 py-1.5 text-xs font-semibold text-primary-80"
                         >
-                            Direct from APSco engineering
+                            {tUi("directBadge")}
                         </span>
                     </div>
                 </div>
@@ -100,7 +107,7 @@ export default function CategoryHeroSection({ category, categories }: CategoryHe
                 </div>
             </div>
 
-            <nav aria-label="Product categories"
+            <nav aria-label={tUi("categoriesNavAria")}
                  className="mt-5 border-t border-primary/10 pt-4 md:mt-6"
             >
                 <ul className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2

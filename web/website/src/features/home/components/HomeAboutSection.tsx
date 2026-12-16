@@ -1,7 +1,10 @@
+import { getTranslations } from "next-intl/server"
 import HomeAboutHands from "./HomeAboutHands"
 import HomeAboutHighlights from "./HomeAboutHighlights"
 
-export default function HomeAboutSection() {
+export default async function HomeAboutSection() {
+    const t = await getTranslations("home.about")
+
     return (
         <section id="about-apsco"
                  aria-labelledby="home-about-title"
@@ -9,19 +12,19 @@ export default function HomeAboutSection() {
         >
             <div className="px-5 pt-7 text-center md:px-[4.25%] lg:pt-[clamp(1.5rem,3vw,3.5rem)]">
                 <p className="text-s leading-tight font-bold text-accent">
-                    About us
+                    {t("eyebrow")}
                 </p>
-                <h2
-                    id="home-about-title"
-                    className="mt-2 text-3xl leading-[1.05] font-extrabold tracking-tight lg:mt-[.55vw]"
+                <h2 id="home-about-title"
+                    className="mt-2 text-2xl leading-tight font-extrabold tracking-tight md:text-3xl lg:mt-[.55vw]"
                 >
-                    <span className="block md:inline">Six areas.</span>
+                    <span className="block md:inline">{t("titlePart1")}</span>
                     {" "}
-                    <span className="block md:inline">One vision.</span>
+                    <span className="block md:inline">{t("titlePart2")}</span>
                 </h2>
-                <p className="mx-auto mt-3 max-w-[40ch] text-l leading-[1.35] text-balance
-                              text-primary-90 lg:mt-[.9vw]">
-                    At APSco, ideas become products for the varied needs of everyday life and business.
+                <p className="mx-auto mt-3 max-w-[44ch] text-s leading-relaxed text-balance
+                              text-primary-90 md:text-m lg:mt-[.8vw] lg:text-l"
+                >
+                    {t("description")}
                 </p>
             </div>
 

@@ -1,0 +1,45 @@
+{
+    "header": {
+        "logoAlt": "APSco",
+        "openMenu": "فتح القائمة",
+        "closeMenu": "إغلاق القائمة",
+        "viewProducts": "عرض المنتجات",
+        "nav": {
+            "categories": "الفئات",
+            "whatWeDo": "مجالاتنا",
+            "aboutUs": "من نحن",
+            "contact": "تواصل معنا"
+        },
+        "megaMenu": {
+            "subcategoriesCount": "{count} فئات فرعية",
+            "showingSubcategories": "عرض {shown} من أصل {total} فئة فرعية",
+            "viewMore": "عرض المزيد"
+        }
+    },
+    "footer": {
+        "tagline": "فكّر للمستقبل. ابنِ الغد",
+        "aboutColumn": {
+            "title": "عن APSco",
+            "aboutUs": "من نحن",
+            "whatWeDo": "ماذا نقدم",
+            "ourProcess": "منهجية العمل"
+        },
+        "productsColumn": {
+            "title": "المنتجات",
+            "medicalProducts": "المنتجات الطبية",
+            "espressoMachine": "ماكينة الإسبريسو",
+            "learningKits": "الحقائب التعليمية",
+            "moreProducts": "المزيد من المنتجات"
+        },
+        "contact": {
+            "title": "التواصل",
+            "subtitle": "تحدث مع فريق APSco"
+        },
+        "copyright": "APSco، جميع الحقوق محفوظة.",
+        "social": {
+            "telegram": "تيليجرام",
+            "instagram": "إنستغرام",
+            "whatsapp": "واتساب"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "siteName": "APSco",
+    "defaultTitle": "APSco — فكّر للمستقبل. ابنِ الغد",
+    "defaultDescription": "تبتكر APSco وتصنّع وتورّد مباشرةً منتجات هندسية دقيقة للحياة اليومية والتعليم وقطاع الأعمال.",
+    "languageSwitcher": {
+        "label": "اختر اللغة",
+        "menuLabel": "اللغات المتاحة"
+    },
+    "breadcrumbs": {
+        "ariaLabel": "مسار التنقل",
+        "home": "الرئيسية",
+        "categories": "الفئات",
+        "articles": "المقالات"
+    },
+    "slider": {
+        "carousel": "عرض شرائح",
+        "slide": "شريحة",
+        "prevSlide": "الشريحة السابقة",
+        "nextSlide": "الشريحة التالية",
+        "goToSlide": "الانتقال إلى الشريحة {index}"
+    },
+    "notFound": {
+        "metaTitle": "الصفحة غير موجودة",
+        "metaDescription": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+        "badge": "خطأ 404",
+        "title": "لم يتم العثور على الصفحة",
+        "description": "الصفحة التي تبحث عنها غير متوفرة أو ربما انتقلت إلى عنوان آخر.",
+        "backHome": "العودة إلى الرئيسية"
+    }
+}

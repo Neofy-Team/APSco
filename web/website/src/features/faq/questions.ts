@@ -1,41 +1,88 @@
-import { homeProductCategories } from "@/lib/productCategories"
+import { getTranslations } from "next-intl/server"
 
-export const questions = [
-    {
-        topic: "Products",
-        question: "What does APSco make?",
-        answer: `Our six product categories include ${new Intl.ListFormat("en").format(homeProductCategories.map(item => item.title.toLowerCase()))}.`,
-        link: { title: "Explore our products", href: "/#our-products" },
+export type FaqTopicId = "all" | "products" | "process" | "partnerships"
+
+export type FaqItem = {
+    id: string,
+    topicId: Exclude<FaqTopicId, "all">,
+    question: string,
+    answer: string,
+    link?: {
+        title: string,
+        href: string,
     },
-    {
-        topic: "Products",
-        question: "How can I check the specifications of a product?",
-        answer: "Include the product name or model in your enquiry and tell us which details you need, such as dimensions, materials or compatibility.",
-    },
-    {
-        topic: "Products",
-        question: "Can I buy directly from APSco?",
-        answer: "Yes. APSco supplies products directly. For availability and pricing, include the product, quantity and destination in your enquiry.",
-    },
-    {
-        topic: "Our process",
-        question: "How does an idea become a finished product?",
-        answer: "We begin by identifying what the product needs to do. Design and manufacturing follow, then we review the finished product before sales and supply.",
-        link: { title: "See our process", href: "/#our-process" },
-    },
-    {
-        topic: "Our process",
-        question: "When does product review take place?",
-        answer: "Product review comes after manufacturing. It gives the team a chance to check the details of the finished design before supply.",
-    },
-    {
-        topic: "Partnerships",
-        question: "How can I introduce a partnership idea?",
-        answer: "Tell us about your organization, the product area you’re interested in and what you’d like to work on together. Include a contact person for follow-up.",
-    },
-    {
-        topic: "Partnerships",
-        question: "What should I include in a bulk enquiry?",
-        answer: "List the products and estimated quantities, the delivery destination and your preferred timeframe. Mention any specific packaging needs.",
-    },
-]
+}
+
+export type FaqTopicOption = {
+    id: FaqTopicId,
+    title: string,
+}
+
+export async function getLocalizedFaqData(): Promise<{
+    topics: FaqTopicOption[],
+    questions: FaqItem[],
+}> {
+    const t = await getTranslations("faq")
+
+    const topics: FaqTopicOption[] = [
+        { id: "all", title: t("topics.all") },
+        { id: "products", title: t("topics.products") },
+        { id: "process", title: t("topics.process") },
+        { id: "partnerships", title: t("topics.partnerships") },
+    ]
+
+    const questions: FaqItem[] = [
+        {
+            id: "whatApscoMakes",
+            topicId: "products",
+            question: t("items.whatApscoMakes.question"),
+            answer: t("items.whatApscoMakes.answer"),
+            link: {
+                title: t("items.whatApscoMakes.linkTitle"),
+                href: "/#our-products",
+            },
+        },
+        {
+            id: "checkSpecifications",
+            topicId: "products",
+            question: t("items.checkSpecifications.question"),
+            answer: t("items.checkSpecifications.answer"),
+        },
+        {
+            id: "buyDirectly",
+            topicId: "products",
+            question: t("items.buyDirectly.question"),
+            answer: t("items.buyDirectly.answer"),
+        },
+        {
+            id: "ideaToProduct",
+            topicId: "process",
+            question: t("items.ideaToProduct.question"),
+            answer: t("items.ideaToProduct.answer"),
+            link: {
+                title: t("items.ideaToProduct.linkTitle"),
+                href: "/#our-process",
+            },
+        },
+        {
+            id: "whenProductReview",
+            topicId: "process",
+            question: t("items.whenProductReview.question"),
+            answer: t("items.whenProductReview.answer"),
+        },
+        {
+            id: "partnershipIdea",
+            topicId: "partnerships",
+            question: t("items.partnershipIdea.question"),
+            answer: t("items.partnershipIdea.answer"),
+        },
+        {
+            id: "bulkEnquiry",
+            topicId: "partnerships",
+            question: t("items.bulkEnquiry.question"),
+            answer: t("items.bulkEnquiry.answer"),
+        },
+    ]
+
+    return { topics, questions }
+}

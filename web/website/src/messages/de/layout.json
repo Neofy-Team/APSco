@@ -1,0 +1,45 @@
+{
+    "header": {
+        "logoAlt": "APSco",
+        "openMenu": "Menü öffnen",
+        "closeMenu": "Menü schließen",
+        "viewProducts": "Produkte ansehen",
+        "nav": {
+            "categories": "Kategorien",
+            "whatWeDo": "Was wir tun",
+            "aboutUs": "Über uns",
+            "contact": "Kontakt"
+        },
+        "megaMenu": {
+            "subcategoriesCount": "{count} Unterkategorien",
+            "showingSubcategories": "{shown} von {total} Unterkategorien",
+            "viewMore": "Mehr anzeigen"
+        }
+    },
+    "footer": {
+        "tagline": "Weiterdenken. Morgen gestalten",
+        "aboutColumn": {
+            "title": "Über APSco",
+            "aboutUs": "Über uns",
+            "whatWeDo": "Was wir tun",
+            "ourProcess": "Unser Prozess"
+        },
+        "productsColumn": {
+            "title": "Produkte",
+            "medicalProducts": "Medizinprodukte",
+            "espressoMachine": "Espressomaschine",
+            "learningKits": "Lernsets",
+            "moreProducts": "Weitere Produkte"
+        },
+        "contact": {
+            "title": "Kontakt",
+            "subtitle": "Mit dem APSco-Team sprechen"
+        },
+        "copyright": "APSco, Alle Rechte vorbehalten.",
+        "social": {
+            "telegram": "Telegram",
+            "instagram": "Instagram",
+            "whatsapp": "WhatsApp"
+        }
+    }
+}

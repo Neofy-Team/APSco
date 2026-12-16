@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { LayoutGrid, List } from "lucide-react"
+import { useTranslations } from "next-intl"
 import BaseButton from "@/components/Ui/BaseButton"
 import type { MenuCategory } from "@/lib/menuCategories"
 import SubcategoryCard from "./SubcategoryCard"
@@ -12,6 +13,7 @@ type CategorySubcategoriesSectionProps = {
 }
 
 export default function CategorySubcategoriesSection({ category }: CategorySubcategoriesSectionProps) {
+    const t = useTranslations("categories.ui")
     const [viewMode, setViewMode] = useState<SubcategoryViewMode>("grid")
 
     const activeToggleClass = "bg-category text-b shadow-[0_6px_16px_-6px_color-mix(in_srgb,var(--category)_70%,transparent)]"
@@ -31,24 +33,25 @@ export default function CategorySubcategoriesSection({ category }: CategorySubca
             >
                 <div>
                     <h2 id="subcategories-heading" className="sr-only">
-                        {category.title} subcategories
+                        {t("srHeading", { category: category.title })}
                     </h2>
                     <p className="text-s font-semibold text-primary-80 min-[420px]:text-m">
-                        Showing{" "}
-                        <span className="font-extrabold text-category">
-                            {category.items.length}
-                        </span>
-                        {" "}subcategories
+                        {t.rich("showingCount", {
+                            count: category.items.length,
+                            highlight: chunks => (
+                                <span className="font-extrabold text-category">{chunks}</span>
+                            ),
+                        })}
                     </p>
                 </div>
 
                 <div role="group"
-                     aria-label="Subcategory layout view"
+                     aria-label={t("viewToggleAria")}
                      className="inline-flex items-center gap-1 rounded-sm border
                                 border-primary/25 bg-primary-20/60 p-1"
                 >
                     <BaseButton
-                        ariaLabel="Grid view"
+                        ariaLabel={t("gridView")}
                         ariaPressed={viewMode === "grid"}
                         onClick={() => setViewMode("grid")}
                         icon={<LayoutGrid aria-hidden="true" className="size-4" />}
@@ -58,7 +61,7 @@ export default function CategorySubcategoriesSection({ category }: CategorySubca
                     />
 
                     <BaseButton
-                        ariaLabel="Compact list view"
+                        ariaLabel={t("listView")}
                         ariaPressed={viewMode === "list"}
                         onClick={() => setViewMode("list")}
                         icon={<List aria-hidden="true" className="size-4" />}
@@ -72,10 +75,10 @@ export default function CategorySubcategoriesSection({ category }: CategorySubca
             {category.items.length === 0 ? (
                 <div className="py-14 text-center">
                     <p className="text-l font-bold text-primary">
-                        No subcategories available yet
+                        {t("emptyTitle")}
                     </p>
                     <p className="mt-1 text-s text-primary-70">
-                        New subcategories for {category.title} will appear here soon.
+                        {t("emptyDescription", { category: category.title })}
                     </p>
                 </div>
             ) : (

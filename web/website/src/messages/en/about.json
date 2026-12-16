@@ -1,0 +1,36 @@
+{
+    "meta": {
+        "title": "About us",
+        "description": "See how APSco brings design, manufacturing and direct supply together for the places where people live, learn and work."
+    },
+    "hero": {
+        "imageAlt": "A technician making a fine adjustment to an espresso machine assembly",
+        "eyebrow": "About APSco",
+        "titleLine1": "Designed for use.",
+        "titleLine2": "Made by APSco.",
+        "description": "We design, manufacture and supply products for the places where people live, learn and work.",
+        "cta": "Explore our work"
+    },
+    "approach": {
+        "eyebrow": "Our approach",
+        "title": "What goes into a simple turn of a dial?",
+        "principles": {
+            "person": {
+                "title": "Start with the person",
+                "text": "Think about making coffee while watching milk rise in a pitcher. Can you find the steam dial without looking away? Questions like this help us decide where a control belongs and how it should feel."
+            },
+            "details": {
+                "title": "Make the details work together",
+                "text": "A dial is only one part of an assembly. Its shape, the clearance around it and the way it connects to the mechanism all affect how it turns. That’s where design and manufacturing meet."
+            },
+            "maker": {
+                "title": "Keep the maker within reach",
+                "text": "We supply our products directly. When you need to discuss a design detail, a particular use or a partnership, you can bring that question to the people who make the product."
+            }
+        }
+    },
+    "cta": {
+        "title": "Have a product or partnership in mind?",
+        "button": "Contact us"
+    }
+}

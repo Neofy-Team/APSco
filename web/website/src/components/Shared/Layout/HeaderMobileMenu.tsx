@@ -1,27 +1,33 @@
 import type { CSSProperties } from "react"
-import Link from "next/link"
 import { ArrowRight, ChevronDown } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import BaseButton from "@/components/Ui/BaseButton"
-import { MEGA_MENU_PREVIEW_COUNT, menuCategories } from "@/lib/menuCategories"
+import { Link } from "@/i18n/navigation"
+import { MEGA_MENU_PREVIEW_COUNT } from "@/lib/menuCategories"
+import type { MenuCategory } from "@/lib/menuCategories"
 import "./HeaderMobileMenu.css"
 
 type HeaderMobileMenuProps = {
     links: { id: number, title: string, href: string, hasMenu?: boolean }[],
+    categories: MenuCategory[],
 }
 
 function formatNumber(index: number) {
     return String(index + 1).padStart(2, "0")
 }
 
-export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
+export default async function HeaderMobileMenu({ links, categories }: HeaderMobileMenuProps) {
+    const t = await getTranslations("layout.header")
+
     return (
         <div id="mobile-menu"
-             className="mobile-menu absolute inset-x-3 top-16 pt-2
-                        group-data-[scrolled=true]:top-13 md:inset-x-5 lg:hidden"
+             className="mobile-menu absolute inset-x-3 top-14 pt-2
+                        group-data-[scrolled=true]:top-12 md:inset-x-5 md:top-15
+                        md:group-data-[scrolled=true]:top-13 lg:hidden"
         >
             <div className="glass bg-primary-10/95">
                 <nav data-lenis-prevent
-                     className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain p-3 md:p-5"
+                     className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain p-3 md:p-5"
                 >
                     <ul className="flex flex-col">
                         {links.map((link, index) => (
@@ -32,19 +38,19 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                                 {link.hasMenu ? (
                                     <details className="group/menu">
                                         <summary className="mobile-summary flex cursor-pointer items-center
-                                                            justify-between py-4 text-m font-bold"
+                                                            justify-between py-3.5 text-s font-bold md:py-4 md:text-m"
                                         >
                                             {link.title}
 
                                             <ChevronDown
                                                 aria-hidden="true"
-                                                className="size-5 transition-transform duration-300
-                                                           group-open/menu:rotate-180"
+                                                className="size-4.5 transition-transform duration-300
+                                                           group-open/menu:rotate-180 md:size-5"
                                             />
                                         </summary>
 
                                         <ul className="flex flex-col gap-y-1 pb-3">
-                                            {menuCategories.map((category, categoryIndex) => {
+                                            {categories.map((category, categoryIndex) => {
                                                 const previewItems = category.items.slice(0, MEGA_MENU_PREVIEW_COUNT)
 
                                                 return (
@@ -55,10 +61,11 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                                                                             open:bg-accent/10"
                                                         >
                                                             <summary className="mobile-summary flex cursor-pointer items-center
-                                                                                justify-between gap-x-3 px-3 py-3 font-bold
-                                                                                text-primary-80 group-open/category:text-accent"
+                                                                                justify-between gap-x-3 px-3 py-2.5 text-s
+                                                                                font-bold text-primary-80
+                                                                                group-open/category:text-accent md:py-3"
                                                             >
-                                                                <span className="flex items-baseline gap-x-3">
+                                                                <span className="flex items-baseline gap-x-2.5">
                                                                     <span className="text-xs text-accent">
                                                                         {formatNumber(categoryIndex)}
                                                                     </span>
@@ -81,7 +88,7 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                                                                                 className="flex flex-col border-b border-primary/10
                                                                                            py-2.5 transition-colors hover:text-accent"
                                                                             >
-                                                                                <span className="text-m font-bold">{item.title}</span>
+                                                                                <span className="text-s font-bold md:text-m">{item.title}</span>
                                                                                 <span className="text-xs text-primary-70">{item.subtitle}</span>
                                                                             </Link>
                                                                         </li>
@@ -95,7 +102,7 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                                                                                font-extrabold text-b transition-colors duration-200
                                                                                hover:bg-accent-tints-40"
                                                                 >
-                                                                    View more
+                                                                    {t("megaMenu.viewMore")}
                                                                     <ArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
                                                                 </Link>
                                                             </div>
@@ -108,7 +115,8 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                                 ) : (
                                     <Link
                                         href={link.href}
-                                        className="block py-4 text-m font-bold transition-colors hover:text-accent"
+                                        className="block py-3.5 text-s font-bold transition-colors hover:text-accent
+                                                   md:py-4 md:text-m"
                                     >
                                         {link.title}
                                     </Link>
@@ -117,12 +125,11 @@ export default function HeaderMobileMenu({ links }: HeaderMobileMenuProps) {
                         ))}
                     </ul>
 
-                    <div className="mt-3 flex items-center justify-between gap-x-4 border-t border-primary/10 pt-4
-                                    md:justify-end"
-                    >
-                        <BaseButton title="View Products" className="bg-accent-shades-10 text-b p-2.5 font-bold md:hidden" />
-
-                        <p className="font-bold"><span className="text-accent-shades-10">EN</span> / FA</p>
+                    <div className="mt-3 border-t border-primary/10 pt-3.5 md:hidden">
+                        <BaseButton
+                            title={t("viewProducts")}
+                            className="w-full bg-accent-shades-10 py-2.5 text-xs font-bold text-b"
+                        />
                     </div>
                 </nav>
             </div>

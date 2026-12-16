@@ -1,32 +1,32 @@
 import { Box, Lightbulb, Settings } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
-const highlights = [
+const highlightDefinitions = [
     {
-        title: "Creative thinking",
-        description: "Ideas with purpose",
+        id: "creativeThinking" as const,
         Icon: Box,
         iconColor: "text-accent",
     },
     {
-        title: "Precision manufacturing",
-        description: "Turning ideas into products",
+        id: "precisionManufacturing" as const,
         Icon: Settings,
         iconColor: "text-primary",
     },
     {
-        title: "Direct access",
-        description: "Products from the maker",
+        id: "directAccess" as const,
         Icon: Lightbulb,
         iconColor: "text-accent",
     },
 ]
 
-export default function HomeAboutHighlights() {
+export default async function HomeAboutHighlights() {
+    const t = await getTranslations("home.about.highlights")
+
     return (
         <div className="px-5 pb-6 md:px-[4.25%] lg:pb-[clamp(1.25rem,2.2vw,2.75rem)]">
             <ul className="grid border-t border-primary-50/50 md:grid-cols-3 lg:pt-[clamp(.5rem,1vw,1.25rem)]">
-                {highlights.map(({ title, description, Icon, iconColor }) => (
-                    <li key={title}
+                {highlightDefinitions.map(({ id, Icon, iconColor }) => (
+                    <li key={id}
                         className="flex items-center gap-4 border-t border-primary-50/50 py-4
                                    first:border-t-0 md:flex-col md:justify-start md:gap-3
                                    md:border-t-0 md:border-s md:px-3 md:pt-5 md:pb-0 md:text-center
@@ -44,10 +44,10 @@ export default function HomeAboutHighlights() {
                         </span>
                         <div className="min-w-0">
                             <h3 className="text-l leading-tight font-bold text-balance">
-                                {title}
+                                {t(`${id}.title`)}
                             </h3>
                             <p className="mt-0.5 text-s leading-tight text-primary-90 lg:mt-[.3vw]">
-                                {description}
+                                {t(`${id}.description`)}
                             </p>
                         </div>
                     </li>

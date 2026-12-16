@@ -1,30 +1,33 @@
-import BaseButton from "@/components/Ui/BaseButton"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { getTranslations } from "next-intl/server"
+import BaseButton from "@/components/Ui/BaseButton"
 
-export default function HomeContactSection() {
+export default async function HomeContactSection() {
+    const t = await getTranslations("home.contact")
+
     return (
         <section id="start-a-conversation"
                  aria-labelledby="home-contact-title"
                  className="glass grid items-center bg-accent-shades-30/85 px-5 py-6 text-primary
-                            lg:grid-cols-[minmax(0,45.5fr)_minmax(0,54.5fr)] lg:px-[2.9%]
-                            lg:py-[clamp(.55rem,.8vw,1.1rem)]"
+                            lg:grid-cols-[minmax(0,34fr)_minmax(0,66fr)] lg:gap-x-8
+                            lg:px-[2.9%] lg:py-7"
         >
-            <div className="lg:col-start-2 lg:row-start-1">
+            <div className="text-start lg:col-start-2 lg:row-start-1">
                 <h2 id="home-contact-title"
-                    className="text-3xl leading-[1.06] font-extrabold tracking-tight"
+                    className="text-xl leading-snug font-extrabold tracking-tight text-w md:text-2xl"
                 >
-                    Building tomorrow, together.
+                    {t("title")}
                 </h2>
-                <p className="mt-1.5 text-l leading-tight lg:mt-[.4vw]">
-                    For product enquiries and partnerships, connect with APSco.
+                <p className="mt-1.5 text-s leading-relaxed text-primary-90 md:text-m">
+                    {t("description")}
                 </p>
-                <div className="mt-3 flex lg:mt-[.55vw] lg:justify-end">
+                <div className="mt-4 flex justify-start">
                     <BaseButton
-                        title="Start a conversation"
-                        className="inline-flex items-center gap-1.5 bg-accent px-4 py-2
-                                   text-s leading-tight font-extrabold text-b
-                                   lg:px-[1.55vw] lg:py-[.7vw]"
-                        icon={<ArrowRight aria-hidden="true" className="size-[1.2em] shrink-0 rtl:rotate-180" />}
+                        title={t("cta")}
+                        className="inline-flex items-center gap-2 bg-accent px-4 py-2.5
+                                   text-xs leading-none font-extrabold text-b
+                                   md:px-5 md:text-s"
+                        icon={<ArrowRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />}
                         disabled
                     />
                 </div>
@@ -35,9 +38,9 @@ export default function HomeContactSection() {
                 viewBox="4 4 16 16"
                 strokeLinecap="butt"
                 strokeLinejoin="miter"
-                strokeWidth={2.45}
-                className="hidden size-[clamp(4.25rem,10.15vw,11.4rem)] text-accent
-                           lg:col-start-1 lg:row-start-1 lg:block rtl:-scale-x-100"
+                strokeWidth={2.2}
+                className="hidden text-accent lg:col-start-1 lg:row-start-1 lg:block
+                           lg:size-22 xl:size-26 rtl:-scale-x-100"
             />
         </section>
     )

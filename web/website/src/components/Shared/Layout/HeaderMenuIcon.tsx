@@ -32,15 +32,14 @@ const BOT_GEAR_PATH = buildGearPath(8, 4.3, 2.9, 1.35, -27.2)
 
 export default function HeaderMenuIcon() {
     return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 36 28"
-            className="menu-press h-7 w-9 rtl:-scale-x-100"
+        <svg aria-hidden="true"
+             viewBox="0 0 36 28"
+             className="menu-press h-5.5 w-7 md:h-6 md:w-8 rtl:-scale-x-100"
         >
             <defs>
                 <mask id="menu-press-blade-mask">
-                    <rect x="-4" y="-4" width="44" height="36" fill="white" />
-                    <circle cx="18" cy="14" r="2.35" fill="black" className="menu-press-hub-cutout" />
+                    <rect x="-4" y="-4" width="44" height="36" className="fill-w" />
+                    <circle cx="18" cy="14" r="2.35" className="menu-press-hub-cutout fill-b" />
                 </mask>
             </defs>
 

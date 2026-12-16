@@ -1,47 +1,52 @@
-import BaseButton from "@/components/Ui/BaseButton"
 import { ArrowRight } from "lucide-react"
-import { homeProductCategories } from "@/lib/productCategories"
+import { getTranslations } from "next-intl/server"
+import BaseButton from "@/components/Ui/BaseButton"
+import { getHomeProductCategories } from "@/lib/productCategories"
 import HomeProductCard from "./HomeProductCard"
 
-export default function HomeProductsSection() {
+export default async function HomeProductsSection() {
+    const [t, categories] = await Promise.all([
+        getTranslations("home.products"),
+        getHomeProductCategories(),
+    ])
+
     return (
         <section id="our-products"
                  aria-labelledby="home-products-title"
-                 className="glass bg-primary-10/50 px-5 pt-6 pb-5 text-primary
+                 className="glass bg-primary-10/50 px-5 pt-6 pb-6 text-primary
                             bg-[radial-gradient(ellipse_at_48%_72%,var(--primary-30),transparent_78%)]
-                            md:px-[4.25%] lg:pe-[3.2%] lg:pt-[clamp(.65rem,1.05vw,1.35rem)]
-                            lg:pb-[clamp(.5rem,.85vw,1.1rem)]"
+                            md:px-[4.25%] lg:px-[3.2%] lg:py-7"
         >
-            <div className="grid gap-y-3 md:grid-cols-[1fr_auto] md:items-start">
-                <div className="md:col-start-2 md:row-start-1 md:text-end">
-                    <p className="text-s leading-tight font-bold text-accent">
-                        What we do
+            <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="text-start">
+                    <p className="text-xs leading-snug font-bold text-accent md:text-s">
+                        {t("eyebrow")}
                     </p>
-                    <h2
-                        id="home-products-title"
-                        className="mt-0.5 text-3xl leading-none font-extrabold tracking-tight"
+                    <h2 id="home-products-title"
+                        className="mt-1 text-2xl leading-tight font-extrabold tracking-tight md:text-3xl"
                     >
-                        Our product world
+                        {t("title")}
                     </h2>
-                    <p className="mt-0.5 text-s leading-tight font-bold text-accent">
-                        Made by APSco
+                    <p className="mt-1 text-xs leading-snug font-bold text-accent md:text-s">
+                        {t("madeBy")}
                     </p>
                 </div>
 
                 <BaseButton
-                    title="All products"
-                    className="inline-flex w-fit items-center gap-1.5 text-s font-bold
-                               underline underline-offset-6 md:col-start-1 md:row-start-1 md:mt-[.65vw]"
-                    icon={<ArrowRight aria-hidden="true" className="size-[1.15em] rtl:rotate-180" />}
+                    title={t("allProducts")}
+                    className="inline-flex w-fit items-center gap-1.5 text-xs font-bold
+                               underline underline-offset-6 md:text-s"
+                    icon={<ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0 rtl:rotate-180" />}
                     disabled
                 />
             </div>
 
-            <ul className="mt-3 grid gap-x-5 gap-y-3 min-[480px]:grid-cols-2
-                           md:mx-[3.8%] md:-mt-[clamp(.5rem,1.6vw,1.9rem)] md:grid-cols-3
-                           md:[direction:rtl] md:gap-x-[clamp(1.5rem,5.8vw,6rem)] md:gap-y-[.65vw]">
-                {homeProductCategories.map(category => (
-                    <HomeProductCard key={category.number} category={category} />
+            <ul className="mt-5 grid gap-x-5 gap-y-4 min-[480px]:grid-cols-2
+                           md:mx-[2.5%] md:mt-6 md:grid-cols-3
+                           md:gap-x-[clamp(1.5rem,5vw,5.25rem)] md:gap-y-5"
+            >
+                {categories.map(category => (
+                    <HomeProductCard key={category.id} category={category} />
                 ))}
             </ul>
         </section>

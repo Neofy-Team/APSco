@@ -1,0 +1,148 @@
+{
+    "meta": {
+        "notFoundTitle": "Category Not Found",
+        "subcategoriesTitle": "{category} Subcategories"
+    },
+    "ui": {
+        "specializedCount": "{count} specialized subcategories",
+        "directBadge": "Direct from APSco engineering",
+        "categoriesNavAria": "Product categories",
+        "srHeading": "{category} subcategories",
+        "showingCount": "Showing <highlight>{count}</highlight> subcategories",
+        "viewToggleAria": "Subcategory layout view",
+        "gridView": "Grid view",
+        "listView": "Compact list view",
+        "emptyTitle": "No subcategories available yet",
+        "emptyDescription": "New subcategories for {category} will appear here soon."
+    },
+    "imageLabels": {
+        "espresso": "brushed stainless-steel espresso machine",
+        "industrial": "precision desktop engineering equipment",
+        "speakers": "modern acoustic home equipment",
+        "learning": "modular STEM learning kit components",
+        "robotics": "modular mechanical construction kit",
+        "medical": "clinical vital-signs monitor unit"
+    },
+    "catalog": {
+        "espresso-machines": {
+            "title": "Espresso machines",
+            "tagline": "Precision extraction systems",
+            "description": "Explore professional and home espresso equipment engineered for thermal stability, consistent pressure, and everyday barista craftsmanship.",
+            "imageAlt": "A brushed stainless-steel espresso machine",
+            "items": {
+                "1": { "title": "Single Boiler Espresso Machine", "subtitle": "Compact, 15 bar pump" },
+                "2": { "title": "Dual Boiler Espresso Machine", "subtitle": "Brew and steam together" },
+                "3": { "title": "Lever Espresso Machine", "subtitle": "Manual pressure profiling" },
+                "4": { "title": "Semi-Automatic Espresso Machine", "subtitle": "Programmable shot volume" },
+                "5": { "title": "Super-Automatic Espresso Machine", "subtitle": "Bean to cup in one touch" },
+                "6": { "title": "Capsule Espresso Machine", "subtitle": "Fast and mess free" },
+                "7": { "title": "Portable Espresso Maker", "subtitle": "Hand-powered, travel size" },
+                "8": { "title": "Burr Coffee Grinder", "subtitle": "Stepless grind adjustment" },
+                "9": { "title": "Milk Frother", "subtitle": "Hot and cold foam" },
+                "10": { "title": "Barista Accessories Kit", "subtitle": "Tamper, pitcher and scale" },
+                "11": { "title": "Commercial Rotary Espresso Unit", "subtitle": "Plumbed-in, volumetric dosing" },
+                "12": { "title": "Precision Knock Box & Tamping Station", "subtitle": "Heavy-duty stainless steel" }
+            }
+        },
+        "industrial-devices": {
+            "title": "Industrial devices",
+            "tagline": "Automation & control hardware",
+            "description": "Discover rugged industrial control, sensing, and power modules built for continuous factory operation and reliable system integration.",
+            "imageAlt": "Industrial control and desktop engineering hardware",
+            "items": {
+                "1": { "title": "Programmable Logic Controller", "subtitle": "24 I/O, Modbus ready" },
+                "2": { "title": "Variable Frequency Drive", "subtitle": "0.75 to 15 kW" },
+                "3": { "title": "Industrial HMI Touch Panel", "subtitle": "10.1 inch, IP65 front" },
+                "4": { "title": "Proximity Sensor", "subtitle": "Inductive, M18 body" },
+                "5": { "title": "Servo Motor and Driver", "subtitle": "Closed-loop motion kit" },
+                "6": { "title": "Industrial Ethernet Switch", "subtitle": "8 ports, DIN rail mount" },
+                "7": { "title": "Solid State Relay", "subtitle": "40 A, heat sink included" },
+                "8": { "title": "Switching Power Supply", "subtitle": "24 V DC, 10 A" },
+                "9": { "title": "Temperature Controller", "subtitle": "PID, dual output" },
+                "10": { "title": "Rotary Encoder", "subtitle": "1024 pulses per revolution" },
+                "11": { "title": "Safety Light Curtain", "subtitle": "Fast optical machine guarding" },
+                "12": { "title": "DIN Rail Circuit Breaker", "subtitle": "Overload and short-circuit protection" }
+            }
+        },
+        "speakers": {
+            "title": "Speakers",
+            "tagline": "Acoustic systems & studio monitors",
+            "description": "Browse portable, architectural, and studio-grade speaker systems tuned for clear vocal presence, balanced staging, and deep low-end response.",
+            "imageAlt": "Modern acoustic speaker and home audio series",
+            "items": {
+                "1": { "title": "Portable Bluetooth Speaker", "subtitle": "20 hours playtime" },
+                "2": { "title": "Bookshelf Speaker Pair", "subtitle": "Two-way passive design" },
+                "3": { "title": "Floorstanding Tower Speaker", "subtitle": "Deep, extended bass" },
+                "4": { "title": "Powered Studio Monitor", "subtitle": "5 inch, bi-amplified" },
+                "5": { "title": "Soundbar with Subwoofer", "subtitle": "2.1 channel, HDMI ARC" },
+                "6": { "title": "Smart Wi-Fi Speaker", "subtitle": "Multi-room streaming" },
+                "7": { "title": "Outdoor Waterproof Speaker", "subtitle": "IPX7 rated" },
+                "8": { "title": "Ceiling In-Wall Speaker", "subtitle": "Flush mount, 6.5 inch" },
+                "9": { "title": "Subwoofer 10 inch", "subtitle": "Front-firing, 300 W" },
+                "10": { "title": "PA Speaker System", "subtitle": "Portable with mixer" },
+                "11": { "title": "Desktop Nearfield Monitor", "subtitle": "Compact aluminum enclosure" },
+                "12": { "title": "Acoustic Line Array Column", "subtitle": "Wide horizontal dispersion" }
+            }
+        },
+        "learning-kits": {
+            "title": "Learning kits",
+            "tagline": "Hands-on STEM & robotics sets",
+            "description": "Build, code, and experiment with structured educational kits designed to turn electronics, mechanics, and robotics concepts into real projects.",
+            "imageAlt": "A learning kit with perforated wooden pieces and a storage case",
+            "items": {
+                "1": { "title": "Beginner Electronics Kit", "subtitle": "Breadboard and 60 parts" },
+                "2": { "title": "Arduino Starter Kit", "subtitle": "15 guided projects" },
+                "3": { "title": "Robotics Building Kit", "subtitle": "Wheels, motors and chassis" },
+                "4": { "title": "Solar Energy Science Kit", "subtitle": "Learn clean power basics" },
+                "5": { "title": "Wooden Mechanics Kit", "subtitle": "Gears, levers and pulleys" },
+                "6": { "title": "Chemistry Experiment Kit", "subtitle": "Safe classroom reagents" },
+                "7": { "title": "Coding Robot for Kids", "subtitle": "Screen-free programming" },
+                "8": { "title": "Microscope Discovery Set", "subtitle": "40x to 1000x zoom" },
+                "9": { "title": "Smart Home Learning Kit", "subtitle": "Sensors and relays" },
+                "10": { "title": "3D Puzzle Engineering Kit", "subtitle": "Build, test, improve" },
+                "11": { "title": "Robotic Arm Assembly Kit", "subtitle": "4-axis servo motion control" },
+                "12": { "title": "IoT Weather Station Lab", "subtitle": "Cloud telemetry and sensors" }
+            }
+        },
+        "medical-equipment": {
+            "title": "Medical equipment",
+            "tagline": "Clinical monitoring & diagnostics",
+            "description": "Dependable diagnostic instruments and patient-care devices designed for fast readings, ergonomic handling, and clinical accuracy.",
+            "imageAlt": "A patient monitor displaying a green waveform",
+            "items": {
+                "1": { "title": "Patient Monitor", "subtitle": "ECG, SpO2 and NIBP" },
+                "2": { "title": "Digital Blood Pressure Monitor", "subtitle": "Upper arm, memory for 2 users" },
+                "3": { "title": "Pulse Oximeter", "subtitle": "OLED display, fast reading" },
+                "4": { "title": "Infrared Thermometer", "subtitle": "Non-contact, 1 second" },
+                "5": { "title": "Portable Nebulizer", "subtitle": "Quiet compressor unit" },
+                "6": { "title": "Digital Stethoscope", "subtitle": "Noise-reducing audio" },
+                "7": { "title": "Ultrasound Scanner", "subtitle": "Handheld, wireless probe" },
+                "8": { "title": "Electric Examination Bed", "subtitle": "Height adjustable" },
+                "9": { "title": "Glucose Meter Kit", "subtitle": "Strips and lancets included" },
+                "10": { "title": "Surgical Light", "subtitle": "LED, shadow-free" },
+                "11": { "title": "12-Channel ECG Recorder", "subtitle": "High-resolution thermal print" },
+                "12": { "title": "Infusion Syringe Pump", "subtitle": "Micro-flow clinical dosing" }
+            }
+        },
+        "electronic-boards": {
+            "title": "Electronic boards",
+            "tagline": "Development & embedded modules",
+            "description": "Rapidly prototype and deploy embedded hardware with microcontroller boards, wireless modules, motor drivers, and power-management circuits.",
+            "imageAlt": "Embedded electronics and modular hardware assembly",
+            "items": {
+                "1": { "title": "Arduino Uno Board", "subtitle": "ATmega328P, USB-C" },
+                "2": { "title": "ESP32 Development Board", "subtitle": "Wi-Fi and Bluetooth LE" },
+                "3": { "title": "Raspberry Pi Compatible Board", "subtitle": "Quad-core, 4 GB RAM" },
+                "4": { "title": "STM32 Nucleo Board", "subtitle": "ARM Cortex-M4" },
+                "5": { "title": "Relay Control Board", "subtitle": "8 channels, optocoupled" },
+                "6": { "title": "Motor Driver Board", "subtitle": "Dual H-bridge, 3 A" },
+                "7": { "title": "Sensor Breakout Board", "subtitle": "Temperature and humidity" },
+                "8": { "title": "LoRa Communication Board", "subtitle": "Long range, 868 MHz" },
+                "9": { "title": "Power Management Board", "subtitle": "Buck converter, 5 V output" },
+                "10": { "title": "Prototyping Perfboard Set", "subtitle": "Double-sided, 20 pieces" },
+                "11": { "title": "CAN Bus Transceiver Module", "subtitle": "High-speed industrial comms" },
+                "12": { "title": "FPGA Starter Development Board", "subtitle": "Programmable logic I/O" }
+            }
+        }
+    }
+}

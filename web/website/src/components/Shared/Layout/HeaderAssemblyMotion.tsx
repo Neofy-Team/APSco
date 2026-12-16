@@ -162,19 +162,16 @@ export default function HeaderAssemblyMotion() {
     } as CSSProperties
 
     return (
-        <div
-            ref={rootRef}
-            data-state={running ? "running" : "idle"}
-            aria-hidden="true"
-            className="header-assembly circuit-obstacle hidden lg:block"
+        <div ref={rootRef}
+             data-state={running ? "running" : "idle"}
+             aria-hidden="true"
+             className="header-assembly circuit-obstacle hidden lg:block"
         >
-            <svg
-                dir="ltr"
-                viewBox={`0 0 ${stageW} ${STAGE_HEIGHT}`}
-                preserveAspectRatio="xMidYMax meet"
-                fill="none"
-                style={stageVars}
-                className="header-assembly-stage"
+            <svg viewBox={`0 0 ${stageW} ${STAGE_HEIGHT}`}
+                 preserveAspectRatio="xMidYMax meet"
+                 fill="none"
+                 style={stageVars}
+                 className="header-assembly-stage rtl:-scale-x-100"
             >
                 <defs>
                     <linearGradient id="apsco-brushed-silver" x1="0" y1="0" x2="1" y2="1">

@@ -1,0 +1,148 @@
+{
+    "meta": {
+        "notFoundTitle": "Kategorie nicht gefunden",
+        "subcategoriesTitle": "{category} – Unterkategorien"
+    },
+    "ui": {
+        "specializedCount": "{count} spezialisierte Unterkategorien",
+        "directBadge": "Direkt aus der APSco-Entwicklung",
+        "categoriesNavAria": "Produktkategorien",
+        "srHeading": "Unterkategorien für {category}",
+        "showingCount": "<highlight>{count}</highlight> Unterkategorien angezeigt",
+        "viewToggleAria": "Ansicht der Unterkategorien",
+        "gridView": "Rasteransicht",
+        "listView": "Kompakte Listenansicht",
+        "emptyTitle": "Noch keine Unterkategorien verfügbar",
+        "emptyDescription": "Neue Unterkategorien für {category} werden hier in Kürze ergänzt."
+    },
+    "imageLabels": {
+        "espresso": "Espressomaschine aus gebürstetem Edelstahl",
+        "industrial": "präzise Desktop-Technikausrüstung",
+        "speakers": "moderne akustische Wohnraumausstattung",
+        "learning": "modulare MINT-Lernset-Bauteile",
+        "robotics": "modularer mechanischer Konstruktionsbausatz",
+        "medical": "klinischer Vitaldatenmonitor"
+    },
+    "catalog": {
+        "espresso-machines": {
+            "title": "Espressomaschinen",
+            "tagline": "Präzise Extraktionssysteme",
+            "description": "Entdecken Sie professionelle und kompakte Espresso-Ausrüstung – entwickelt für Temperaturstabilität, konstanten Brühdruck und tägliches Barista-Handwerk.",
+            "imageAlt": "Eine Espressomaschine aus gebürstetem Edelstahl",
+            "items": {
+                "1": { "title": "Einkreiser-Espressomaschine", "subtitle": "Kompakt, 15-Bar-Pumpe" },
+                "2": { "title": "Dualboiler-Espressomaschine", "subtitle": "Gleichzeitig brühen und schäumen" },
+                "3": { "title": "Handhebel-Espressomaschine", "subtitle": "Manuelles Druckprofil" },
+                "4": { "title": "Siebträgermaschine Halbautomat", "subtitle": "Programmierbare Bezugsmenge" },
+                "5": { "title": "Kaffeevollautomat", "subtitle": "Von der Bohne in die Tasse auf Knopfdruck" },
+                "6": { "title": "Kapsel-Espressomaschine", "subtitle": "Schnell und sauber im Betrieb" },
+                "7": { "title": "Mobile Espressomaschine", "subtitle": "Handbetrieben im Reiseformat" },
+                "8": { "title": "Kegelmahlwerk-Kaffeemühle", "subtitle": "Stufenlose Mahlgradeinstellung" },
+                "9": { "title": "Milchaufschäumer", "subtitle": "Heißer und kalter Milchschaum" },
+                "10": { "title": "Barista-Zubehörset", "subtitle": "Tamper, Milchkännchen und Feinwaage" },
+                "11": { "title": "Gewerbliche Rotationspumpen-Einheit", "subtitle": "Festwasseranschluss, volumetrische Dosierung" },
+                "12": { "title": "Präzisions-Abklopfbehälter & Tamperstation", "subtitle": "Massiver rostfreier Edelstahl" }
+            }
+        },
+        "industrial-devices": {
+            "title": "Industriegeräte",
+            "tagline": "Automatisierungs- & Steuerungstechnik",
+            "description": "Robuste Industrie-Module für Steuerung, Sensorik und Stromversorgung – ausgelegt für den Dauerbetrieb in der Fertigung und zuverlässige Systemintegration.",
+            "imageAlt": "Industriesteuerung und präzise Technik-Hardware",
+            "items": {
+                "1": { "title": "Speicherprogrammierbare Steuerung (SPS)", "subtitle": "24 E/A, Modbus-fähig" },
+                "2": { "title": "Frequenzumrichter", "subtitle": "0,75 bis 15 kW Leistung" },
+                "3": { "title": "Industrie-HMI-Touchpanel", "subtitle": "10,1 Zoll, Frontschutz IP65" },
+                "4": { "title": "Näherungssensor", "subtitle": "Induktiv, M18-Bauform" },
+                "5": { "title": "Servomotor mit Regler", "subtitle": "Geschlossener Antriebsregelkreis" },
+                "6": { "title": "Industrie-Ethernet-Switch", "subtitle": "8 Ports, Hutschienenmontage" },
+                "7": { "title": "Halbleiterrelais (SSR)", "subtitle": "40 A, inklusive Kühlkörper" },
+                "8": { "title": "Schaltnetzteil", "subtitle": "24 V DC, 10 A Ausgang" },
+                "9": { "title": "Temperaturregler", "subtitle": "PID-Regelung, Doppelausgang" },
+                "10": { "title": "Drehgeber (Encoder)", "subtitle": "1024 Impulse pro Umdrehung" },
+                "11": { "title": "Sicherheits-Lichtvorhang", "subtitle": "Schnelle optische Maschinensicherung" },
+                "12": { "title": "Hutschienen-Leitungsschutzschalter", "subtitle": "Überlast- und Kurzschlussschutz" }
+            }
+        },
+        "speakers": {
+            "title": "Lautsprecher",
+            "tagline": "Akustiksysteme & Studiomonitore",
+            "description": "Mobile, architektonische und studiotaugliche Lautsprechersysteme – abgestimmt auf klare Stimmpräsenz, ausgewogene Räumlichkeit und tiefen Bass.",
+            "imageAlt": "Moderne Akustiklautsprecher und Heim-Audiosystem",
+            "items": {
+                "1": { "title": "Tragbarer Bluetooth-Lautsprecher", "subtitle": "20 Stunden Akkulaufzeit" },
+                "2": { "title": "Regallautsprecher-Paar", "subtitle": "Passives Zwei-Wege-System" },
+                "3": { "title": "Standlautsprecher", "subtitle": "Kraftvoller, tiefreichender Bass" },
+                "4": { "title": "Aktiver Studiomonitor", "subtitle": "5 Zoll, Bi-Amping-Endstufe" },
+                "5": { "title": "Soundbar mit Subwoofer", "subtitle": "2.1-Kanal, HDMI ARC" },
+                "6": { "title": "Smarter WLAN-Lautsprecher", "subtitle": "Multiroom-Audiostreaming" },
+                "7": { "title": "Wasserfester Outdoor-Lautsprecher", "subtitle": "Schutzklasse IPX7" },
+                "8": { "title": "Decken- und Wandeinbaulautsprecher", "subtitle": "Flächenbündig, 6,5 Zoll" },
+                "9": { "title": "10-Zoll-Subwoofer", "subtitle": "Frontfire-Bauweise, 300 W" },
+                "10": { "title": "Mobiles PA-Lautsprechersystem", "subtitle": "Tragbar mit integriertem Mischpult" },
+                "11": { "title": "Desktop-Nahfeldmonitor", "subtitle": "Kompaktes Aluminiumgehäuse" },
+                "12": { "title": "Akustik-Zeilenlautsprecher", "subtitle": "Breite horizontale Schallverteilung" }
+            }
+        },
+        "learning-kits": {
+            "title": "Lernsets",
+            "tagline": "Praxisnahe MINT- & Robotik-Bausätze",
+            "description": "Bauen, programmieren und experimentieren mit strukturierten Lernsets, die Elektronik, Mechanik und Robotik in greifbare Projekte verwandeln.",
+            "imageAlt": "Ein Lernset mit gelochten Holzteilen und Aufbewahrungskoffer",
+            "items": {
+                "1": { "title": "Elektronik-Einsteigerset", "subtitle": "Steckbrett und 60 Bauteile" },
+                "2": { "title": "Arduino-Starterset", "subtitle": "15 geführte Praxisprojekte" },
+                "3": { "title": "Robotik-Bausatz", "subtitle": "Räder, Motoren und Chassis" },
+                "4": { "title": "Solarenergie-Experimentierset", "subtitle": "Grundlagen sauberer Energie" },
+                "5": { "title": "Holz-Mechanikbausatz", "subtitle": "Zahnräder, Hebel und Rollen" },
+                "6": { "title": "Chemie-Experimentierset", "subtitle": "Sichere Reagenzien für den Unterricht" },
+                "7": { "title": "Programmierroboter für Kinder", "subtitle": "Programmieren ohne Bildschirm" },
+                "8": { "title": "Mikroskop-Entdeckerset", "subtitle": "40- bis 1000-fache Vergrößerung" },
+                "9": { "title": "Smart-Home-Lernset", "subtitle": "Sensoren und Relaismodule" },
+                "10": { "title": "3D-Konstruktions-Puzzleset", "subtitle": "Aufbauen, testen, optimieren" },
+                "11": { "title": "Roboterarm-Montageset", "subtitle": "4-Achsen-Servosteuerung" },
+                "12": { "title": "IoT-Wetterstation-Labor", "subtitle": "Cloud-Telemetrie und Umweltsensoren" }
+            }
+        },
+        "medical-equipment": {
+            "title": "Medizintechnik",
+            "tagline": "Klinische Überwachung & Diagnostik",
+            "description": "Zuverlässige Diagnoseinstrumente und Geräte zur Patientenversorgung – entwickelt für schnelle Messwerte, ergonomische Handhabung und klinische Präzision.",
+            "imageAlt": "Ein Patientenmonitor mit grüner Vitalkurve",
+            "items": {
+                "1": { "title": "Patientenmonitor", "subtitle": "EKG, SpO2 und NIBP" },
+                "2": { "title": "Digitales Oberarm-Blutdruckmessgerät", "subtitle": "Speicher für 2 Nutzer" },
+                "3": { "title": "Pulsoximeter", "subtitle": "OLED-Anzeige, schnelle Messung" },
+                "4": { "title": "Infrarot-Fieberthermometer", "subtitle": "Kontaktlos in 1 Sekunde" },
+                "5": { "title": "Mobiler Inhalator (Vernebler)", "subtitle": "Leise Kompressoreinheit" },
+                "6": { "title": "Digitales Stethoskop", "subtitle": "Aktive Geräuschunterdrückung" },
+                "7": { "title": "Hand-Ultraschallscanner", "subtitle": "Tragbar mit kabelloser Sonde" },
+                "8": { "title": "Elektrische Untersuchungsliege", "subtitle": "Stufenlos höhenverstellbar" },
+                "9": { "title": "Blutzuckermessgerät-Set", "subtitle": "Inklusive Teststreifen und Lanzetten" },
+                "10": { "title": "OP-Untersuchungsleuchte", "subtitle": "Schattenfreie LED-Ausleuchtung" },
+                "11": { "title": "12-Kanal-EKG-Schreiber", "subtitle": "Hochauflösender Thermodruck" },
+                "12": { "title": "Spritzen-Infusionspumpe", "subtitle": "Präzise Mikrofluss-Dosierung" }
+            }
+        },
+        "electronic-boards": {
+            "title": "Elektronikplatinen",
+            "tagline": "Entwicklungs- & Embedded-Module",
+            "description": "Schnelles Prototyping und Serienentwicklung mit Mikrocontroller-Boards, Funkmodulen, Motortreibern und Stromversorgungsschaltungen.",
+            "imageAlt": "Embedded-Elektronik und modulare Hardware-Baugruppe",
+            "items": {
+                "1": { "title": "Arduino Uno Platine", "subtitle": "ATmega328P, USB-C-Anschluss" },
+                "2": { "title": "ESP32-Entwicklungsboard", "subtitle": "WLAN und Bluetooth LE" },
+                "3": { "title": "Raspberry-Pi-kompatibles Board", "subtitle": "Quad-Core, 4 GB RAM" },
+                "4": { "title": "STM32-Nucleo-Board", "subtitle": "ARM Cortex-M4-Architektur" },
+                "5": { "title": "Relais-Steuerplatine", "subtitle": "8 Kanäle, galvanisch getrennt" },
+                "6": { "title": "Motortreiber-Platine", "subtitle": "Doppel-H-Brücke, 3 A" },
+                "7": { "title": "Sensor-Breakout-Modul", "subtitle": "Temperatur- und Feuchtesensorik" },
+                "8": { "title": "LoRa-Funkmodul", "subtitle": "Große Reichweite, 868 MHz" },
+                "9": { "title": "Power-Management-Platine", "subtitle": "Abwärtswandler, 5-V-Ausgang" },
+                "10": { "title": "Lochrasterplatinen-Set", "subtitle": "Doppelseitig, 20 Stück" },
+                "11": { "title": "CAN-Bus-Transceiver-Modul", "subtitle": "Schnelle Industriekommunikation" },
+                "12": { "title": "FPGA-Starter-Entwicklungsboard", "subtitle": "Programmierbare Logik-I/Os" }
+            }
+        }
+    }
+}
