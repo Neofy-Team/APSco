@@ -26,5 +26,38 @@
         "title": "Page not found",
         "description": "The page you are looking for doesn’t exist or may have moved.",
         "backHome": "Back to home"
+    },
+    "errors": {
+        "dismiss": "Close",
+        "retry": "Try again",
+        "login": "Sign in",
+        "unauthorized": {
+            "title": "Sign in required",
+            "description": "Sign in to your account to view this page."
+        },
+        "forbidden": {
+            "title": "Access denied",
+            "description": "Your account doesn’t have permission to view this page."
+        },
+        "server": {
+            "title": "Server error",
+            "description": "We couldn’t process your request. Please try again in a moment."
+        },
+        "unavailable": {
+            "title": "Service unavailable",
+            "description": "The service is temporarily unavailable. Please check back in a few minutes."
+        },
+        "limit": {
+            "title": "Too many requests",
+            "description": "You’ve sent several requests in quick succession. Wait a moment and try again."
+        },
+        "offline": {
+            "title": "You’re offline",
+            "description": "Check your internet connection and try again."
+        },
+        "general": {
+            "title": "Something went wrong",
+            "description": "This page couldn’t load properly. Please try again."
+        }
     }
 }

@@ -1,12 +1,12 @@
 import Image from "next/image"
 import { MessageCircleMore } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import LanguageSwitcher from "@/components/Shared/General/LanguageSwitcher"
 import { Link } from "@/i18n/navigation"
 import HeaderLogo from "./HeaderLogo"
 
-export default async function Footer() {
-    const t = await getTranslations("layout.footer")
+export default function Footer() {
+    const t = useTranslations("layout.footer")
 
     const columns = [
         {
