@@ -26,5 +26,38 @@
         "title": "Seite nicht gefunden",
         "description": "Die gesuchte Seite existiert leider nicht oder befindet sich unter einer neuen Adresse.",
         "backHome": "Zur Startseite"
+    },
+    "errors": {
+        "dismiss": "Schließen",
+        "retry": "Erneut versuchen",
+        "login": "Anmelden",
+        "unauthorized": {
+            "title": "Anmeldung erforderlich",
+            "description": "Melden Sie sich an, um diese Seite zu sehen."
+        },
+        "forbidden": {
+            "title": "Zugriff verweigert",
+            "description": "Ihr Konto hat keine Berechtigung für diese Seite."
+        },
+        "server": {
+            "title": "Serverfehler",
+            "description": "Ihre Anfrage konnte nicht verarbeitet werden. Bitte versuchen Sie es später erneut."
+        },
+        "unavailable": {
+            "title": "Dienst nicht verfügbar",
+            "description": "Der Dienst ist vorübergehend nicht verfügbar. Schauen Sie in ein paar Minuten wieder vorbei."
+        },
+        "limit": {
+            "title": "Zu viele Anfragen",
+            "description": "Sie haben zu viele Anfragen in kurzer Zeit gesendet. Warten Sie einen Moment und versuchen Sie es erneut."
+        },
+        "offline": {
+            "title": "Sie sind offline",
+            "description": "Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+        },
+        "general": {
+            "title": "Ein Fehler ist aufgetreten",
+            "description": "Die Seite konnte nicht vollständig geladen werden. Bitte versuchen Sie es erneut."
+        }
     }
 }

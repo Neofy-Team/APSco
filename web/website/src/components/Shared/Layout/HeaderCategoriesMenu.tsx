@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import { ArrowRight, ChevronRight } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { MEGA_MENU_PREVIEW_COUNT } from "@/lib/menuCategories"
 import type { MenuCategory } from "@/lib/menuCategories"
@@ -14,8 +14,8 @@ function formatNumber(index: number) {
     return String(index + 1).padStart(2, "0")
 }
 
-export default async function HeaderCategoriesMenu({ categories }: HeaderCategoriesMenuProps) {
-    const t = await getTranslations("layout.header.megaMenu")
+export default function HeaderCategoriesMenu({ categories }: HeaderCategoriesMenuProps) {
+    const t = useTranslations("layout.header.megaMenu")
 
     return (
         <div className="mega-menu absolute inset-x-5 top-(--header-h) hidden pt-2 lg:block">

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import { ArrowRight, ChevronDown } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import BaseButton from "@/components/Ui/BaseButton"
 import { Link } from "@/i18n/navigation"
 import { MEGA_MENU_PREVIEW_COUNT } from "@/lib/menuCategories"
@@ -16,8 +16,8 @@ function formatNumber(index: number) {
     return String(index + 1).padStart(2, "0")
 }
 
-export default async function HeaderMobileMenu({ links, categories }: HeaderMobileMenuProps) {
-    const t = await getTranslations("layout.header")
+export default function HeaderMobileMenu({ links, categories }: HeaderMobileMenuProps) {
+    const t = useTranslations("layout.header")
 
     return (
         <div id="mobile-menu"

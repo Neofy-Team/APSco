@@ -1,3 +1,4 @@
+import type { useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 
 export type MenuCategorySlug =
@@ -91,8 +92,10 @@ export const menuCategoryDefinitions: MenuCategoryDefinition[] = [
 export const MEGA_MENU_PREVIEW_COUNT = 6
 
 export async function getMenuCategories(): Promise<MenuCategory[]> {
-    const t = await getTranslations("categories")
+    return buildMenuCategories(await getTranslations("categories"))
+}
 
+export function buildMenuCategories(t: ReturnType<typeof useTranslations<"categories">>): MenuCategory[] {
     return menuCategoryDefinitions.map(definition => {
         const items: MenuCategoryItem[] = subcategoryKeys.map((itemKey, index) => {
             const imageKey = definition.itemImageKeys[index % definition.itemImageKeys.length]

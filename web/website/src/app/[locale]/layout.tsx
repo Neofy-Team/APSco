@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { NextIntlClientProvider } from "next-intl"
 import { getTranslations } from "next-intl/server"
+import OfflineDialog from "@/features/errors/OfflineDialog"
 import { getMessagesForLocale } from "@/i18n/messages"
 import { getLocaleDirection, localeConfig, locales } from "@/i18n/routing"
 import { resolveStaticLocale } from "@/i18n/static"
@@ -44,6 +45,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <body className="min-h-dvh">
                 <NextIntlClientProvider locale={locale} messages={messages}>
                     {children}
+                    <OfflineDialog />
                 </NextIntlClientProvider>
             </body>
         </html>

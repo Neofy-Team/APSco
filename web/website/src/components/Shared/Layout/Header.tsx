@@ -1,9 +1,9 @@
 import { Boxes, ChevronDown, Info, LayoutGrid, Mail } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import LanguageSwitcher from "@/components/Shared/General/LanguageSwitcher"
 import BaseButton from "@/components/Ui/BaseButton"
 import { Link } from "@/i18n/navigation"
-import { getMenuCategories } from "@/lib/menuCategories"
+import { buildMenuCategories } from "@/lib/menuCategories"
 import HeaderAssemblyMotion from "./HeaderAssemblyMotion"
 import HeaderCategoriesMenu from "./HeaderCategoriesMenu"
 import HeaderGeometricMotion from "./HeaderGeometricMotion"
@@ -11,11 +11,9 @@ import HeaderLogo from "./HeaderLogo"
 import HeaderMobileMenu from "./HeaderMobileMenu"
 import HeaderShell from "./HeaderShell"
 
-export default async function Header() {
-    const [t, categories] = await Promise.all([
-        getTranslations("layout.header"),
-        getMenuCategories(),
-    ])
+export default function Header() {
+    const t = useTranslations("layout.header")
+    const categories = buildMenuCategories(useTranslations("categories"))
 
     const links = [
         { id: 1, title: t("nav.categories"), href: "/", hasMenu: true, Icon: LayoutGrid },
