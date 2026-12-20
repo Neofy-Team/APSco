@@ -1,0 +1,226 @@
+{
+    "meta": {
+        "descriptionTemplate": "{title} — {subtitle}. Entwickelt von {brand} in der Kategorie {category}. Technische Daten, Farbvarianten, Bedienungsanleitung und Bewertungen ansehen."
+    },
+    "gallery": {
+        "sliderLabel": "Produktgalerie",
+        "zoomIn": "Bild zoomen",
+        "zoomOut": "Zoom zurücksetzen",
+        "prevImage": "Vorheriges Bild",
+        "nextImage": "Nächstes Bild",
+        "thumbnailAria": "Bild {index} anzeigen: {angle}",
+        "counter": "{current} / {total}",
+        "angles": {
+            "front": "Studio-Frontansicht",
+            "detail": "Detail-Nahaufnahme",
+            "assembly": "Gehäuse & Oberfläche",
+            "collection": "Maße & Konstruktionsplan"
+        }
+    },
+    "header": {
+        "skuLabel": "Art.-Nr.",
+        "copySku": "Artikelnummer kopieren",
+        "skuCopied": "Kopiert",
+        "reviewsLink": "{count} Bewertungen",
+        "inStock": "Auf Lager & versandbereit",
+        "lowStock": "Nur noch {count} Stück auf Lager",
+        "outOfStock": "Derzeit nicht verfügbar",
+        "newRelease": "Neuheit",
+        "shortDescriptionTemplate": "Präzisionsgefertigtes System aus der Reihe {subcategory} von {brand} in der {type}-Serie — ausgelegt für zuverlässigen Dauerbetrieb, klare Ergonomie und direkten Werkssupport."
+    },
+    "quickSpecs": {
+        "heading": "Wichtigste Merkmale",
+        "category": "Kategorie",
+        "brand": "Marke",
+        "series": "Serie",
+        "weight": "Gewicht",
+        "weightUnit": "kg"
+    },
+    "variants": {
+        "colorLabel": "Farbe & Oberfläche",
+        "sizeLabel": "Größe & Ausführung",
+        "selected": "Ausgewählt",
+        "included": "Basis",
+        "sizes": {
+            "standard": {
+                "name": "Standard",
+                "detail": "Basiseinheit · Kompakte Bauform",
+                "dimensions": "24 × 18 × 14 cm"
+            },
+            "extended": {
+                "name": "Erweitert",
+                "detail": "Erweiterte Kapazität · Zubehörschiene",
+                "dimensions": "30 × 22 × 18 cm"
+            },
+            "pro-kit": {
+                "name": "Pro-Kit",
+                "detail": "Modulares Komplettset · Schutzkoffer",
+                "dimensions": "36 × 26 × 21 cm"
+            }
+        }
+    },
+    "purchase": {
+        "priceLabel": "Direktpreis ab Werk",
+        "youSave": "Sie sparen {amount}",
+        "discountBadge": "-{percent} %",
+        "quantityLabel": "Menge",
+        "decreaseQty": "Menge verringern",
+        "increaseQty": "Menge erhöhen",
+        "maxStockHint": "Max. {count} verfügbar",
+        "addToCart": "In den Warenkorb",
+        "addedToCart": "Im Warenkorb ({count})",
+        "outOfStockCta": "Nicht verfügbar",
+        "addToWishlist": "Auf die Merkliste",
+        "removeFromWishlist": "Auf der Merkliste",
+        "share": "Teilen",
+        "shareCopied": "Produktlink kopiert",
+        "shareFailed": "Link konnte nicht geteilt werden",
+        "mobilePriceLabel": "Gesamtpreis",
+        "trust": {
+            "direct": "Direkt von APSco",
+            "warranty": "24 Monate Garantie",
+            "packaging": "Stoßsichere Verpackung"
+        }
+    },
+    "tabs": {
+        "ariaLabel": "Produktinformationen und Anleitung",
+        "overview": "Ausführliche Beschreibung",
+        "specs": "Technische Daten",
+        "usage": "Bedienung & Pflege",
+        "overviewContent": {
+            "leadHeading": "Konstruiert für dauerhafte Präzision",
+            "paragraph1": "{title} vereint enge Fertigungstoleranzen, präzise Bedienelemente und reproduzierbare Ergebnisse speziell für {subcategory}-Anwendungen. Jedes Gerät wird vor dem Versand in der APSco-Fertigung individuell kalibriert.",
+            "paragraph2": "Die {type}-Architektur reduziert thermische Drift und mechanisches Spiel und ermöglicht gleichzeitig eine einfache Wartung sowie modulare Erweiterungen ohne Spezialwerkzeug.",
+            "highlightsTitle": "Konstruktions-Highlights",
+            "highlights": {
+                "h1": "Präzisionsgefertigtes Gehäuse mit korrosionsbeständiger Oberfläche",
+                "h2": "Abgestimmte thermische und akustische Dämpfung für den Dauerbetrieb",
+                "h3": "Modularer Innenaufbau für einfache Wartung und schnellen Teiletausch",
+                "h4": "Einzelprüfung mit Seriennummern-Nachweis im APSco-Qualitätslabor"
+            },
+            "inBoxTitle": "Lieferumfang",
+            "inBox": {
+                "b1": "{title} Haupteinheit ({size})",
+                "b2": "Werkskalibrierzertifikat & Kurzanleitung",
+                "b3": "Standard-Anschlusskabel & Schutzabdeckung",
+                "b4": "24 Monate APSco-Direktgarantieheft"
+            }
+        },
+        "specsTable": {
+            "modelCode": "Modellcode / SKU",
+            "brand": "Hersteller / Marke",
+            "category": "Hauptkategorie",
+            "subcategory": "Produktlinie",
+            "series": "Baureihe",
+            "selectedColor": "Gewählte Oberfläche",
+            "selectedSize": "Ausführung",
+            "dimensions": "Abmessungen (L × B × H)",
+            "weight": "Nettogewicht",
+            "housing": "Gehäusematerial",
+            "housingValue": "Eloxierte Aluminiumlegierung & verstärktes Funktionspolymer",
+            "warranty": "Garantie",
+            "warrantyValue": "24 Monate offizielle APSco-Direktgarantie",
+            "origin": "Entwicklung & Montage",
+            "originValue": "APSco Engineering Lab"
+        },
+        "usageContent": {
+            "intro": "Folgen Sie diesen Schritten für eine optimale Erstkalibrierung, konstante Leistung und maximale Lebensdauer.",
+            "stepsTitle": "Einrichtung & Betrieb",
+            "steps": {
+                "s1Title": "Auspacken & sicher aufstellen",
+                "s1Body": "Positionieren Sie das Gerät auf einer ebenen, vibrationsarmen Fläche mit mindestens 10 cm Abstand rund um die Lüftungsöffnungen.",
+                "s2Title": "Ausführung & Anschlüsse prüfen",
+                "s2Body": "Kontrollieren Sie den festen Sitz aller Komponenten Ihrer {size}-Ausführung und verbinden Sie die Kabel entsprechend der Rückseitenmarkierung.",
+                "s3Title": "Erstkalibrierung durchführen",
+                "s3Body": "Lassen Sie das Gerät nach dem Einschalten etwa 2 Minuten stabilisieren, damit Sensorik und Thermik ihren Sollbereich erreichen.",
+                "s4Title": "Pflege & regelmäßige Kontrolle",
+                "s4Body": "Reinigen Sie Außenflächen mit einem trockenen Mikrofasertuch ohne aggressive Lösungsmittel und prüfen Sie Verbindungen alle 90 Tage."
+            },
+            "tipTitle": "Wartungshinweis",
+            "tipBody": "Trennen Sie das Gerät vor jeder Reinigung oder dem Wechsel modularer Komponenten vom Stromnetz. Halten Sie für den APSco-Support den Modellcode ({code}) bereit."
+        }
+    },
+    "similar": {
+        "eyebrow": "Passende Alternativen",
+        "title": "Ähnliche Produkte",
+        "subtitle": "Vergleichbare Modelle aus der Kategorie {category} nach demselben APSco-Qualitätsstandard.",
+        "viewAll": "Alle anzeigen",
+        "viewAllAria": "Alle Produkte in {category} anzeigen",
+        "sliderLabel": "Karussell ähnlicher Produkte"
+    },
+    "comments": {
+        "eyebrow": "Erfahrungen & Fachfragen",
+        "title": "Kundenbewertungen & Kommentare",
+        "subtitle": "Teilen Sie Ihre Praxiserfahrung oder stellen Sie eine technische Frage. Kommentare werden nach Prüfung durch den Administrator freigeschaltet und bei Bedarf direkt beantwortet.",
+        "summaryOutOf": "von 5",
+        "totalApproved": "Basierend auf {count} freigegebenen Bewertungen",
+        "writeReviewCta": "Kommentar schreiben",
+        "filters": {
+            "all": "Alle ({count})",
+            "verified": "Verifizierte Käufer",
+            "withReply": "Mit Admin-Antwort"
+        },
+        "badges": {
+            "verifiedBuyer": "Verifizierter Kauf",
+            "pendingApproval": "Wartet auf Admin-Freigabe",
+            "approved": "Freigegeben",
+            "adminReply": "Offizielle Admin-Antwort"
+        },
+        "helpful": "Hilfreich ({count})",
+        "helpfulAria": "Kommentar von {author} als hilfreich markieren",
+        "emptyFiltered": "Für diesen Filter liegen noch keine Kommentare vor.",
+        "pendingNotice": "Ihr Kommentar wurde übermittelt und wartet auf die Freigabe durch den Administrator. Nach der Prüfung wird er öffentlich sichtbar und unser Team kann direkt antworten.",
+        "form": {
+            "heading": "Bewertung oder Frage verfassen",
+            "subheading": "Alle Beiträge werden vor der Veröffentlichung vom APSco-Team geprüft.",
+            "ratingLabel": "Ihre Bewertung",
+            "ratingAria": "{stars} von 5 Sternen vergeben",
+            "nameLabel": "Vollständiger Name",
+            "namePlaceholder": "z. B. Lukas Brenner",
+            "emailLabel": "E-Mail (optional, nicht öffentlich)",
+            "emailPlaceholder": "name@example.com",
+            "titleLabel": "Betreff",
+            "titlePlaceholder": "Kurze Zusammenfassung Ihrer Erfahrung oder Frage",
+            "bodyLabel": "Ihr Kommentar",
+            "bodyPlaceholder": "Beschreiben Sie Verarbeitung, Alltagseinsatz oder stellen Sie eine technische Frage...",
+            "submit": "Kommentar senden",
+            "errors": {
+                "nameRequired": "Bitte geben Sie Ihren Namen ein.",
+                "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+                "titleRequired": "Bitte geben Sie einen kurzen Betreff ein.",
+                "bodyRequired": "Bitte schreiben Sie mindestens 12 Zeichen.",
+                "ratingRequired": "Bitte wählen Sie eine Sternebewertung aus."
+            }
+        },
+        "seed": {
+            "c1Author": "Lukas Brenner",
+            "c1Date": "Vor 2 Wochen",
+            "c1Title": "Sehr solide Verarbeitung und präzise Bedienung",
+            "c1Body": "Wir nutzen das Gerät täglich in unserem Studio. Die Haptik der Bedienelemente und die Temperaturstabilität liegen klar über vergleichbaren Modellen.",
+            "c1ReplyAuthor": "APSco Engineering Support",
+            "c1ReplyRole": "Shop-Administrator",
+            "c1ReplyDate": "Vor 1 Woche",
+            "c1ReplyBody": "Vielen Dank für Ihr ausführliches Feedback, Herr Brenner. Es freut uns sehr, dass Kalibrierung und Verarbeitung überzeugen. Bei Fragen zu modularem Zubehör helfen wir jederzeit weiter.",
+            "c2Author": "Hannah Seidel",
+            "c2Date": "Vor 1 Monat",
+            "c2Title": "Saubere Verpackung und schneller Aufbau",
+            "c2Body": "Kam sicher verpackt inklusive Kalibrierprotokoll an. Die Einrichtung war in unter zehn Minuten erledigt und die eloxierte Oberfläche bleibt angenehm unempfindlich.",
+            "c3Author": "Tobias Hartmann",
+            "c3Date": "Vor 1 Monat",
+            "c3Title": "Frage zum Zubehör im Pro-Kit",
+            "c3Body": "Sind im Pro-Kit sowohl der maßgeschneiderte Schutzkoffer als auch die modulare Zubehörschiene enthalten?",
+            "c3ReplyAuthor": "APSco Technik-Team",
+            "c3ReplyRole": "Shop-Administrator",
+            "c3ReplyDate": "Vor 3 Wochen",
+            "c3ReplyBody": "Hallo Herr Hartmann, ja — das Pro-Kit umfasst sowohl den passgenauen Schutzkoffer als auch das komplette modulare Schienenset."
+        }
+    },
+    "articles": {
+        "eyebrow": "APSco Technik-Journal",
+        "title": "Passende Artikel & Ratgeber",
+        "subtitle": "Konstruktionsnotizen, Praxistipps und technische Hintergründe passend zu diesem Produkt.",
+        "viewAll": "Alle Artikel anzeigen",
+        "viewAllAria": "Alle APSco-Artikel anzeigen",
+        "sliderLabel": "Karussell passender Artikel"
+    }
+}

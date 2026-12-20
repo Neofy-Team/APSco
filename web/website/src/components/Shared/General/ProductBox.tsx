@@ -90,7 +90,7 @@ export default function ProductBox(
     const resolvedColors = colors ?? product?.colors ?? []
     const resolvedHref = href ?? (
         product
-            ? `/products/?category=${product.categoryId}&subcategory=${product.subcategoryId}`
+            ? `/product/${product.id}/`
             : "/products/"
     )
 

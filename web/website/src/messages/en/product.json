@@ -1,0 +1,226 @@
+{
+    "meta": {
+        "descriptionTemplate": "{title} — {subtitle}. Engineered by {brand} in the {category} collection. View specifications, finish options, usage guide, and customer reviews."
+    },
+    "gallery": {
+        "sliderLabel": "Product showcase gallery",
+        "zoomIn": "Zoom image",
+        "zoomOut": "Reset zoom",
+        "prevImage": "Previous image",
+        "nextImage": "Next image",
+        "thumbnailAria": "View image {index}: {angle}",
+        "counter": "{current} / {total}",
+        "angles": {
+            "front": "Studio Front View",
+            "detail": "Close-Up Detail",
+            "assembly": "Chassis & Finish",
+            "collection": "Dimensions & Blueprint"
+        }
+    },
+    "header": {
+        "skuLabel": "SKU",
+        "copySku": "Copy SKU",
+        "skuCopied": "Copied",
+        "reviewsLink": "{count} reviews",
+        "inStock": "In stock & ready to dispatch",
+        "lowStock": "Only {count} units left in stock",
+        "outOfStock": "Currently out of stock",
+        "newRelease": "New Release",
+        "shortDescriptionTemplate": "Precision-engineered {subcategory} from {brand}, built within our {type} line for dependable daily operation, clean ergonomics, and direct factory support."
+    },
+    "quickSpecs": {
+        "heading": "Key Specifications",
+        "category": "Category",
+        "brand": "Brand",
+        "series": "Series",
+        "weight": "Weight",
+        "weightUnit": "kg"
+    },
+    "variants": {
+        "colorLabel": "Color & Finish",
+        "sizeLabel": "Size & Configuration",
+        "selected": "Selected",
+        "included": "Included",
+        "sizes": {
+            "standard": {
+                "name": "Standard",
+                "detail": "Core unit · Compact footprint",
+                "dimensions": "24 × 18 × 14 cm"
+            },
+            "extended": {
+                "name": "Extended",
+                "detail": "Expanded capacity · Accessory rail",
+                "dimensions": "30 × 22 × 18 cm"
+            },
+            "pro-kit": {
+                "name": "Pro Kit",
+                "detail": "Full modular bundle · Carrying case",
+                "dimensions": "36 × 26 × 21 cm"
+            }
+        }
+    },
+    "purchase": {
+        "priceLabel": "Direct Factory Price",
+        "youSave": "You save {amount}",
+        "discountBadge": "{percent}% OFF",
+        "quantityLabel": "Quantity",
+        "decreaseQty": "Decrease quantity",
+        "increaseQty": "Increase quantity",
+        "maxStockHint": "Max {count} available",
+        "addToCart": "Add to Cart",
+        "addedToCart": "Added to Cart ({count})",
+        "outOfStockCta": "Out of Stock",
+        "addToWishlist": "Save to Favorites",
+        "removeFromWishlist": "Saved in Favorites",
+        "share": "Share",
+        "shareCopied": "Product link copied",
+        "shareFailed": "Unable to share link",
+        "mobilePriceLabel": "Total price",
+        "trust": {
+            "direct": "Direct APSco Factory",
+            "warranty": "24-Month Warranty",
+            "packaging": "Shock-Safe Packaging"
+        }
+    },
+    "tabs": {
+        "ariaLabel": "Product details and documentation",
+        "overview": "Detailed Overview",
+        "specs": "Technical Specs",
+        "usage": "Usage & Care Guide",
+        "overviewContent": {
+            "leadHeading": "Engineered for Long-Term Precision",
+            "paragraph1": "{title} brings together rigid structural tolerance, refined tactile controls, and repeatable output tailored for {subcategory} workflows. Every unit is calibrated at the APSco assembly line before dispatch.",
+            "paragraph2": "Designed under the {type} architecture, the enclosure minimizes thermal drift and mechanical play while keeping routine inspection and modular upgrades straightforward without specialized service tools.",
+            "highlightsTitle": "Engineering Highlights",
+            "highlights": {
+                "h1": "Precision-machined chassis with corrosion-resistant surface finish",
+                "h2": "Calibrated thermal and acoustic damping for stable continuous operation",
+                "h3": "Modular internal architecture simplifying maintenance and part replacement",
+                "h4": "Individually inspected and serial-tracked at APSco quality control"
+            },
+            "inBoxTitle": "What’s in the Box",
+            "inBox": {
+                "b1": "{title} main unit ({size})",
+                "b2": "Factory calibration certificate & quick-start card",
+                "b3": "Standard power / connection kit & protective cover",
+                "b4": "24-month APSco direct warranty booklet"
+            }
+        },
+        "specsTable": {
+            "modelCode": "Model / SKU",
+            "brand": "Manufacturer / Brand",
+            "category": "Primary Category",
+            "subcategory": "Product Line",
+            "series": "Engineering Series",
+            "selectedColor": "Selected Finish",
+            "selectedSize": "Configuration",
+            "dimensions": "Dimensions (L × W × H)",
+            "weight": "Net Weight",
+            "housing": "Chassis Material",
+            "housingValue": "Anodized aluminum alloy & reinforced polymer",
+            "warranty": "Warranty Coverage",
+            "warrantyValue": "24 months official APSco direct warranty",
+            "origin": "Design & Assembly",
+            "originValue": "APSco Engineering Lab"
+        },
+        "usageContent": {
+            "intro": "Follow these recommended steps to ensure optimal calibration, peak performance, and maximum service life from day one.",
+            "stepsTitle": "Setup & Operation Steps",
+            "steps": {
+                "s1Title": "Unpack & Inspect Placement",
+                "s1Body": "Place the unit on a level, vibration-free surface with at least 10 cm of clearance around ventilation slots before removing protective seals.",
+                "s2Title": "Verify Configuration & Connections",
+                "s2Body": "Confirm your selected {size} accessories are firmly seated and verify power or interface cables match the markings on the rear plate.",
+                "s3Title": "Initial Calibration Run",
+                "s3Body": "Power on and run a short 2-minute stabilization cycle so sensors and thermal elements settle into their baseline operating range.",
+                "s4Title": "Routine Care & Storage",
+                "s4Body": "Wipe exterior surfaces with a dry microfiber cloth after use. Avoid abrasive solvents and perform periodic checks every 90 days."
+            },
+            "tipTitle": "Maintenance Note",
+            "tipBody": "Always disconnect power before cleaning or swapping modular attachments. Keep the serial code ({code}) handy when contacting APSco technical support."
+        }
+    },
+    "similar": {
+        "eyebrow": "Explore Related Hardware",
+        "title": "Similar Products",
+        "subtitle": "Comparable models from the {category} lineup engineered to the same APSco standard.",
+        "viewAll": "View All",
+        "viewAllAria": "View all products in {category}",
+        "sliderLabel": "Similar products carousel"
+    },
+    "comments": {
+        "eyebrow": "Verified Feedback & Q&A",
+        "title": "Customer Reviews & Comments",
+        "subtitle": "Share your hands-on experience or technical questions. Comments are published after admin review and may receive an official APSco response.",
+        "summaryOutOf": "out of 5",
+        "totalApproved": "Based on {count} approved reviews",
+        "writeReviewCta": "Write a Comment",
+        "filters": {
+            "all": "All ({count})",
+            "verified": "Verified Buyers",
+            "withReply": "With Admin Reply"
+        },
+        "badges": {
+            "verifiedBuyer": "Verified Buyer",
+            "pendingApproval": "Pending Admin Approval",
+            "approved": "Approved",
+            "adminReply": "Official Admin Reply"
+        },
+        "helpful": "Helpful ({count})",
+        "helpfulAria": "Mark comment by {author} as helpful",
+        "emptyFiltered": "No comments match this filter yet.",
+        "pendingNotice": "Your comment has been submitted and is currently awaiting admin approval. Once approved, it will be visible to all visitors and our team can reply directly.",
+        "form": {
+            "heading": "Add Your Review or Question",
+            "subheading": "All fields are moderated by the APSco support team before public display.",
+            "ratingLabel": "Your Rating",
+            "ratingAria": "Rate {stars} out of 5 stars",
+            "nameLabel": "Full Name",
+            "namePlaceholder": "e.g. Daniel Carter",
+            "emailLabel": "Email (optional, not published)",
+            "emailPlaceholder": "name@example.com",
+            "titleLabel": "Comment Subject",
+            "titlePlaceholder": "Summarize your experience or question",
+            "bodyLabel": "Your Comment",
+            "bodyPlaceholder": "Write about build quality, daily performance, or ask our engineers a question...",
+            "submit": "Submit Comment",
+            "errors": {
+                "nameRequired": "Please enter your name.",
+                "emailInvalid": "Please enter a valid email address.",
+                "titleRequired": "Please enter a short subject for your comment.",
+                "bodyRequired": "Please write at least 12 characters.",
+                "ratingRequired": "Please select a star rating."
+            }
+        },
+        "seed": {
+            "c1Author": "Daniel Mercer",
+            "c1Date": "2 weeks ago",
+            "c1Title": "Rock-solid build quality and accurate controls",
+            "c1Body": "We have been running this unit daily in our studio. The tactile response and thermal stability are noticeably better than comparable models in this tier.",
+            "c1ReplyAuthor": "APSco Engineering Support",
+            "c1ReplyRole": "Store Admin",
+            "c1ReplyDate": "1 week ago",
+            "c1ReplyBody": "Thank you for your detailed feedback, Daniel. We are glad the calibration and build finish met your studio requirements. Reach out anytime if you need spare modular attachments.",
+            "c2Author": "Sara Lindholm",
+            "c2Date": "1 month ago",
+            "c2Title": "Clean packaging and quick initial setup",
+            "c2Body": "Arrived well protected with the calibration sheet inside. Setup took under ten minutes and the anodized finish resists fingerprints surprisingly well.",
+            "c3Author": "Marcus Weber",
+            "c3Date": "1 month ago",
+            "c3Title": "Question about Extended vs Pro Kit accessories",
+            "c3Body": "Does the Pro Kit configuration include the protective carrying case as well as the standard mounting rail?",
+            "c3ReplyAuthor": "APSco Technical Desk",
+            "c3ReplyRole": "Store Admin",
+            "c3ReplyDate": "3 weeks ago",
+            "c3ReplyBody": "Hi Marcus, yes — the Pro Kit includes both the custom-fitted protective case and the full modular accessory rail set."
+        }
+    },
+    "articles": {
+        "eyebrow": "APSco Engineering Journal",
+        "title": "Related Articles & Guides",
+        "subtitle": "Practical design notes, setup tutorials, and technical deep dives selected for this product.",
+        "viewAll": "View All Articles",
+        "viewAllAria": "View all APSco articles",
+        "sliderLabel": "Related articles carousel"
+    }
+}
