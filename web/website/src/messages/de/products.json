@@ -1,0 +1,116 @@
+{
+    "meta": {
+        "title": "Produkte",
+        "description": "Entdecken Sie den gesamten APSco-Produktkatalog: Espressomaschinen, Industriegeräte, Lautsprechersysteme, MINT-Lernsets, Medizintechnik und Elektronikplatinen."
+    },
+    "header": {
+        "eyebrow": "APSco Direktvertrieb",
+        "allProductsTitle": "Alle Produkte",
+        "allProductsDescription": "Präzisionsgefertigte Geräte, modulare Hardware und durchdachte Systeme direkt aus der APSco-Entwicklung.",
+        "categoryBadge": "Kategorie",
+        "subcategoryBadge": "Unterkategorie",
+        "allCategoriesPill": "Alle Kategorien",
+        "backToCategory": "Unterkategorien für {category}",
+        "searchResultsTitle": "Suchergebnisse für „{query}“"
+    },
+    "toolbar": {
+        "totalCount": "{count} Produkte",
+        "showingCount": "<highlight>{shown}</highlight> von <highlight>{total}</highlight> Produkten angezeigt",
+        "sortLabel": "Sortierung:",
+        "sortAriaLabel": "Produkte sortieren",
+        "openFilters": "Filter",
+        "openFiltersAria": "Produktfilter öffnen",
+        "clearAll": "Filter zurücksetzen",
+        "removeFilterAria": "Filter {label} entfernen",
+        "sort": {
+            "newest": "Neueste",
+            "popular": "Beliebteste",
+            "price_asc": "Preis: aufsteigend",
+            "price_desc": "Preis: absteigend",
+            "discount": "Höchster Rabatt"
+        }
+    },
+    "filters": {
+        "heading": "Filter",
+        "activeCount": "{count} aktiv",
+        "searchPlaceholder": "Modell oder Artikelcode...",
+        "searchAriaLabel": "Produkte durchsuchen",
+        "clearSearchAria": "Suchbegriff löschen",
+        "allSubcategories": "Alle Unterkategorien",
+        "sections": {
+            "category": "Kategorie",
+            "subcategory": "Unterkategorie",
+            "price": "Preisspanne",
+            "brand": "Marke",
+            "type": "Produkttyp",
+            "color": "Farbe & Oberfläche",
+            "availability": "Verfügbarkeit & Angebote"
+        },
+        "price": {
+            "allPrices": "Alle Preise",
+            "from": "Von",
+            "to": "Bis",
+            "minAria": "Mindestpreis",
+            "maxAria": "Höchstpreis",
+            "minThumbAria": "Schieberegler für Mindestpreis",
+            "maxThumbAria": "Schieberegler für Höchstpreis",
+            "millionUnit": "Mio.",
+            "rangeSummary": "{min} – {max}"
+        },
+        "toggles": {
+            "inStockOnly": "Nur verfügbare Artikel",
+            "onSaleOnly": "Nur reduzierte Artikel"
+        },
+        "mobile": {
+            "closeAria": "Filter schließen",
+            "viewResults": "{count} Produkte anzeigen"
+        }
+    },
+    "card": {
+        "newBadge": "Neu",
+        "outOfStock": "Nicht vorrätig",
+        "inStock": "Auf Lager",
+        "lowStock": "Nur noch {count} auf Lager",
+        "discountAria": "{percent} % Rabatt",
+        "ratingAria": "Bewertung {rating} von 5",
+        "favoriteAria": "Ausgewähltes Produkt",
+        "viewProductAria": "Details zu {title} ansehen",
+        "currencyUnit": "€"
+    },
+    "grid": {
+        "loadingAria": "Weitere Produkte werden geladen",
+        "endOfList": "Alle {total} passenden Produkte wurden geladen",
+        "emptyTitle": "Keine passenden Produkte gefunden",
+        "emptyDescription": "Erweitern Sie die Preisspanne oder setzen Sie einige aktive Filter zurück."
+    },
+    "catalog": {
+        "brands": {
+            "apsco-core": "APSco Core",
+            "apsco-pro": "APSco ProLab",
+            "apsco-ind": "APSco Industrial",
+            "nexa-tech": "NexaTech",
+            "velox-eng": "Velox Engineering"
+        },
+        "types": {
+            "professional": "Profi-Serie",
+            "industrial": "Industriequalität",
+            "compact": "Kompakt & Heim",
+            "modular": "Modulares System"
+        },
+        "colors": {
+            "black": "Mattschwarz",
+            "white": "Reinweiß",
+            "silver": "Gebürsteter Stahl",
+            "graphite": "Graphitgrau",
+            "blue": "Eloxiertes Blau"
+        },
+        "editions": {
+            "s1": "Core S1",
+            "pro": "Pro MK-II",
+            "ultra": "Ultra X",
+            "lite": "Compact Lite",
+            "studio": "Studio Edition",
+            "max": "Industrial Max"
+        }
+    }
+}

@@ -1,6 +1,6 @@
 import Image from "next/image"
-import { ChevronRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
+import Breadcrumb from "@/components/Shared/General/Breadcrumb"
 import { Link } from "@/i18n/navigation"
 import type { MenuCategory } from "@/lib/menuCategories"
 
@@ -10,10 +10,7 @@ type CategoryHeroSectionProps = {
 }
 
 export default async function CategoryHeroSection({ category, categories }: CategoryHeroSectionProps) {
-    const [tBreadcrumbs, tUi] = await Promise.all([
-        getTranslations("common.breadcrumbs"),
-        getTranslations("categories.ui"),
-    ])
+    const tUi = await getTranslations("categories.ui")
 
     return (
         <section aria-labelledby="category-page-title"
@@ -22,27 +19,10 @@ export default async function CategoryHeroSection({ category, categories }: Cate
                             rtl:bg-[radial-gradient(ellipse_at_18%_45%,color-mix(in_srgb,var(--category-shades-20)_32%,transparent),transparent_70%)]
                             min-[420px]:px-5 md:px-7 md:pt-6 md:pb-5 lg:px-8"
         >
-            <nav aria-label={tBreadcrumbs("ariaLabel")}>
-                <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-primary-70">
-                    <li>
-                        <Link href="/" className="transition-colors hover:text-category">
-                            {tBreadcrumbs("home")}
-                        </Link>
-                    </li>
-                    <li aria-hidden="true">
-                        <ChevronRight className="size-3.5 text-primary-60 rtl:rotate-180" />
-                    </li>
-                    <li>
-                        <span>{tBreadcrumbs("categories")}</span>
-                    </li>
-                    <li aria-hidden="true">
-                        <ChevronRight className="size-3.5 text-primary-60 rtl:rotate-180" />
-                    </li>
-                    <li aria-current="page" className="text-category">
-                        {category.title}
-                    </li>
-                </ol>
-            </nav>
+            <Breadcrumb
+                variant="category"
+                overrides={{ [category.id]: category.title }}
+            />
 
             <div className="mt-4 grid grid-cols-1 items-center gap-y-5 md:mt-5 md:gap-y-6
                             lg:grid-cols-[minmax(0,62fr)_minmax(0,38fr)] lg:gap-x-10"

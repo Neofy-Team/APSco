@@ -1,6 +1,7 @@
 import Image from "next/image"
-import { ArrowLeft, ChevronRight, Clock3, List } from "lucide-react"
+import { ArrowLeft, Clock3, List } from "lucide-react"
 import { getTranslations } from "next-intl/server"
+import Breadcrumb from "@/components/Shared/General/Breadcrumb"
 import { Link } from "@/i18n/navigation"
 import { articlesHref } from "./articles"
 import type { Article } from "./articles"
@@ -13,10 +14,7 @@ type ArticleDetailPageProps = {
 }
 
 export default async function ArticleDetailPage({ article, related, page }: ArticleDetailPageProps) {
-    const [tBreadcrumbs, tUi] = await Promise.all([
-        getTranslations("common.breadcrumbs"),
-        getTranslations("articles.ui"),
-    ])
+    const tUi = await getTranslations("articles.ui")
 
     const words = [article.summary, ...article.body.map(section => section.text)].join(" ").trim().split(/\s+/)
     const minutes = Math.max(1, Math.ceil(words.length / 200))
@@ -37,15 +35,10 @@ export default async function ArticleDetailPage({ article, related, page }: Arti
     return (
         <main className="glass overflow-clip! bg-primary-10/70 text-primary">
             <div className="mx-auto max-w-7xl px-5 py-7 md:px-12 md:py-10">
-                <nav aria-label={tBreadcrumbs("ariaLabel")}
-                     className="flex items-center gap-2 text-s text-primary-90"
-                >
-                    <Link href="/" className="hover:text-accent">{tBreadcrumbs("home")}</Link>
-                    <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
-                    <Link href={articlesHref(page)} className="hover:text-accent">{tBreadcrumbs("articles")}</Link>
-                    <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
-                    <span aria-current="page" className="truncate">{article.title}</span>
-                </nav>
+                <Breadcrumb
+                    overrides={{ [article.slug]: article.title }}
+                    hrefOverrides={{ articles: articlesHref(page) }}
+                />
 
                 <article>
                     <header className="mx-auto my-7 max-w-4xl text-center md:my-10">

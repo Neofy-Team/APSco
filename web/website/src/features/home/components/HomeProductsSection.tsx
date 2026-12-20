@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
-import BaseButton from "@/components/Ui/BaseButton"
+import { Link } from "@/i18n/navigation"
 import { getHomeProductCategories } from "@/lib/productCategories"
 import HomeProductCard from "./HomeProductCard"
 
@@ -32,13 +32,15 @@ export default async function HomeProductsSection() {
                     </p>
                 </div>
 
-                <BaseButton
-                    title={t("allProducts")}
+                <Link
+                    href="/products"
                     className="inline-flex w-fit items-center gap-1.5 text-xs font-bold
-                               underline underline-offset-6 md:text-s"
-                    icon={<ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0 rtl:rotate-180" />}
-                    disabled
-                />
+                               underline underline-offset-6 transition-colors duration-200
+                               hover:text-accent md:text-s"
+                >
+                    <span>{t("allProducts")}</span>
+                    <ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0 rtl:rotate-180" />
+                </Link>
             </div>
 
             <ul className="mt-5 grid gap-x-5 gap-y-4 min-[480px]:grid-cols-2

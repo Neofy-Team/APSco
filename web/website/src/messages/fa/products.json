@@ -1,0 +1,116 @@
+{
+    "meta": {
+        "title": "محصولات",
+        "description": "مشاهده کاتالوگ کامل محصولات مهندسی APSco شامل دستگاه‌های اسپرسوساز، تجهیزات صنعتی، اسپیکرها، کیت‌های آموزشی، تجهیزات پزشکی و بردهای الکترونیکی."
+    },
+    "header": {
+        "eyebrow": "فروشگاه مستقیم APSco",
+        "allProductsTitle": "همه محصولات",
+        "allProductsDescription": "تجهیزات مهندسی دقیق، سخت‌افزارهای ماژولار و محصولات کاربردی طراحی و تولیدشده در واحد مهندسی APSco.",
+        "categoryBadge": "دسته‌بندی",
+        "subcategoryBadge": "زیردسته",
+        "allCategoriesPill": "همه دسته‌ها",
+        "backToCategory": "زیردسته‌های {category}",
+        "searchResultsTitle": "نتایج جست‌وجو برای «{query}»"
+    },
+    "toolbar": {
+        "totalCount": "{count} کالا",
+        "showingCount": "نمایش <highlight>{shown}</highlight> از <highlight>{total}</highlight> کالا",
+        "sortLabel": "ترتیب نمایش:",
+        "sortAriaLabel": "مرتب‌سازی محصولات",
+        "openFilters": "فیلترها",
+        "openFiltersAria": "باز کردن فیلتر محصولات",
+        "clearAll": "حذف فیلترها",
+        "removeFilterAria": "حذف فیلتر {label}",
+        "sort": {
+            "newest": "جدیدترین",
+            "popular": "محبوب‌ترین",
+            "price_asc": "ارزان‌ترین",
+            "price_desc": "گران‌ترین",
+            "discount": "بیشترین تخفیف"
+        }
+    },
+    "filters": {
+        "heading": "فیلتر محصولات",
+        "activeCount": "{count} فیلتر فعال",
+        "searchPlaceholder": "جست‌وجوی مدل یا کد کالا...",
+        "searchAriaLabel": "جست‌وجو در محصولات",
+        "clearSearchAria": "پاک کردن عبارت جست‌وجو",
+        "allSubcategories": "همه زیردسته‌ها",
+        "sections": {
+            "category": "دسته‌بندی",
+            "subcategory": "زیردسته",
+            "price": "محدوده قیمت",
+            "brand": "برند سازنده",
+            "type": "نوع کاربری",
+            "color": "رنگ و پوشش بدنه",
+            "availability": "وضعیت موجودی و تخفیف"
+        },
+        "price": {
+            "allPrices": "همه قیمت‌ها",
+            "from": "از",
+            "to": "تا",
+            "minAria": "حداقل قیمت",
+            "maxAria": "حداکثر قیمت",
+            "minThumbAria": "اسلایدر حداقل قیمت",
+            "maxThumbAria": "اسلایدر حداکثر قیمت",
+            "millionUnit": "میلیون",
+            "rangeSummary": "{min} تا {max}"
+        },
+        "toggles": {
+            "inStockOnly": "فقط کالاهای موجود",
+            "onSaleOnly": "فقط کالاهای تخفیف‌دار"
+        },
+        "mobile": {
+            "closeAria": "بستن پنجره فیلترها",
+            "viewResults": "مشاهده {count} کالا"
+        }
+    },
+    "card": {
+        "newBadge": "جدید",
+        "outOfStock": "ناموجود",
+        "inStock": "موجود در انبار",
+        "lowStock": "تنها {count} عدد در انبار",
+        "discountAria": "{percent} درصد تخفیف",
+        "ratingAria": "امتیاز {rating} از ۵",
+        "favoriteAria": "محصول منتخب",
+        "viewProductAria": "مشاهده جزئیات {title}",
+        "currencyUnit": "تومان"
+    },
+    "grid": {
+        "loadingAria": "در حال بارگذاری محصولات بیشتر",
+        "endOfList": "تمام {total} کالای مطابق با فیلترها بارگذاری شد",
+        "emptyTitle": "کالایی با این مشخصات پیدا نشد",
+        "emptyDescription": "محدوده قیمت را تغییر دهید یا برخی از فیلترهای انتخاب‌شده را حذف کنید."
+    },
+    "catalog": {
+        "brands": {
+            "apsco-core": "APSco Core",
+            "apsco-pro": "APSco ProLab",
+            "apsco-ind": "APSco Industrial",
+            "nexa-tech": "نکساتک (NexaTech)",
+            "velox-eng": "ولوکس (Velox)"
+        },
+        "types": {
+            "professional": "سری حرفه‌ای",
+            "industrial": "رده صنعتی",
+            "compact": "خانگی و فشرده",
+            "modular": "سیستم ماژولار"
+        },
+        "colors": {
+            "black": "مشکی مات",
+            "white": "سفید صدفی",
+            "silver": "استیل برس‌خورده",
+            "graphite": "خاکستری گرافیتی",
+            "blue": "آبی آنودایز"
+        },
+        "editions": {
+            "s1": "سری Core S1",
+            "pro": "نسخه Pro MK-II",
+            "ultra": "مدل Ultra X",
+            "lite": "نسخه Compact Lite",
+            "studio": "ویرایش Studio",
+            "max": "سری Industrial Max"
+        }
+    }
+}

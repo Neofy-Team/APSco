@@ -103,11 +103,13 @@ export function buildMenuCategories(t: ReturnType<typeof useTranslations<"catego
             const subtitle = t(`catalog.${definition.id}.items.${itemKey}.subtitle`)
             const label = t(`imageLabels.${imageKey}`)
 
+            const subcategoryId = `${definition.id}-${index + 1}`
+
             return {
-                id: `${definition.id}-${index + 1}`,
+                id: subcategoryId,
                 title,
                 subtitle,
-                href: "/",
+                href: `/products/?category=${definition.id}&subcategory=${subcategoryId}`,
                 image: categoryImageSources[imageKey],
                 imageAlt: `${title} — ${label}`,
             }

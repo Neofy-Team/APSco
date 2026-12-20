@@ -10,7 +10,11 @@
         "ariaLabel": "Breadcrumb",
         "home": "Home",
         "categories": "Categories",
-        "articles": "Articles"
+        "products": "Products",
+        "articles": "Articles",
+        "aboutUs": "About Us",
+        "contactUs": "Contact Us",
+        "faq": "FAQ"
     },
     "slider": {
         "carousel": "carousel",

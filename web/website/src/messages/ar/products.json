@@ -1,0 +1,116 @@
+{
+    "meta": {
+        "title": "المنتجات",
+        "description": "استكشف كتالوج منتجات APSco الهندسية الكامل من ماكينات الإسبريسو، التجهيزات الصناعية، الأنظمة الصوتية، الحقائب التعليمية، الأجهزة الطبية واللوحات الإلكترونية."
+    },
+    "header": {
+        "eyebrow": "متجر APSco المباشر",
+        "allProductsTitle": "جميع المنتجات",
+        "allProductsDescription": "أجهزة هندسية عالية الدقة، وحدات معيارية وأنظمة عملية مصممة ومصنّعة مباشرةً في مختبرات APSco.",
+        "categoryBadge": "الفئة",
+        "subcategoryBadge": "فئة فرعية",
+        "allCategoriesPill": "جميع الفئات",
+        "backToCategory": "الفئات الفرعية لقسم {category}",
+        "searchResultsTitle": "نتائج البحث عن «{query}»"
+    },
+    "toolbar": {
+        "totalCount": "{count} منتج",
+        "showingCount": "عرض <highlight>{shown}</highlight> من أصل <highlight>{total}</highlight> منتج",
+        "sortLabel": "الترتيب حسب:",
+        "sortAriaLabel": "ترتيب المنتجات",
+        "openFilters": "الفلاتر",
+        "openFiltersAria": "فتح فلاتر المنتجات",
+        "clearAll": "مسح الفلاتر",
+        "removeFilterAria": "إزالة فلتر {label}",
+        "sort": {
+            "newest": "الأحدث",
+            "popular": "الأكثر رواجاً",
+            "price_asc": "السعر: من الأقل للأعلى",
+            "price_desc": "السعر: من الأعلى للأقل",
+            "discount": "الأعلى خصماً"
+        }
+    },
+    "filters": {
+        "heading": "تصفية المنتجات",
+        "activeCount": "{count} فلاتر نشطة",
+        "searchPlaceholder": "ابحث عن طراز أو رمز المنتج...",
+        "searchAriaLabel": "البحث في المنتجات",
+        "clearSearchAria": "مسح نص البحث",
+        "allSubcategories": "جميع الفئات الفرعية",
+        "sections": {
+            "category": "الفئة",
+            "subcategory": "الفئة الفرعية",
+            "price": "نطاق السعر",
+            "brand": "العلامة التجارية",
+            "type": "نوع الاستخدام",
+            "color": "اللون والتشطيب",
+            "availability": "التوفر والعروض"
+        },
+        "price": {
+            "allPrices": "جميع الأسعار",
+            "from": "من",
+            "to": "إلى",
+            "minAria": "الحد الأدنى للسعر",
+            "maxAria": "الحد الأقصى للسعر",
+            "minThumbAria": "مؤشر الحد الأدنى للسعر",
+            "maxThumbAria": "مؤشر الحد الأقصى للسعر",
+            "millionUnit": "مليون",
+            "rangeSummary": "من {min} إلى {max}"
+        },
+        "toggles": {
+            "inStockOnly": "المنتجات المتوفرة فقط",
+            "onSaleOnly": "المنتجات المخفّضة فقط"
+        },
+        "mobile": {
+            "closeAria": "إغلاق نافذة الفلاتر",
+            "viewResults": "عرض {count} منتج"
+        }
+    },
+    "card": {
+        "newBadge": "جديد",
+        "outOfStock": "غير متوفر",
+        "inStock": "متوفر",
+        "lowStock": "متبقٍّ {count} فقط في المخزون",
+        "discountAria": "خصم {percent}%",
+        "ratingAria": "التقييم {rating} من 5",
+        "favoriteAria": "منتج مميّز",
+        "viewProductAria": "عرض تفاصيل {title}",
+        "currencyUnit": "$"
+    },
+    "grid": {
+        "loadingAria": "جارٍ تحميل المزيد من المنتجات",
+        "endOfList": "تم عرض جميع المنتجات المطابقة ({total})",
+        "emptyTitle": "لم يتم العثور على منتجات مطابقة",
+        "emptyDescription": "جرّب توسيع نطاق السعر أو إزالة بعض الفلاتر المحددة."
+    },
+    "catalog": {
+        "brands": {
+            "apsco-core": "APSco Core",
+            "apsco-pro": "APSco ProLab",
+            "apsco-ind": "APSco Industrial",
+            "nexa-tech": "NexaTech",
+            "velox-eng": "Velox Engineering"
+        },
+        "types": {
+            "professional": "الفئة الاحترافية",
+            "industrial": "الدرجة الصناعية",
+            "compact": "منزلي ومدمج",
+            "modular": "نظام معياري"
+        },
+        "colors": {
+            "black": "أسود مطفي",
+            "white": "أبيض نقي",
+            "silver": "فولاذ مصقول",
+            "graphite": "رمادي غرافيتي",
+            "blue": "أزرق مؤكسد"
+        },
+        "editions": {
+            "s1": "Core S1",
+            "pro": "Pro MK-II",
+            "ultra": "Ultra X",
+            "lite": "Compact Lite",
+            "studio": "Studio Edition",
+            "max": "Industrial Max"
+        }
+    }
+}

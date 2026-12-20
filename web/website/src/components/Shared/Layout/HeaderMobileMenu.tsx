@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react"
 import { ArrowRight, ChevronDown } from "lucide-react"
 import { useTranslations } from "next-intl"
-import BaseButton from "@/components/Ui/BaseButton"
 import { Link } from "@/i18n/navigation"
 import { MEGA_MENU_PREVIEW_COUNT } from "@/lib/menuCategories"
 import type { MenuCategory } from "@/lib/menuCategories"
@@ -126,10 +125,14 @@ export default function HeaderMobileMenu({ links, categories }: HeaderMobileMenu
                     </ul>
 
                     <div className="mt-3 border-t border-primary/10 pt-3.5 md:hidden">
-                        <BaseButton
-                            title={t("viewProducts")}
-                            className="w-full bg-accent-shades-10 py-2.5 text-xs font-bold text-b"
-                        />
+                        <Link
+                            href="/products"
+                            className="block w-full rounded-[.2rem] bg-accent-shades-10 py-2.5
+                                       text-center text-xs font-bold text-b transition-colors
+                                       duration-200 hover:bg-accent"
+                        >
+                            {t("viewProducts")}
+                        </Link>
                     </div>
                 </nav>
             </div>

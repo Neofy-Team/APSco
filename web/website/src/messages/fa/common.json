@@ -10,7 +10,11 @@
         "ariaLabel": "مسیر صفحه",
         "home": "خانه",
         "categories": "دسته‌بندی‌ها",
-        "articles": "مقالات"
+        "products": "محصولات",
+        "articles": "مقالات",
+        "aboutUs": "درباره ما",
+        "contactUs": "تماس با ما",
+        "faq": "سؤالات متداول"
     },
     "slider": {
         "carousel": "اسلایدر",
