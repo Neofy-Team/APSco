@@ -10,7 +10,11 @@
         "ariaLabel": "مسار التنقل",
         "home": "الرئيسية",
         "categories": "الفئات",
-        "articles": "المقالات"
+        "products": "المنتجات",
+        "articles": "المقالات",
+        "aboutUs": "من نحن",
+        "contactUs": "تواصل معنا",
+        "faq": "الأسئلة الشائعة"
     },
     "slider": {
         "carousel": "عرض شرائح",

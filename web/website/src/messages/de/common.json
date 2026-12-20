@@ -10,7 +10,11 @@
         "ariaLabel": "Brotkrümelnavigation",
         "home": "Startseite",
         "categories": "Kategorien",
-        "articles": "Artikel"
+        "products": "Produkte",
+        "articles": "Artikel",
+        "aboutUs": "Über uns",
+        "contactUs": "Kontakt",
+        "faq": "FAQ"
     },
     "slider": {
         "carousel": "Karussell",

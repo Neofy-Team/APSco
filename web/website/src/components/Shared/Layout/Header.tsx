@@ -1,7 +1,6 @@
 import { Boxes, ChevronDown, Info, LayoutGrid, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
 import LanguageSwitcher from "@/components/Shared/General/LanguageSwitcher"
-import BaseButton from "@/components/Ui/BaseButton"
 import { Link } from "@/i18n/navigation"
 import { buildMenuCategories } from "@/lib/menuCategories"
 import HeaderAssemblyMotion from "./HeaderAssemblyMotion"
@@ -80,13 +79,15 @@ export default function Header() {
             <div className="pointer-events-auto flex items-center gap-x-2 font-bold max-lg:ms-auto
                             md:gap-x-2.5 lg:col-start-2 lg:row-start-1 lg:me-5 lg:gap-x-3.5"
             >
-                <BaseButton
-                    title={t("viewProducts")}
+                <Link
+                    href="/products"
                     className="circuit-obstacle circuit-target inline-flex items-center justify-center
-                               bg-accent-shades-10 text-b transition-colors duration-200
-                               hover:bg-accent max-md:hidden md:h-9 md:px-2.5 md:text-xs
-                               lg:h-10 lg:px-3.5 lg:text-s"
-                />
+                               rounded-[.2rem] bg-accent-shades-10 text-b transition-colors
+                               duration-200 hover:bg-accent max-md:hidden md:h-9 md:px-2.5
+                               md:text-xs lg:h-10 lg:px-3.5 lg:text-s"
+                >
+                    {t("viewProducts")}
+                </Link>
 
                 <LanguageSwitcher
                     placement="bottom"

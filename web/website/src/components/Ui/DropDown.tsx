@@ -22,9 +22,11 @@ type DropDownProps<T extends string = string> = {
     placement?: "bottom" | "top",
     align?: "start" | "end",
     showFullLabelOnDesktop?: boolean,
+    showFullLabel?: boolean,
     disabled?: boolean,
     className?: string,
     triggerClassName?: string,
+    menuClassName?: string,
 }
 
 export default function DropDown<T extends string = string>(
@@ -38,9 +40,11 @@ export default function DropDown<T extends string = string>(
         placement = "bottom",
         align = "end",
         showFullLabelOnDesktop = false,
+        showFullLabel = false,
         disabled = false,
         className = "",
         triggerClassName = "",
+        menuClassName = "",
     }: DropDownProps<T>
 ) {
     const [open, setOpen] = useState(false)
@@ -162,7 +166,14 @@ export default function DropDown<T extends string = string>(
                 )}
 
                 {activeOption && (
-                    showFullLabelOnDesktop ? (
+                    showFullLabel ? (
+                        <span lang={activeOption.lang}
+                              dir={activeOption.dir}
+                              className="truncate"
+                        >
+                            {activeOption.label}
+                        </span>
+                    ) : showFullLabelOnDesktop ? (
                         <>
                             <span className="tracking-wide uppercase xl:hidden">
                                 {activeOption.shortLabel ?? activeOption.label}
@@ -198,7 +209,8 @@ export default function DropDown<T extends string = string>(
                              ${open
                                  ? "pointer-events-auto visible scale-100 opacity-100"
                                  : "pointer-events-none invisible scale-95 opacity-0"
-                             }`}
+                             }
+                             ${menuClassName}`}
             >
                 {options.map((option, index) => {
                     const isSelected = option.value === value
