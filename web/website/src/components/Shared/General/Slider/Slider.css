@@ -8,11 +8,27 @@
     gap: .5rem;
 }
 
+.slider--outside {
+    padding-bottom: 2.25rem;
+}
+
+.slider--outside .swiper-pagination {
+    bottom: 0;
+}
+
+.slider--outside .swiper-wrapper {
+    align-items: stretch;
+}
+
+.slider--outside .swiper-slide {
+    height: auto;
+}
+
 .slider .swiper-pagination-bullet {
     width: .5rem;
     height: .5rem;
     border-radius: 9999px;
-    background: color-mix(in srgb, var(--primary) 55%, transparent);
+    background: color-mix(in srgb, var(--primary) 45%, transparent);
     cursor: pointer;
     transition: width .3s, background-color .3s;
 }

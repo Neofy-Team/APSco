@@ -8,12 +8,6 @@ import BaseButton from "@/components/Ui/BaseButton"
 import BaseInput from "@/components/Ui/BaseInput"
 import { useRouter } from "@/i18n/navigation"
 
-function normalizePhoneDigits(value: string) {
-    return value
-        .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 1776))
-        .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 1632))
-}
-
 function isValidPhone(value: string) {
     const cleaned = value.trim().replace(/[\s()-]/g, "")
     return /^\+?\d{7,15}$/.test(cleaned)
@@ -53,8 +47,7 @@ export default function LoginPage() {
     const [errorKey, setErrorKey] = useState<"errorEmpty" | "errorInvalid" | null>(null)
 
     const handlePhoneChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const normalized = normalizePhoneDigits(event.target.value)
-        setPhone(normalized)
+        setPhone(event.target.value)
         if (errorKey) setErrorKey(null)
     }
 
@@ -105,6 +98,8 @@ export default function LoginPage() {
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
+                    maxLength={18}
+                    trimOnBlur
                     dir="ltr"
                     label={t("phoneLabel")}
                     placeholder={t("phonePlaceholder")}

@@ -12,6 +12,7 @@ import {
 } from "./price-range"
 
 export const PRODUCTS_PAGE_SIZE = 12
+export const PRODUCTS_PER_SUBCATEGORY = 18
 export const DEFAULT_PRODUCT_SORT: ProductSort = "newest"
 
 export type ProductBrandId = keyof AppMessages["products"]["catalog"]["brands"]
@@ -157,92 +158,118 @@ export async function getLocalizedProductsCatalogMeta(): Promise<ProductsCatalog
     }
 }
 
+export function buildSingleStoreProduct(
+    categories: MenuCategory[],
+    meta: ProductsCatalogMeta,
+    locale: AppLocale,
+    categoryIndex: number,
+    subIndex: number,
+    variantIndex: number
+): ProductItem | null {
+    const category = categories[categoryIndex]
+    const subcategory = category?.items[subIndex]
+    if (!category || !subcategory || variantIndex < 0 || variantIndex >= PRODUCTS_PER_SUBCATEGORY) {
+        return null
+    }
+
+    const priceConfig = getLocalePriceConfig(locale)
+    const brandMap = Object.fromEntries(meta.brands.map(item => [item.id, item.label])) as Record<ProductBrandId, string>
+    const typeMap = Object.fromEntries(meta.types.map(item => [item.id, item.label])) as Record<ProductTypeId, string>
+
+    const subcategoriesPerCategory = category.items.length
+    const sequence = (categoryIndex * subcategoriesPerCategory + subIndex) * PRODUCTS_PER_SUBCATEGORY + variantIndex + 1
+    const seed = categoryIndex * 97 + subIndex * 31 + variantIndex * 13
+    const editionId = PRODUCT_EDITION_IDS[variantIndex % PRODUCT_EDITION_IDS.length]
+    const seriesGeneration = Math.floor(variantIndex / PRODUCT_EDITION_IDS.length) + 1
+    const brandId = PRODUCT_BRAND_IDS[(seed + variantIndex) % PRODUCT_BRAND_IDS.length]
+    const typeId = PRODUCT_TYPE_IDS[(categoryIndex + subIndex + variantIndex) % PRODUCT_TYPE_IDS.length]
+    const primaryColor = PRODUCT_COLOR_IDS[(seed + subIndex) % PRODUCT_COLOR_IDS.length]
+    const secondaryColor = PRODUCT_COLOR_IDS[(seed + subIndex + 2) % PRODUCT_COLOR_IDS.length]
+    const tertiaryColor = PRODUCT_COLOR_IDS[(seed + subIndex + 4) % PRODUCT_COLOR_IDS.length]
+
+    const colorSet: ProductColorId[] = [primaryColor]
+    if (variantIndex % 2 === 0 && secondaryColor !== primaryColor) {
+        colorSet.push(secondaryColor)
+    }
+    if (variantIndex % 3 === 0 && !colorSet.includes(tertiaryColor)) {
+        colorSet.push(tertiaryColor)
+    }
+
+    const baseUsd = BASE_USD_TIERS[(seed + variantIndex * 3) % BASE_USD_TIERS.length]
+    const regularPrice = convertBaseUsdToLocaleAmount(baseUsd, locale)
+    const rawDiscount = DISCOUNT_STEPS[(seed + variantIndex) % DISCOUNT_STEPS.length]
+    const inStock = (variantIndex + subIndex) % 7 !== 5
+    const discountPercent = inStock && rawDiscount > 0 ? rawDiscount : null
+
+    const finalPrice = discountPercent
+        ? locale === "fa"
+            ? Math.round((regularPrice * (100 - discountPercent)) / 100 / 50_000) * 50_000
+            : Math.round((regularPrice * (100 - discountPercent)) / 100 / 5) * 5
+        : regularPrice
+
+    const originalPrice = discountPercent ? regularPrice : null
+    const stockCount = inStock ? ((seed % 11) + 1) : 0
+    const isNew = inStock && variantIndex < 3 && (subIndex + variantIndex) % 2 === 0
+    const ratingRaw = 42 + ((seed + variantIndex) % 9)
+    const rating = Number((ratingRaw / 10).toFixed(1))
+
+    const modelNumber = `${categoryIndex + 1}${String(subIndex + 1).padStart(2, "0")}-${seriesGeneration}0`
+    const code = `APS-${modelNumber}`
+    const editionTitle = meta.editions[editionId]
+    const title = `${subcategory.title} — ${editionTitle} (${code})`
+
+    return {
+        id: `${subcategory.id}-v${variantIndex + 1}`,
+        code,
+        title,
+        subtitle: subcategory.subtitle,
+        categoryId: category.id,
+        categoryTitle: category.title,
+        subcategoryId: subcategory.id,
+        subcategoryTitle: subcategory.title,
+        brandId,
+        brandTitle: brandMap[brandId],
+        typeId,
+        typeTitle: typeMap[typeId],
+        colors: colorSet,
+        primaryColor,
+        image: subcategory.image,
+        imageAlt: subcategory.imageAlt,
+        price: finalPrice,
+        originalPrice,
+        priceFormatted: formatLocalizedNumber(finalPrice, locale),
+        originalPriceFormatted: originalPrice ? formatLocalizedNumber(originalPrice, locale) : null,
+        currencyUnit: meta.currencyUnit,
+        currencyPosition: priceConfig.currencyPosition,
+        discountPercent,
+        inStock,
+        stockCount,
+        isNew,
+        rating,
+        popularityScore: (rating * 20) + (inStock ? 30 : 0) + ((PRODUCTS_PER_SUBCATEGORY - variantIndex) * 2),
+        createdOrder: 2000 - sequence + ((PRODUCTS_PER_SUBCATEGORY - variantIndex) * 40),
+    }
+}
+
 export function buildStoreProducts(
     categories: MenuCategory[],
     meta: ProductsCatalogMeta,
     locale: AppLocale
 ): ProductItem[] {
-    const priceConfig = getLocalePriceConfig(locale)
-    const brandMap = Object.fromEntries(meta.brands.map(item => [item.id, item.label])) as Record<ProductBrandId, string>
-    const typeMap = Object.fromEntries(meta.types.map(item => [item.id, item.label])) as Record<ProductTypeId, string>
     const products: ProductItem[] = []
-    let sequence = 0
 
     categories.forEach((category, categoryIndex) => {
-        category.items.forEach((subcategory, subIndex) => {
-            for (let variantIndex = 0; variantIndex < 18; variantIndex++) {
-                sequence += 1
-                const seed = categoryIndex * 97 + subIndex * 31 + variantIndex * 13
-                const editionId = PRODUCT_EDITION_IDS[variantIndex % PRODUCT_EDITION_IDS.length]
-                const seriesGeneration = Math.floor(variantIndex / PRODUCT_EDITION_IDS.length) + 1
-                const brandId = PRODUCT_BRAND_IDS[(seed + variantIndex) % PRODUCT_BRAND_IDS.length]
-                const typeId = PRODUCT_TYPE_IDS[(categoryIndex + subIndex + variantIndex) % PRODUCT_TYPE_IDS.length]
-                const primaryColor = PRODUCT_COLOR_IDS[(seed + subIndex) % PRODUCT_COLOR_IDS.length]
-                const secondaryColor = PRODUCT_COLOR_IDS[(seed + subIndex + 2) % PRODUCT_COLOR_IDS.length]
-                const tertiaryColor = PRODUCT_COLOR_IDS[(seed + subIndex + 4) % PRODUCT_COLOR_IDS.length]
-
-                const colorSet: ProductColorId[] = [primaryColor]
-                if (variantIndex % 2 === 0 && secondaryColor !== primaryColor) {
-                    colorSet.push(secondaryColor)
-                }
-                if (variantIndex % 3 === 0 && !colorSet.includes(tertiaryColor)) {
-                    colorSet.push(tertiaryColor)
-                }
-
-                const baseUsd = BASE_USD_TIERS[(seed + variantIndex * 3) % BASE_USD_TIERS.length]
-                const regularPrice = convertBaseUsdToLocaleAmount(baseUsd, locale)
-                const rawDiscount = DISCOUNT_STEPS[(seed + variantIndex) % DISCOUNT_STEPS.length]
-                const inStock = (variantIndex + subIndex) % 7 !== 5
-                const discountPercent = inStock && rawDiscount > 0 ? rawDiscount : null
-
-                const finalPrice = discountPercent
-                    ? locale === "fa"
-                        ? Math.round((regularPrice * (100 - discountPercent)) / 100 / 50_000) * 50_000
-                        : Math.round((regularPrice * (100 - discountPercent)) / 100 / 5) * 5
-                    : regularPrice
-
-                const originalPrice = discountPercent ? regularPrice : null
-                const stockCount = inStock ? ((seed % 11) + 1) : 0
-                const isNew = inStock && variantIndex < 3 && (subIndex + variantIndex) % 2 === 0
-                const ratingRaw = 42 + ((seed + variantIndex) % 9)
-                const rating = Number((ratingRaw / 10).toFixed(1))
-
-                const modelNumber = `${categoryIndex + 1}${String(subIndex + 1).padStart(2, "0")}-${seriesGeneration}0`
-                const code = `APS-${modelNumber}`
-                const editionTitle = meta.editions[editionId]
-                const title = `${subcategory.title} — ${editionTitle} (${code})`
-
-                products.push({
-                    id: `${subcategory.id}-v${variantIndex + 1}`,
-                    code,
-                    title,
-                    subtitle: subcategory.subtitle,
-                    categoryId: category.id,
-                    categoryTitle: category.title,
-                    subcategoryId: subcategory.id,
-                    subcategoryTitle: subcategory.title,
-                    brandId,
-                    brandTitle: brandMap[brandId],
-                    typeId,
-                    typeTitle: typeMap[typeId],
-                    colors: colorSet,
-                    primaryColor,
-                    image: subcategory.image,
-                    imageAlt: subcategory.imageAlt,
-                    price: finalPrice,
-                    originalPrice,
-                    priceFormatted: formatLocalizedNumber(finalPrice, locale),
-                    originalPriceFormatted: originalPrice ? formatLocalizedNumber(originalPrice, locale) : null,
-                    currencyUnit: meta.currencyUnit,
-                    currencyPosition: priceConfig.currencyPosition,
-                    discountPercent,
-                    inStock,
-                    stockCount,
-                    isNew,
-                    rating,
-                    popularityScore: (rating * 20) + (inStock ? 30 : 0) + ((18 - variantIndex) * 2),
-                    createdOrder: 2000 - sequence + ((18 - variantIndex) * 40),
-                })
+        category.items.forEach((_, subIndex) => {
+            for (let variantIndex = 0; variantIndex < PRODUCTS_PER_SUBCATEGORY; variantIndex++) {
+                const item = buildSingleStoreProduct(
+                    categories,
+                    meta,
+                    locale,
+                    categoryIndex,
+                    subIndex,
+                    variantIndex
+                )
+                if (item) products.push(item)
             }
         })
     })
