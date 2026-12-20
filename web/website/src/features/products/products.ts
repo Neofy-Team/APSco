@@ -254,13 +254,15 @@ export function buildSingleStoreProduct(
 export function buildStoreProducts(
     categories: MenuCategory[],
     meta: ProductsCatalogMeta,
-    locale: AppLocale
+    locale: AppLocale,
+    selectedIds?: ReadonlySet<string>
 ): ProductItem[] {
     const products: ProductItem[] = []
 
     categories.forEach((category, categoryIndex) => {
-        category.items.forEach((_, subIndex) => {
+        category.items.forEach((subcategory, subIndex) => {
             for (let variantIndex = 0; variantIndex < PRODUCTS_PER_SUBCATEGORY; variantIndex++) {
+                if (selectedIds && !selectedIds.has(`${subcategory.id}-v${variantIndex + 1}`)) continue
                 const item = buildSingleStoreProduct(
                     categories,
                     meta,

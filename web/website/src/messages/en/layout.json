@@ -1,5 +1,6 @@
 {
     "header": {
+        "account": "My account",
         "logoAlt": "APSco",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
