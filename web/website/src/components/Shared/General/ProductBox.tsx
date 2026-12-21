@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { ArrowRight, Heart, PackageX, Star } from "lucide-react"
 import { useTranslations } from "next-intl"
+import FavoriteButton from "@/features/account/components/FavoriteButton"
 import type { CurrencyPosition } from "@/features/products/price-range"
 import type { ProductColorId, ProductItem } from "@/features/products/products"
 import { Link } from "@/i18n/navigation"
@@ -112,6 +113,8 @@ export default function ProductBox(
                 className="absolute inset-0 z-10 rounded-sm focus-visible:ring-2
                            focus-visible:ring-accent/25 focus-visible:outline-none"
             />
+
+            {product && !isFavorite && <FavoriteButton product={product} />}
 
             <div className="flex min-w-0 flex-col">
                 <div className="relative isolate flex aspect-[4/3] w-full items-center

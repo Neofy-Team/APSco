@@ -1,4 +1,4 @@
-import { Boxes, ChevronDown, Info, LayoutGrid, Mail } from "lucide-react"
+import { Boxes, ChevronDown, Info, LayoutGrid, Mail, UserRound } from "lucide-react"
 import { useTranslations } from "next-intl"
 import LanguageSwitcher from "@/components/Shared/General/LanguageSwitcher"
 import { Link } from "@/i18n/navigation"
@@ -87,6 +87,18 @@ export default function Header() {
                                md:text-xs lg:h-10 lg:px-3.5 lg:text-s"
                 >
                     {t("viewProducts")}
+                </Link>
+
+                <Link
+                    href="/account/"
+                    title={t("account")}
+                    aria-label={t("account")}
+                    className="circuit-obstacle circuit-target grid size-8.5 place-items-center rounded-sm
+                               border border-primary/25 bg-primary-10/50 text-primary transition-colors
+                               hover:border-accent hover:text-accent focus-visible:ring-2
+                               focus-visible:ring-accent md:size-9 lg:size-10"
+                >
+                    <UserRound aria-hidden="true" className="size-4.5 lg:size-5" />
                 </Link>
 
                 <LanguageSwitcher

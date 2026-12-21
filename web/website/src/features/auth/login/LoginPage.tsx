@@ -7,11 +7,7 @@ import { useTranslations } from "next-intl"
 import BaseButton from "@/components/Ui/BaseButton"
 import BaseInput from "@/components/Ui/BaseInput"
 import { useRouter } from "@/i18n/navigation"
-
-function isValidPhone(value: string) {
-    const cleaned = value.trim().replace(/[\s()-]/g, "")
-    return /^\+?\d{7,15}$/.test(cleaned)
-}
+import { isValidPhone } from "@/lib/phone"
 
 function GoogleIcon() {
     return (
