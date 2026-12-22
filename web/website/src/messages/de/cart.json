@@ -1,0 +1,189 @@
+{
+    "meta": {
+        "cartTitle": "Warenkorb",
+        "cartDescription": "Überprüfen Sie Ihre ausgewählten APSco-Produkte, lösen Sie Rabattcodes ein und schließen Sie Ihre Bestellung oder internationale Kaufanfrage ab.",
+        "infoTitle": "Kunden- & Lieferdaten",
+        "infoDescription": "Geben Sie Ihre Empfänger- und Versanddaten ein oder senden Sie eine internationale Kaufanfrage.",
+        "paymentTitle": "Zahlung & Versandart",
+        "paymentDescription": "Wählen Sie Ihr Zahlungs-Gateway und Ihre bevorzugte Versandart für Ihre APSco-Bestellung."
+    },
+    "stepper": {
+        "ariaLabel": "Bestellfortschritt",
+        "cart": "Warenkorb prüfen",
+        "informationIran": "Empfängerdaten",
+        "informationIntl": "Kaufanfrage",
+        "payment": "Bestätigen & Zahlen"
+    },
+    "empty": {
+        "title": "Ihr Warenkorb ist leer",
+        "description": "Entdecken Sie den APSco-Katalog für präzisionsgefertigte Geräte, Bausätze und Industriesysteme.",
+        "browseProducts": "Produkte entdecken",
+        "loadSample": "Beispielartikel für Vorschau laden"
+    },
+    "items": {
+        "sectionTitle": "Ausgewählte Artikel",
+        "sku": "Art.-Nr.",
+        "color": "Ausführung",
+        "size": "Konfiguration",
+        "sizes": {
+            "standard": "Standard",
+            "extended": "Erweitert",
+            "pro-kit": "Pro-Paket"
+        },
+        "unitPrice": "Einzelpreis",
+        "lineTotal": "Gesamt",
+        "youSave": "Ersparnis {amount}",
+        "maxStock": "Max. {count} verfügbar",
+        "increaseAria": "Menge von {title} erhöhen",
+        "decreaseAria": "Menge von {title} verringern",
+        "removeAria": "{title} aus dem Warenkorb entfernen",
+        "remove": "Entfernen",
+        "continueShopping": "Weitere Produkte hinzufügen"
+    },
+    "summary": {
+        "heading": "Warenkorbsumme",
+        "rawTotal": "regulärer Preis ({count})",
+        "itemsTotal": "Zwischensumme ({count})",
+        "productDiscount": "Produktrabatt",
+        "couponDiscount": "Rabattcode ({code} · {percent}%)",
+        "shippingLabel": "Versand",
+        "shippingIranPending": "Je nach Versandart",
+        "shippingIntlPending": "Gemäß Proforma-Angebot",
+        "payableAmount": "Gesamtbetrag",
+        "estimatedAmountIntl": "Geschätzter Warenwert",
+        "intlPriceNotice": "Endpreis, Zollkonditionen und internationale Frachtkosten werden vor der Zahlung verbindlich bestätigt.",
+        "couponLabel": "Rabattcode",
+        "couponPlaceholder": "Code eingeben",
+        "applyCoupon": "Einlösen",
+        "removeCouponAria": "Rabattcode entfernen",
+        "couponApplied": "Rabattcode {code} ({percent}% Rabatt) eingelöst.",
+        "couponInvalid": "Der eingegebene Rabattcode ist ungültig.",
+        "couponEmpty": "Bitte geben Sie zuerst einen Rabattcode ein.",
+        "sampleCouponsLabel": "Testcodes:",
+        "ctaNextStep": "Nächster Schritt",
+        "ctaSubmitIntl": "Anfrage senden",
+        "ctaPayIran": "Bestellung aufgeben",
+        "backToCart": "Zurück zum Warenkorb",
+        "backToInfo": "Empfängerdaten ändern",
+        "trustSecure": "24 Monate direkte APSco-Werksgarantie",
+        "trustSupport": "Stoßsichere Industrieverpackung & Sendungsverfolgung"
+    },
+    "info": {
+        "savedAddressesTitle": "Gespeicherte Adresse auswählen",
+        "selectedAddress": "Ausgewählt",
+        "manageAddresses": "Adressen verwalten",
+        "iranHeading": "Empfänger- & Versandadresse",
+        "iranSubtitle": "Bitte vervollständigen Sie die Empfängerdaten, bevor Sie im nächsten Schritt Versandart und Zahlungs-Gateway wählen.",
+        "intlHeading": "Formular für internationale Kaufanfragen",
+        "intlSubtitle": "Vervollständigen Sie Ihre Kontakt- und Lieferdaten. Unser Export-Team berechnet die Versandlogistik und bestätigt Ihnen den finalen Gesamtpreis.",
+        "intlBannerTitle": "Ablauf für internationale Kunden (Endpreisbestätigung)",
+        "intlBannerSteps": {
+            "s1": "1. Warenkorb & Zielland übermitteln",
+            "s2": "2. Fracht- & Endpreisbestätigung durch APSco",
+            "s3": "3. Offizielle Proforma-Rechnung erhalten"
+        },
+        "fields": {
+            "fullName": "Vollständiger Name",
+            "fullNamePlaceholder": "z. B. Lukas Weber",
+            "phone": "Telefon / Mobilnummer",
+            "phonePlaceholderIran": "09123456789",
+            "phonePlaceholderIntl": "+49 170 1234567",
+            "email": "E-Mail-Adresse",
+            "emailPlaceholder": "name@unternehmen.de",
+            "company": "Unternehmen / Einrichtung (Optional)",
+            "companyPlaceholder": "Firmen- oder Laborname",
+            "country": "Land",
+            "countryPlaceholder": "z. B. Deutschland, Österreich, Schweiz",
+            "province": "Provinz / Bundesland",
+            "provincePlaceholder": "Provinz eingeben",
+            "city": "Stadt",
+            "cityPlaceholder": "Stadt eingeben",
+            "postalCode": "Postleitzahl",
+            "postalCodePlaceholderIran": "10-stellige Postleitzahl",
+            "postalCodePlaceholderIntl": "PLZ (optional)",
+            "landline": "Festnetznummer (Optional)",
+            "landlinePlaceholder": "02188776655",
+            "address": "Vollständige Lieferadresse",
+            "addressPlaceholder": "Straße, Hausnummer, Etage...",
+            "notes": "Anmerkungen zur Bestellung (Optional)",
+            "notesPlaceholderIran": "Lieferhinweise oder Wunschzeiten...",
+            "notesPlaceholderIntl": "Gewünschte Lieferbedingungen (Incoterms), Netzspannung oder Rechnungsangaben..."
+        },
+        "errors": {
+            "required": "Dieses Feld ist erforderlich.",
+            "badPhone": "Bitte geben Sie eine gültige Telefonnummer ein.",
+            "badEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+            "badPostalCode": "Bitte geben Sie eine gültige 10-stellige Postleitzahl ein.",
+            "badLandline": "Bitte geben Sie eine gültige Festnetznummer ein.",
+            "formBanner": "Bitte überprüfen und ergänzen Sie die markierten Felder."
+        }
+    },
+    "payment": {
+        "recipientSummaryTitle": "Empfänger & Lieferadresse",
+        "editInfo": "Daten bearbeiten",
+        "gatewaySectionTitle": "Online-Zahlungs-Gateway",
+        "gatewaySectionSubtitle": "Sichere Online-Zahlung über das Shaparak-Bankennetzwerk.",
+        "gateways": {
+            "saman": {
+                "name": "Saman Electronic Payment (SEP)",
+                "badge": "Shaparak Direkt",
+                "description": "Schnelle Online-Abwicklung mit allen unterstützten Bankkarten."
+            },
+            "mellat": {
+                "name": "Behpardakht Mellat Gateway",
+                "badge": "Hohe Verfügbarkeit",
+                "description": "Direktes Zahlungsnetzwerk mit sofortiger Auftragsbestätigung."
+            },
+            "zarinpal": {
+                "name": "Zarinpal Smart Gateway",
+                "badge": "Multi-Switch",
+                "description": "Automatische Weiterleitung an den schnellsten aktiven Bank-Switch."
+            }
+        },
+        "shippingSectionTitle": "Versandart auswählen",
+        "shippingSectionSubtitle": "Versandtermin und Speditionskonditionen werden passend zu Gewicht und Abmessungen abgestimmt.",
+        "shippingMethods": {
+            "express": {
+                "name": "Versicherter Expressversand (Post / Tipax)",
+                "eta": "2–4 Werktage",
+                "costLabel": "Nach Tarif",
+                "description": "Versicherte Zustellung bis zur Haustür für Standard- und Kompaktgeräte."
+            },
+            "freight": {
+                "name": "Spezialspedition für Industriegeräte",
+                "eta": "Nach Terminabsprache",
+                "costLabel": "Nach Absprache",
+                "description": "Stoßgeschützter Palettentransport für schwere oder empfindliche Systeme."
+            },
+            "pickup": {
+                "name": "Selbstabholung im APSco-Logistikzentrum",
+                "eta": "Mit Zeitfenster",
+                "costLabel": "Versandkostenfrei",
+                "description": "Direkte Abholung ab Werkslager nach Bereitstellungsbestätigung."
+            }
+        },
+        "orderItemsReviewTitle": "Bestellpositionen ({count})"
+    },
+    "receipt": {
+        "iranBadge": "Bestellung erfasst",
+        "iranTitle": "Bereit zur Weiterleitung an das Zahlungs-Gateway",
+        "iranDescription": "Ihre Bestellung wurde für {gateway} vorbereitet. Mit Anbindung der Live-Schnittstelle erfolgt hier die direkte Weiterleitung zur Bankzahlung.",
+        "intlBadge": "Kaufanfrage gesendet",
+        "intlTitle": "Ihre internationale Kaufanfrage wurde übermittelt",
+        "intlDescription": "Vielen Dank! Unser internationales Vertriebsteam prüft Ihre Anfrage und sendet Ihnen ein verbindliches Angebot inklusive Versand nach {destination} per E-Mail.",
+        "referenceLabel": "Referenznummer",
+        "copyRef": "Kopieren",
+        "copiedRef": "Kopiert",
+        "recipientLabel": "Empfänger",
+        "contactLabel": "Kontakt",
+        "destinationLabel": "Zieladresse",
+        "gatewayLabel": "Zahlungs-Gateway",
+        "shippingMethodLabel": "Versandart",
+        "itemsSummaryTitle": "Angefragte Produkte",
+        "totalLabelIran": "Gesamtbetrag der Bestellung",
+        "totalLabelIntl": "Geschätzter Warenwert (zzgl. Fracht)",
+        "backToShop": "Weiter einkaufen",
+        "viewOrders": "Meine Bestellungen",
+        "newDemoOrder": "Beispielwarenkorb neu laden"
+    }
+}

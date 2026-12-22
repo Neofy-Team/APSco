@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
 import { ArrowRight, ChevronDown } from "lucide-react"
 import { useTranslations } from "next-intl"
+import LanguageSwitcher from "@/components/Shared/General/LanguageSwitcher"
 import { Link } from "@/i18n/navigation"
 import { MEGA_MENU_PREVIEW_COUNT } from "@/lib/menuCategories"
 import type { MenuCategory } from "@/lib/menuCategories"
@@ -17,6 +18,7 @@ function formatNumber(index: number) {
 
 export default function HeaderMobileMenu({ links, categories }: HeaderMobileMenuProps) {
     const t = useTranslations("layout.header")
+    const tLang = useTranslations("common.languageSwitcher")
 
     return (
         <div id="mobile-menu"
@@ -24,9 +26,10 @@ export default function HeaderMobileMenu({ links, categories }: HeaderMobileMenu
                         group-data-[scrolled=true]:top-12 md:inset-x-5 md:top-15
                         md:group-data-[scrolled=true]:top-13 lg:hidden"
         >
-            <div className="glass bg-primary-10/95">
+            <div className="glass overflow-visible! bg-primary-10/95">
                 <nav data-lenis-prevent
-                     className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain p-3 md:p-5"
+                     className="max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain p-3
+                                md:max-h-[calc(100dvh-6.5rem)] md:p-5"
                 >
                     <ul className="flex flex-col">
                         {links.map((link, index) => (
@@ -123,18 +126,21 @@ export default function HeaderMobileMenu({ links, categories }: HeaderMobileMenu
                             </li>
                         ))}
                     </ul>
-
-                    <div className="mt-3 border-t border-primary/10 pt-3.5 md:hidden">
-                        <Link
-                            href="/products"
-                            className="block w-full rounded-[.2rem] bg-accent-shades-10 py-2.5
-                                       text-center text-xs font-bold text-b transition-colors
-                                       duration-200 hover:bg-accent"
-                        >
-                            {t("viewProducts")}
-                        </Link>
-                    </div>
                 </nav>
+
+                <div className="flex items-center justify-between gap-x-3 border-t border-primary/10
+                                px-3 py-3 md:hidden"
+                >
+                    <span className="text-xs font-bold text-primary-80">
+                        {tLang("label")}
+                    </span>
+
+                    <LanguageSwitcher
+                        placement="top"
+                        align="end"
+                        showFullLabel
+                    />
+                </div>
             </div>
         </div>
     )

@@ -56,6 +56,7 @@ export default function Breadcrumb(
         "about-us": t("aboutUs"),
         "contact-us": t("contactUs"),
         "faq": t("faq"),
+        "cart": t("cart"),
     }
 
     const resolvedItems: ResolvedCrumb[] = (() => {
