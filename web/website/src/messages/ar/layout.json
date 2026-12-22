@@ -1,6 +1,8 @@
 {
     "header": {
         "account": "حسابي",
+        "cart": "سلة التسوق",
+        "cartWithCount": "سلة التسوق ({count} منتجات)",
         "logoAlt": "APSco",
         "openMenu": "فتح القائمة",
         "closeMenu": "إغلاق القائمة",

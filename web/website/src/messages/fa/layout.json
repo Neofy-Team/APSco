@@ -1,6 +1,8 @@
 {
     "header": {
         "account": "حساب کاربری",
+        "cart": "سبد خرید",
+        "cartWithCount": "سبد خرید ({count} کالا)",
         "logoAlt": "APSco",
         "openMenu": "باز کردن منو",
         "closeMenu": "بستن منو",

@@ -23,6 +23,7 @@ type LanguageSwitcherProps = {
     placement?: "bottom" | "top",
     align?: "start" | "end",
     showFullLabelOnDesktop?: boolean,
+    showFullLabel?: boolean,
     className?: string,
     triggerClassName?: string,
 }
@@ -32,6 +33,7 @@ export default function LanguageSwitcher(
         placement = "bottom",
         align = "end",
         showFullLabelOnDesktop = false,
+        showFullLabel = false,
         className = "",
         triggerClassName = "",
     }: LanguageSwitcherProps
@@ -76,6 +78,7 @@ export default function LanguageSwitcher(
             placement={placement}
             align={align}
             showFullLabelOnDesktop={showFullLabelOnDesktop}
+            showFullLabel={showFullLabel}
             disabled={isPending}
             className={className}
             triggerClassName={triggerClassName}

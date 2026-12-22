@@ -1,6 +1,8 @@
 {
     "header": {
         "account": "Mein Konto",
+        "cart": "Warenkorb",
+        "cartWithCount": "Warenkorb ({count} Artikel)",
         "logoAlt": "APSco",
         "openMenu": "Menü öffnen",
         "closeMenu": "Menü schließen",

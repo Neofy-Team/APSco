@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, useSyncExternalStore } from "react"
 import type { ReactNode } from "react"
+import { addCartItem, useProductLineCartCount } from "@/features/cart/store"
 import { formatLocalizedNumber } from "@/features/products/price-range"
 import type { ProductColorId } from "@/features/products/products"
 import type { AppLocale } from "@/i18n/routing"
@@ -105,7 +106,7 @@ export function ProductProvider({ detail, locale, children }: ProductProviderPro
     const [selectedColor, setSelectedColor] = useState<ProductColorId>(product.primaryColor)
     const [selectedSizeId, setSelectedSizeId] = useState<ProductSizeId>(sizeOptions[0].id)
     const [quantity, setQuantityState] = useState(1)
-    const [cartCount, setCartCount] = useState(0)
+    const cartCount = useProductLineCartCount(product.id, selectedColor, selectedSizeId)
 
     const isWishlisted = useSyncExternalStore(
         subscribeWishlist,
@@ -162,7 +163,13 @@ export function ProductProvider({ detail, locale, children }: ProductProviderPro
 
     const addToCart = () => {
         if (!product.inStock) return
-        setCartCount(current => Math.min(product.stockCount, current + quantity))
+        addCartItem({
+            productId: product.id,
+            colorId: selectedColor,
+            sizeId: selectedSizeId,
+            quantity,
+            maxStock: product.stockCount,
+        })
     }
 
     const toggleWishlist = () => {

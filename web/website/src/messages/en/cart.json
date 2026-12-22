@@ -1,0 +1,189 @@
+{
+    "meta": {
+        "cartTitle": "Shopping Cart",
+        "cartDescription": "Review your selected APSco equipment, apply discount codes, and proceed to domestic checkout or international purchase inquiry.",
+        "infoTitle": "Customer & Delivery Information",
+        "infoDescription": "Complete recipient and shipping details for domestic checkout or submit an international purchase request.",
+        "paymentTitle": "Payment Gateway & Delivery",
+        "paymentDescription": "Choose your preferred online payment gateway and shipping method to finalize your APSco order."
+    },
+    "stepper": {
+        "ariaLabel": "Checkout progress",
+        "cart": "Review Cart",
+        "informationIran": "Recipient Details",
+        "informationIntl": "Purchase Request",
+        "payment": "Confirm & Pay"
+    },
+    "empty": {
+        "title": "Your shopping cart is empty",
+        "description": "Explore APSco’s precision-engineered catalog to add equipment, modular kits, or hardware to your cart.",
+        "browseProducts": "Browse Products",
+        "loadSample": "Load sample items for preview"
+    },
+    "items": {
+        "sectionTitle": "Selected Products",
+        "sku": "SKU",
+        "color": "Finish",
+        "size": "Configuration",
+        "sizes": {
+            "standard": "Standard",
+            "extended": "Extended",
+            "pro-kit": "Pro Kit"
+        },
+        "unitPrice": "Unit price",
+        "lineTotal": "Total",
+        "youSave": "Saved {amount}",
+        "maxStock": "Max {count} in stock",
+        "increaseAria": "Increase quantity of {title}",
+        "decreaseAria": "Decrease quantity of {title}",
+        "removeAria": "Remove {title} from cart",
+        "remove": "Remove",
+        "continueShopping": "Add more products"
+    },
+    "summary": {
+        "heading": "Cart Total",
+        "rawTotal": "Original price ({count})",
+        "itemsTotal": "Items subtotal ({count})",
+        "productDiscount": "Product discount",
+        "couponDiscount": "Promo code ({code} · {percent}%)",
+        "shippingLabel": "Shipping",
+        "shippingIranPending": "Per selected carrier",
+        "shippingIntlPending": "Quoted in proforma",
+        "payableAmount": "Payable total",
+        "estimatedAmountIntl": "Estimated items total",
+        "intlPriceNotice": "Final pricing, customs terms, and international freight will be confirmed before payment.",
+        "couponLabel": "Discount code",
+        "couponPlaceholder": "Enter promo code",
+        "applyCoupon": "Apply",
+        "removeCouponAria": "Remove applied promo code",
+        "couponApplied": "Discount code {code} ({percent}% off) applied.",
+        "couponInvalid": "The discount code entered is not valid.",
+        "couponEmpty": "Enter a discount code first.",
+        "sampleCouponsLabel": "Demo codes:",
+        "ctaNextStep": "Next Step",
+        "ctaSubmitIntl": "Submit Request",
+        "ctaPayIran": "Place Order",
+        "backToCart": "Back to Cart",
+        "backToInfo": "Edit Recipient Details",
+        "trustSecure": "24-month direct APSco factory warranty",
+        "trustSupport": "Shock-safe industrial packaging & tracking"
+    },
+    "info": {
+        "savedAddressesTitle": "Quick-select from saved addresses",
+        "selectedAddress": "Selected",
+        "manageAddresses": "Manage in Account",
+        "iranHeading": "Recipient & Delivery Information",
+        "iranSubtitle": "Provide accurate recipient contact and postal details inside Iran before choosing your shipping method and payment gateway.",
+        "intlHeading": "International Purchase Request Form",
+        "intlSubtitle": "Complete your contact and destination details below. Our international sales team will confirm shipping logistics and final pricing directly with you.",
+        "intlBannerTitle": "International Order Process (Final Price Confirmation)",
+        "intlBannerSteps": {
+            "s1": "1. Submit your cart & destination details",
+            "s2": "2. Freight & final price confirmation by APSco",
+            "s3": "3. Receive official proforma invoice"
+        },
+        "fields": {
+            "fullName": "Full Name",
+            "fullNamePlaceholder": "e.g. Alex Morgan",
+            "phone": "Mobile / Phone Number",
+            "phonePlaceholderIran": "09123456789",
+            "phonePlaceholderIntl": "+49 170 1234567",
+            "email": "Email Address",
+            "emailPlaceholder": "name@company.com",
+            "company": "Company / Organization (Optional)",
+            "companyPlaceholder": "Company or lab name",
+            "country": "Country",
+            "countryPlaceholder": "e.g. Germany, UAE, Canada",
+            "province": "Province",
+            "provincePlaceholder": "e.g. Tehran, Isfahan",
+            "city": "City",
+            "cityPlaceholder": "Enter city name",
+            "postalCode": "Postal Code",
+            "postalCodePlaceholderIran": "10-digit postal code",
+            "postalCodePlaceholderIntl": "ZIP / Postal code (optional)",
+            "landline": "Landline Phone (Optional)",
+            "landlinePlaceholder": "02188776655",
+            "address": "Full Street Address",
+            "addressPlaceholder": "Street, building, floor, unit...",
+            "notes": "Order Notes (Optional)",
+            "notesPlaceholderIran": "Delivery hours or courier instructions...",
+            "notesPlaceholderIntl": "Preferred shipping terms, voltage/plug requirements, or billing notes..."
+        },
+        "errors": {
+            "required": "This field is required.",
+            "badPhone": "Enter a valid phone number.",
+            "badEmail": "Enter a valid email address.",
+            "badPostalCode": "Enter a valid 10-digit postal code.",
+            "badLandline": "Enter a valid landline number.",
+            "formBanner": "Please review and complete the highlighted fields before continuing."
+        }
+    },
+    "payment": {
+        "recipientSummaryTitle": "Delivery Recipient & Address",
+        "editInfo": "Edit details",
+        "gatewaySectionTitle": "Online Payment Gateway",
+        "gatewaySectionSubtitle": "Secure Shaparak online payment supporting all domestic bank cards.",
+        "gateways": {
+            "saman": {
+                "name": "Saman Electronic Payment (SEP)",
+                "badge": "Shaparak Direct",
+                "description": "Fast online settlement with all Shetab member bank cards."
+            },
+            "mellat": {
+                "name": "Behpardakht Mellat Gateway",
+                "badge": "High Availability",
+                "description": "Direct Shaparak payment network with instant order verification."
+            },
+            "zarinpal": {
+                "name": "Zarinpal Smart Gateway",
+                "badge": "Multi-Switch",
+                "description": "Automatic routing to the fastest active banking switch."
+            }
+        },
+        "shippingSectionTitle": "Delivery Method",
+        "shippingSectionSubtitle": "Dispatch timing and carrier handling are coordinated according to equipment weight and destination.",
+        "shippingMethods": {
+            "express": {
+                "name": "Insured Express Courier (Post / Tipax)",
+                "eta": "2–4 business days",
+                "costLabel": "Carrier tariff",
+                "description": "Door-to-door insured parcel delivery for standard and compact units."
+            },
+            "freight": {
+                "name": "Specialized Industrial Freight",
+                "eta": "Coordinated dispatch",
+                "costLabel": "Coordinated",
+                "description": "Palletized shock-protected transport suited for heavy or sensitive equipment."
+            },
+            "pickup": {
+                "name": "Direct APSco Logistics Pickup",
+                "eta": "Scheduled slot",
+                "costLabel": "No carrier fee",
+                "description": "Collect directly from APSco dispatch hub after readiness confirmation."
+            }
+        },
+        "orderItemsReviewTitle": "Items in This Order ({count})"
+    },
+    "receipt": {
+        "iranBadge": "Order Registered",
+        "iranTitle": "Ready for Payment Gateway Transfer",
+        "iranDescription": "Your order details have been recorded for {gateway}. Once the live banking callback is connected, you will be transferred directly to complete payment.",
+        "intlBadge": "Inquiry Submitted",
+        "intlTitle": "Purchase Request Successfully Submitted",
+        "intlDescription": "Thank you! APSco’s international sales team has received your request and will email an official quote and confirmed final pricing for delivery to {destination}.",
+        "referenceLabel": "Reference ID",
+        "copyRef": "Copy",
+        "copiedRef": "Copied",
+        "recipientLabel": "Recipient",
+        "contactLabel": "Contact",
+        "destinationLabel": "Destination",
+        "gatewayLabel": "Payment Gateway",
+        "shippingMethodLabel": "Delivery Method",
+        "itemsSummaryTitle": "Requested Equipment",
+        "totalLabelIran": "Final Order Total",
+        "totalLabelIntl": "Estimated Items Subtotal (Excl. Freight)",
+        "backToShop": "Continue Shopping",
+        "viewOrders": "View Account Orders",
+        "newDemoOrder": "Load sample cart again"
+    }
+}

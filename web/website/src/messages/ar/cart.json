@@ -1,0 +1,189 @@
+{
+    "meta": {
+        "cartTitle": "سلة التسوق",
+        "cartDescription": "راجع منتجات APSco المختارة، طبّق رموز الخصم وتابع إلى الدفع الإلكتروني أو إرسال طلب شراء دولي.",
+        "infoTitle": "بيانات المستلم والشحن",
+        "infoDescription": "أدخل بيانات المستلم وعنوان التوصيل أو أرسل نموذج طلب الشراء المخصص للعملاء الدوليين.",
+        "paymentTitle": "تأكيد الطلب وبوابة الدفع",
+        "paymentDescription": "اختر بوابة الدفع الإلكتروني وطريقة الشحن المناسبة لإتمام طلبك من متجر APSco."
+    },
+    "stepper": {
+        "ariaLabel": "مراحل إتمام الطلب",
+        "cart": "مراجعة السلة",
+        "informationIran": "بيانات المستلم",
+        "informationIntl": "طلب الشراء",
+        "payment": "التأكيد والدفع"
+    },
+    "empty": {
+        "title": "سلة التسوق فارغة حالياً",
+        "description": "استكشف كتالوج APSco للأجهزة الهندسية الدقيقة والحقائب التعليمية لإضافة المنتجات إلى سلتك.",
+        "browseProducts": "تصفح المنتجات",
+        "loadSample": "تحميل منتجات تجريبية للمعاينة"
+    },
+    "items": {
+        "sectionTitle": "المنتجات المختارة",
+        "sku": "رمز المنتج",
+        "color": "اللون",
+        "size": "التكوين",
+        "sizes": {
+            "standard": "قياسي",
+            "extended": "موسّع",
+            "pro-kit": "الحزمة الاحترافية"
+        },
+        "unitPrice": "سعر الوحدة",
+        "lineTotal": "الإجمالي",
+        "youSave": "وفّرت {amount}",
+        "maxStock": "الحد الأقصى المتاح ({count})",
+        "increaseAria": "زيادة كمية {title}",
+        "decreaseAria": "تقليل كمية {title}",
+        "removeAria": "إزالة {title} من السلة",
+        "remove": "حذف",
+        "continueShopping": "إضافة منتجات أخرى"
+    },
+    "summary": {
+        "heading": "إجمالي سلة التسوق",
+        "rawTotal": "السعر الأصلي ({count})",
+        "itemsTotal": "المجموع الفرعي ({count})",
+        "productDiscount": "خصم المنتجات",
+        "couponDiscount": "رمز الخصم ({code} · {percent}%)",
+        "shippingLabel": "الشحن والتوصيل",
+        "shippingIranPending": "حسب طريقة الشحن",
+        "shippingIntlPending": "يُحدّد في الفاتورة المبدئية",
+        "payableAmount": "المبلغ المستحق للدفع",
+        "estimatedAmountIntl": "القيمة التقديرية للمنتجات",
+        "intlPriceNotice": "سيتم تأكيد السعر النهائي وشروط وتكلفة الشحن الدولي معك قبل الدفع.",
+        "couponLabel": "رمز الخصم",
+        "couponPlaceholder": "أدخل رمز الخصم",
+        "applyCoupon": "تطبيق",
+        "removeCouponAria": "إزالة رمز الخصم",
+        "couponApplied": "تم تطبيق رمز الخصم {code} ({percent}%).",
+        "couponInvalid": "رمز الخصم المُدخل غير صالح.",
+        "couponEmpty": "يُرجى إدخال رمز الخصم أولاً.",
+        "sampleCouponsLabel": "رموز تجريبية:",
+        "ctaNextStep": "الخطوة التالية",
+        "ctaSubmitIntl": "إرسال طلب الشراء",
+        "ctaPayIran": "تأكيد الطلب",
+        "backToCart": "العودة إلى السلة",
+        "backToInfo": "تعديل بيانات المستلم",
+        "trustSecure": "ضمان مصنعي مباشر من APSco لمدة 24 شهراً",
+        "trustSupport": "تغليف صناعي مقاوم للصدمات وتتبع للشحنة"
+    },
+    "info": {
+        "savedAddressesTitle": "اختيار سريع من العناوين المحفوظة",
+        "selectedAddress": "محدّد",
+        "manageAddresses": "إدارة العناوين",
+        "iranHeading": "بيانات المستلم وعنوان التوصيل",
+        "iranSubtitle": "أدخل بيانات المستلم والعنوان البريدي بدقة قبل الانتقال لاختيار طريقة التوصيل وبوابة الدفع.",
+        "intlHeading": "نموذج طلب الشراء الدولي",
+        "intlSubtitle": "أكمل بيانات التواصل ووجهة الشحن أدناه، وسيقوم فريق المبيعات الدولية في APSco بحساب تكلفة الشحن وتأكيد السعر النهائي وإرسال فاتورة مبدئية رسمية.",
+        "intlBannerTitle": "آلية طلبات العملاء الدوليين (تأكيد السعر النهائي)",
+        "intlBannerSteps": {
+            "s1": "1. إرسال بيانات التواصل ووجهة التوصيل",
+            "s2": "2. احتساب الشحن وتأكيد السعر النهائي",
+            "s3": "3. استلام الفاتورة المبدئية الرسمية"
+        },
+        "fields": {
+            "fullName": "الاسم الكامل",
+            "fullNamePlaceholder": "اكتب الاسم الكامل للمستلم",
+            "phone": "رقم الهاتف / الجوال",
+            "phonePlaceholderIran": "09123456789",
+            "phonePlaceholderIntl": "+971 50 123 4567",
+            "email": "البريد الإلكتروني",
+            "emailPlaceholder": "name@company.com",
+            "company": "اسم الشركة أو المؤسسة (اختياري)",
+            "companyPlaceholder": "اسم الشركة أو المختبر",
+            "country": "الدولة",
+            "countryPlaceholder": "مثال: الإمارات، ألمانيا، عُمان",
+            "province": "المحافظة / المنطقة",
+            "provincePlaceholder": "اكتب اسم المحافظة",
+            "city": "المدينة",
+            "cityPlaceholder": "اكتب اسم المدينة",
+            "postalCode": "الرمز البريدي",
+            "postalCodePlaceholderIran": "الرمز البريدي المكوّن من 10 أرقام",
+            "postalCodePlaceholderIntl": "الرمز البريدي (اختياري)",
+            "landline": "الهاتف الثابت (اختياري)",
+            "landlinePlaceholder": "02188776655",
+            "address": "العنوان التفصيلي",
+            "addressPlaceholder": "الشارع، المبنى، الطابق، الوحدة...",
+            "notes": "ملاحظات الطلب (اختياري)",
+            "notesPlaceholderIran": "أوقات التسليم المفضلة أو تعليمات المندوب...",
+            "notesPlaceholderIntl": "شروط الشحن المفضلة، متطلبات الجهد الكهربائي أو ملاحظات الفاتورة..."
+        },
+        "errors": {
+            "required": "هذا الحقل مطلوب.",
+            "badPhone": "أدخل رقم هاتف صالحاً.",
+            "badEmail": "أدخل بريداً إلكترونياً صالحاً.",
+            "badPostalCode": "أدخل رمزاً بريدياً صالحاً من 10 أرقام.",
+            "badLandline": "أدخل رقم هاتف ثابت صالحاً.",
+            "formBanner": "يُرجى مراجعة واستكمال الحقول المحدّدة قبل المتابعة."
+        }
+    },
+    "payment": {
+        "recipientSummaryTitle": "ملخص بيانات المستلم والعنوان",
+        "editInfo": "تعديل البيانات",
+        "gatewaySectionTitle": "اختيار بوابة الدفع الإلكتروني",
+        "gatewaySectionSubtitle": "دفع إلكتروني آمن يدعم جميع البطاقات المصرفية عبر شبكة شابرك.",
+        "gateways": {
+            "saman": {
+                "name": "بوابة سامان للدفع الإلكتروني (SEP)",
+                "badge": "شابرك مباشر",
+                "description": "تسوية فورية وآمنة باستخدام جميع البطاقات المصرفية المعتمدة."
+            },
+            "mellat": {
+                "name": "بوابة به‌پرداخت ملت",
+                "badge": "اعتمادية عالية",
+                "description": "شبكة دفع مصرفية مباشرة مع تأكيد فوري للطلب."
+            },
+            "zarinpal": {
+                "name": "بوابة زرين‌بال الذكية",
+                "badge": "توجيه ذكي",
+                "description": "توجيه تلقائي إلى أسرع محوّل مصرفي نشط."
+            }
+        },
+        "shippingSectionTitle": "اختيار طريقة التوصيل",
+        "shippingSectionSubtitle": "يتم تنسيق موعد الشحن وتعرفة الناقل وفق وزن وأبعاد الأجهزة المختارة.",
+        "shippingMethods": {
+            "express": {
+                "name": "شحن سريع مؤمّن (البريد الممتاز / تيباكس)",
+                "eta": "2 إلى 4 أيام عمل",
+                "costLabel": "وفق تعرفة الناقل",
+                "description": "توصيل مؤمّن إلى العنوان للطرود القياسية والمتوسطة."
+            },
+            "freight": {
+                "name": "شحن صناعي متخصص للمعدات الثقيلة والحساسة",
+                "eta": "تنسيق مسبق",
+                "costLabel": "بعد التنسيق",
+                "description": "نقل محمي على منصات مخصص للأجهزة الصناعية والمخبرية."
+            },
+            "pickup": {
+                "name": "استلام مباشر من مركز إمداد APSco",
+                "eta": "بموعد محدد",
+                "costLabel": "دون رسوم شحن",
+                "description": "استلام الطلب مباشرةً من المستودع المركزي بعد تأكيد الجاهزية."
+            }
+        },
+        "orderItemsReviewTitle": "مراجعة منتجات الطلب ({count})"
+    },
+    "receipt": {
+        "iranBadge": "تم تسجيل الطلب",
+        "iranTitle": "طلبك جاهز للانتقال إلى بوابة الدفع",
+        "iranDescription": "تم تسجيل طلبك للدفع عبر «{gateway}». عند ربط واجهة الدفع المصرفية المباشرة سيتم تحويلك تلقائياً لإتمام السداد.",
+        "intlBadge": "تم استلام طلب الشراء",
+        "intlTitle": "تم إرسال طلب الشراء الدولي بنجاح",
+        "intlDescription": "شكراً لك! استلم فريق المبيعات الدولية في APSco طلبك، وسيتواصل معك عبر البريد الإلكتروني لإرسال الفاتورة المبدئية وتأكيد السعر النهائي وتكلفة الشحن إلى {destination}.",
+        "referenceLabel": "رمز المتابعة",
+        "copyRef": "نسخ",
+        "copiedRef": "تم النسخ",
+        "recipientLabel": "المستلم",
+        "contactLabel": "بيانات التواصل",
+        "destinationLabel": "وجهة الشحن",
+        "gatewayLabel": "بوابة الدفع",
+        "shippingMethodLabel": "طريقة الشحن",
+        "itemsSummaryTitle": "المنتجات المسجّلة",
+        "totalLabelIran": "إجمالي مبلغ الطلب",
+        "totalLabelIntl": "القيمة التقديرية للمنتجات (قبل الشحن)",
+        "backToShop": "العودة إلى المتجر",
+        "viewOrders": "عرض طلباتي",
+        "newDemoOrder": "إعادة تحميل السلة التجريبية"
+    }
+}
