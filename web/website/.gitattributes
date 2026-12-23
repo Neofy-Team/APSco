@@ -1,4 +1,5 @@
 src/components/Shared/Layout/Header.tsx text eol=lf
+src/components/Shared/Layout/HeaderCartButton.tsx text eol=lf
 src/components/Shared/Layout/HeaderMobileMenu.tsx text eol=lf
 src/components/Shared/Layout/HeaderCategoriesMenu.tsx text eol=lf
 src/components/Shared/Layout/Footer.tsx text eol=lf
