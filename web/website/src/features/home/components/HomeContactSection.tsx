@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
-import BaseButton from "@/components/Ui/BaseButton"
+import { Link } from "@/i18n/navigation"
 
 export default async function HomeContactSection() {
     const t = await getTranslations("home.contact")
@@ -22,14 +22,15 @@ export default async function HomeContactSection() {
                     {t("description")}
                 </p>
                 <div className="mt-4 flex justify-start">
-                    <BaseButton
-                        title={t("cta")}
-                        className="inline-flex items-center gap-2 bg-accent px-4 py-2.5
-                                   text-xs leading-none font-extrabold text-b
+                    <Link
+                        href="/contact-us/"
+                        className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2.5 text-xs
+                                   leading-none font-extrabold text-b transition-colors hover:bg-accent-tints-40
                                    md:px-5 md:text-s"
-                        icon={<ArrowRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />}
-                        disabled
-                    />
+                    >
+                        {t("cta")}
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
+                    </Link>
                 </div>
             </div>
 

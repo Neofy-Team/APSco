@@ -3,5 +3,31 @@
         "title": "Contact us",
         "description": "Connect directly with the APSco engineering and supply team for product enquiries and partnerships."
     },
-    "title": "ContactUsPage"
+    "title": "Contact us",
+    "heading": "Get in touch",
+    "intro": "Have a question about an APSco product or a proposal for a partnership? Choose a topic and tell us more.",
+    "faq": "Frequently asked questions",
+    "formTitle": "Your message",
+    "topic": "Topic",
+    "topics": {
+        "products": "Products",
+        "partnership": "Partnerships",
+        "other": "Other"
+    },
+    "name": "Full name",
+    "email": "Email address",
+    "message": "Message",
+    "hints": {
+        "products": "Include the product name or model and your question.",
+        "partnership": "Tell us about your work and how you’d like to collaborate.",
+        "other": "How can we help?"
+    },
+    "preview": "Preview message",
+    "notice": "Preview only. This form won’t send your message.",
+    "edit": "Edit message",
+    "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "message": "Write your message."
+    }
 }

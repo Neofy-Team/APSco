@@ -8,3 +8,4 @@ src/components/Shared/General/Breadcrumb.tsx text eol=lf
 src/components/Shared/General/ProductBox.tsx text eol=lf
 src/components/Ui/BaseInput.tsx text eol=lf
 src/features/account/**/*.tsx text eol=lf
+src/features/contact-us/components/ContactForm.tsx text eol=lf
