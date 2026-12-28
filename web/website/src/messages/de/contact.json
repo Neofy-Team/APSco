@@ -3,5 +3,31 @@
         "title": "Kontakt",
         "description": "Treten Sie für Produktanfragen und Partnerschaften direkt mit dem Entwicklungs- und Vertriebsteam von APSco in Verbindung."
     },
-    "title": "Kontaktseite"
+    "title": "Kontakt",
+    "heading": "Sprechen Sie uns an",
+    "intro": "Haben Sie Fragen zu einem APSco-Produkt oder Interesse an einer Zusammenarbeit? Wählen Sie ein Thema und beschreiben Sie Ihr Anliegen.",
+    "faq": "Häufige Fragen",
+    "formTitle": "Ihre Nachricht",
+    "topic": "Thema",
+    "topics": {
+        "products": "Produkte",
+        "partnership": "Partnerschaft",
+        "other": "Sonstiges"
+    },
+    "name": "Vor- und Nachname",
+    "email": "E-Mail-Adresse",
+    "message": "Nachricht",
+    "hints": {
+        "products": "Nennen Sie das Produkt oder Modell und stellen Sie Ihre Frage.",
+        "partnership": "Beschreiben Sie Ihre Tätigkeit und die gewünschte Zusammenarbeit.",
+        "other": "Wie können wir Ihnen helfen?"
+    },
+    "preview": "Vorschau",
+    "notice": "Diese Vorschau versendet keine Nachrichten.",
+    "edit": "Nachricht bearbeiten",
+    "errors": {
+        "name": "Geben Sie Ihren Namen ein.",
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "message": "Schreiben Sie eine Nachricht."
+    }
 }
