@@ -1,0 +1,30 @@
+{
+    "meta": {
+        "title": "Hinweise zu Einkauf und Nutzung",
+        "description": "Informationen zum APSco-Konto, zum Bestellablauf, zur Preisbestätigung bei internationalen Bestellungen und zum Bestellstatus."
+    },
+    "intro": "Bitte lesen Sie diese Hinweise vor Ihrer Bestellung. Bei Fragen zu einem Produkt oder zum Bestellablauf helfen wir Ihnen gerne weiter.",
+    "contact": "Kontakt aufnehmen",
+    "sections": {
+        "account": {
+            "heading": "Kundenkonto",
+            "body": "Um eine Bestellung aufzugeben, registrieren Sie sich und melden Sie sich an. Geben Sie Ihren einmaligen Anmeldecode nicht weiter."
+        },
+        "selection": {
+            "heading": "Produktauswahl",
+            "body": "Prüfen Sie vor der Bestellung Modell, technische Daten, gewählte Optionen und Stückzahl jedes Artikels. Fragen Sie uns vorab, wenn Sie sich bei der Kompatibilität unsicher sind."
+        },
+        "delivery": {
+            "heading": "Lieferdaten",
+            "body": "Geben Sie den Namen der empfangenden Person, die Telefonnummer und die Lieferadresse sorgfältig ein. Falls Sie nach der Bestellung einen Fehler bemerken, teilen Sie uns bitte Ihre Bestellnummer und die Korrektur mit."
+        },
+        "international": {
+            "heading": "Internationale Bestellungen",
+            "body": "Für Bestellungen von außerhalb des Iran fordern Sie zunächst ein Angebot an. Wir prüfen das Lieferziel und die Bestelldaten und legen Ihnen anschließend den endgültigen Preis zur Bestätigung vor."
+        },
+        "tracking": {
+            "heading": "Bestellstatus",
+            "body": "Den aktuellen Stand finden Sie in Ihrem Konto unter „Bestellungen“. Wenn Sie den Support kontaktieren, geben Sie Ihre Bestellnummer an und beschreiben Sie kurz Ihr Anliegen."
+        }
+    }
+}

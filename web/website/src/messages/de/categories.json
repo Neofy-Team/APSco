@@ -16,6 +16,7 @@
         "emptyDescription": "Neue Unterkategorien für {category} werden hier in Kürze ergänzt."
     },
     "imageLabels": {
+        "boards": "Leiterplatte mit Mikrocontroller und Stiftleisten",
         "espresso": "Espressomaschine aus gebürstetem Edelstahl",
         "industrial": "präzise Desktop-Technikausrüstung",
         "speakers": "moderne akustische Wohnraumausstattung",
@@ -85,7 +86,7 @@
             }
         },
         "learning-kits": {
-            "title": "Lernsets",
+            "title": "Lernsets und Spielzeug",
             "tagline": "Praxisnahe MINT- & Robotik-Bausätze",
             "description": "Bauen, programmieren und experimentieren mit strukturierten Lernsets, die Elektronik, Mechanik und Robotik in greifbare Projekte verwandeln.",
             "imageAlt": "Ein Lernset mit gelochten Holzteilen und Aufbewahrungskoffer",

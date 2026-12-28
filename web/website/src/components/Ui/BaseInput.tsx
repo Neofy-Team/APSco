@@ -442,10 +442,12 @@ export default function BaseInput(
                        className={`pointer-events-none absolute top-1/2 max-w-[calc(100%-3.5rem)]
                                    -translate-y-1/2 truncate text-m whitespace-nowrap
                                    transition-all duration-200 select-none
-                                   peer-focus:top-0 peer-focus:start-[15px] peer-focus:text-xs
-                                   peer-focus:font-medium
+                                   rounded-sm peer-focus:top-0 peer-focus:start-2 peer-focus:text-xs
+                                   peer-focus:bg-primary-20 peer-focus:px-1.5 peer-focus:font-medium
                                    peer-[:not(:placeholder-shown)]:top-0
-                                   peer-[:not(:placeholder-shown)]:start-[15px]
+                                   peer-[:not(:placeholder-shown)]:start-2
+                                   peer-[:not(:placeholder-shown)]:bg-primary-20
+                                   peer-[:not(:placeholder-shown)]:px-1.5
                                    peer-[:not(:placeholder-shown)]:text-xs
                                    peer-[:not(:placeholder-shown)]:font-medium
                                    ${icon ? "start-11" : "start-3.5"}
@@ -457,25 +459,14 @@ export default function BaseInput(
                     {label}
                 </label>
 
-                <fieldset aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-0 -top-[7px] bottom-0 -z-10
-                                      m-0 min-w-0 rounded-sm border bg-primary-20/50 px-2
-                                      transition-all duration-200 peer-focus:bg-primary-20/70
-                                      ${isInvalid
-                                          ? "border-danger/80 peer-focus:border-danger peer-focus:ring-2 peer-focus:ring-danger/25"
-                                          : "border-primary/25 peer-hover:border-primary/40 peer-focus:border-accent peer-focus:ring-2 peer-focus:ring-accent/25"
-                                      }`}
-                >
-                    <legend className="h-3.5 max-w-0 overflow-hidden px-0 text-xs leading-3.5
-                                       font-medium whitespace-nowrap opacity-0
-                                       transition-[max-width,padding] duration-200
-                                       peer-focus:max-w-64 peer-focus:px-1.5
-                                       peer-[:not(:placeholder-shown)]:max-w-64
-                                       peer-[:not(:placeholder-shown)]:px-1.5"
-                    >
-                        <span>{label}</span>
-                    </legend>
-                </fieldset>
+                <div aria-hidden="true"
+                     className={`pointer-events-none absolute inset-0 -z-10 rounded-sm border
+                                 bg-primary-20/50 transition-all duration-200 peer-focus:bg-primary-20/70
+                                 ${isInvalid
+                                     ? "border-danger/80 peer-focus:border-danger peer-focus:ring-2 peer-focus:ring-danger/25"
+                                     : "border-primary/25 peer-hover:border-primary/40 peer-focus:border-accent peer-focus:ring-2 peer-focus:ring-accent/25"
+                                 }`}
+                />
 
                 {endSlot && (
                     <div className="absolute end-3 flex items-center">

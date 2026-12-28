@@ -1,21 +1,23 @@
 import { ArrowRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
-import { getHomeProductCategories } from "@/lib/productCategories"
+import type { MenuCategory } from "@/lib/menuCategories"
 import HomeProductCard from "./HomeProductCard"
 
-export default async function HomeProductsSection() {
-    const [t, categories] = await Promise.all([
-        getTranslations("home.products"),
-        getHomeProductCategories(),
-    ])
+type HomeProductsSectionProps = {
+    categories: MenuCategory[],
+}
+
+export default async function HomeProductsSection({ categories }: HomeProductsSectionProps) {
+    const t = await getTranslations("home.products")
 
     return (
         <section id="our-products"
+                 tabIndex={-1}
                  aria-labelledby="home-products-title"
-                 className="glass bg-primary-10/50 px-5 pt-6 pb-6 text-primary
+                 className="glass scroll-mt-16 bg-primary-10/50 px-5 py-6 text-primary
                             bg-[radial-gradient(ellipse_at_48%_72%,var(--primary-30),transparent_78%)]
-                            md:px-[4.25%] lg:px-[3.2%] lg:py-7"
+                            md:scroll-mt-18 md:px-[4.25%] lg:scroll-mt-28 lg:px-[3.2%] lg:py-7"
         >
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="text-start">

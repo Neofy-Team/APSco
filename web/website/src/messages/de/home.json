@@ -1,7 +1,7 @@
 {
     "meta": {
         "title": "APSco — Entwicklung, Fertigung & Direktvertrieb",
-        "description": "Bei APSco werden Ideen zu präzise gefertigten Produkten für Medizintechnik, Espressomaschinen, Lernsets, Zuhause und Arbeitsplatz."
+        "description": "Entdecken Sie Espressomaschinen, Industriegeräte, Lautsprecher, Lernsets und Spielzeug, Medizintechnik und Elektronikplatinen von APSco."
     },
     "hero": {
         "sliderLabel": "Ausgewählte Produkte",
@@ -15,40 +15,18 @@
         "eyebrow": "Was wir tun",
         "title": "Unsere Produktwelt",
         "madeBy": "Hergestellt von APSco",
-        "allProducts": "Alle Produkte",
-        "items": {
-            "medical-products": {
-                "title": "Medizinprodukte",
-                "imageAlt": "Ein Patientenmonitor mit grüner Vitalkurve"
-            },
-            "espresso-machines": {
-                "title": "Espressomaschinen",
-                "imageAlt": "Eine Espressomaschine aus gebürstetem Edelstahl"
-            },
-            "learning-kits": {
-                "title": "Lernsets",
-                "imageAlt": "Ein Lernset mit gelochten Holzteilen und Aufbewahrungskoffer"
-            },
-            "toys": {
-                "title": "Konstruktionsspielzeug",
-                "imageAlt": "Ein Holzbaukran mit grünen Bausteinen"
-            },
-            "home-essentials": {
-                "title": "Wohnaccessoires",
-                "imageAlt": "Keramikvasen mit einem grünen Zweig"
-            },
-            "office-equipment": {
-                "title": "Büroausstattung",
-                "imageAlt": "Eine Schreibtischlampe neben Notizbüchern und einem Stiftebecher"
-            }
-        }
+        "allProducts": "Alle Produkte"
+    },
+    "bestSellers": {
+        "title": "Bestseller",
+        "viewAll": "Alle ansehen"
     },
     "featured": {
         "eyebrow": "Aus nächster Nähe",
         "titleLine1": "Präzision in jedem Detail.",
         "titleLine2": "Ein besseres Erlebnis.",
         "description": "Durchdachtes Design und Sorgfalt im Detail machen den täglichen Gebrauch einfacher und angenehmer.",
-        "cta": "Produkt ansehen",
+        "cta": "Espressomaschinen entdecken",
         "imageAlt": "Nahaufnahme der Bedienelemente, der Brühgruppe und des Siebträgers einer Espressomaschine",
         "caption": "Espressomaschine / Konzeptprodukt"
     },

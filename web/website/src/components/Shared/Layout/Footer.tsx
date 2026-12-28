@@ -16,6 +16,7 @@ export default function Footer() {
                 { id: 1, title: t("aboutColumn.aboutUs"), href: "/about-us" },
                 { id: 2, title: t("aboutColumn.whatWeDo"), href: "/#our-products" },
                 { id: 3, title: t("aboutColumn.ourProcess"), href: "/#our-process" },
+                { id: 4, title: t("aboutColumn.rules"), href: "/rules/" },
             ],
         },
         {

@@ -16,6 +16,7 @@
         "emptyDescription": "New subcategories for {category} will appear here soon."
     },
     "imageLabels": {
+        "boards": "Printed circuit board with a microcontroller and pin headers",
         "espresso": "brushed stainless-steel espresso machine",
         "industrial": "precision desktop engineering equipment",
         "speakers": "modern acoustic home equipment",
@@ -85,7 +86,7 @@
             }
         },
         "learning-kits": {
-            "title": "Learning kits",
+            "title": "Learning kits and toys",
             "tagline": "Hands-on STEM & robotics sets",
             "description": "Build, code, and experiment with structured educational kits designed to turn electronics, mechanics, and robotics concepts into real projects.",
             "imageAlt": "A learning kit with perforated wooden pieces and a storage case",

@@ -25,13 +25,14 @@
             "title": "Über APSco",
             "aboutUs": "Über uns",
             "whatWeDo": "Was wir tun",
-            "ourProcess": "Unser Prozess"
+            "ourProcess": "Unser Prozess",
+            "rules": "Nutzungsbedingungen"
         },
         "productsColumn": {
             "title": "Produkte",
             "medicalProducts": "Medizinprodukte",
             "espressoMachine": "Espressomaschine",
-            "learningKits": "Lernsets",
+            "learningKits": "Lernsets und Spielzeug",
             "moreProducts": "Weitere Produkte"
         },
         "contact": {

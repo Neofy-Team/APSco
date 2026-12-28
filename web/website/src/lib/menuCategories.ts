@@ -30,15 +30,16 @@ export type MenuCategory = {
     items: MenuCategoryItem[],
 }
 
-type CategoryImageKey = "espresso" | "industrial" | "speakers" | "learning" | "robotics" | "medical"
+type CategoryImageKey = "espresso" | "industrial" | "speakers" | "learning" | "robotics" | "medical" | "boards"
 
 const categoryImageSources: Record<CategoryImageKey, string> = {
     espresso: "/images/home-category-espresso.webp",
-    industrial: "/images/home-category-office.webp",
-    speakers: "/images/home-category-home.webp",
+    industrial: "/images/home-category-industrial.webp",
+    speakers: "/images/home-category-speakers.webp",
     learning: "/images/home-category-learning.webp",
     robotics: "/images/home-category-toys.webp",
     medical: "/images/home-category-medical.webp",
+    boards: "/images/home-category-boards.webp",
 }
 
 const subcategoryKeys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"] as const
@@ -67,7 +68,7 @@ export const menuCategoryDefinitions: MenuCategoryDefinition[] = [
         id: "speakers",
         number: "03",
         heroImageKey: "speakers",
-        itemImageKeys: ["speakers", "industrial"],
+        itemImageKeys: ["speakers"],
     },
     {
         id: "learning-kits",
@@ -84,8 +85,8 @@ export const menuCategoryDefinitions: MenuCategoryDefinition[] = [
     {
         id: "electronic-boards",
         number: "06",
-        heroImageKey: "robotics",
-        itemImageKeys: ["learning", "robotics"],
+        heroImageKey: "boards",
+        itemImageKeys: ["boards"],
     },
 ]
 

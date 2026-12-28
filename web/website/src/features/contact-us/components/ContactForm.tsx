@@ -61,7 +61,7 @@ export default function ContactForm() {
             </h2>
             <fieldset className="min-w-0">
                 <legend className="mb-3 text-s font-medium text-primary-90">{t("topic")}</legend>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-[1fr_1.35fr_1fr] gap-1.5 md:flex md:gap-2">
                     {topics.map(({ id, Icon }) => (
                         <BaseButton
                             key={id}
@@ -70,9 +70,11 @@ export default function ContactForm() {
                             iconPosition="start"
                             ariaPressed={topic === id}
                             onClick={() => setTopic(id)}
-                            className="inline-flex min-h-11 items-center gap-2 border border-primary/20 px-3 text-s
-                                       font-semibold text-primary-90 transition-colors hover:border-accent/70
-                                       aria-pressed:border-accent aria-pressed:bg-accent/15 aria-pressed:text-accent-tints-30"
+                            className="inline-flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 border
+                                       border-primary/25 px-1 py-2 text-xs leading-snug font-semibold wrap-anywhere
+                                       text-primary-90 transition-colors hover:border-accent aria-pressed:border-accent
+                                       aria-pressed:bg-accent/10 aria-pressed:text-accent-tints-30
+                                       md:flex-row md:gap-2 md:px-3 md:text-s"
                         />
                     ))}
                 </div>

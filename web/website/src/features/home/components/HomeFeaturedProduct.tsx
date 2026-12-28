@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Plus } from "lucide-react"
 import { getTranslations } from "next-intl/server"
-import BaseButton from "@/components/Ui/BaseButton"
+import { Link } from "@/i18n/navigation"
 
 export default async function HomeFeaturedProduct() {
     const t = await getTranslations("home.featured")
@@ -9,7 +9,7 @@ export default async function HomeFeaturedProduct() {
     return (
         <section id="featured-product"
                  aria-labelledby="home-featured-title"
-                 className="glass grid gap-y-5 bg-primary-20/55 px-5 py-6 text-primary
+                 className="glass group relative grid gap-y-5 bg-primary-20/55 px-5 py-6 text-primary
                             lg:grid-cols-[minmax(0,64fr)_minmax(0,36fr)] lg:gap-x-[4%]
                             lg:p-4 lg:pe-[2.8%]"
         >
@@ -27,12 +27,14 @@ export default async function HomeFeaturedProduct() {
                     {t("description")}
                 </p>
                 <div className="mt-5 flex justify-start lg:mt-6">
-                    <BaseButton
-                        title={t("cta")}
-                        className="bg-accent px-5 py-2.5 text-xs leading-none font-extrabold text-b
-                                   md:text-s"
-                        disabled
-                    />
+                    <Link
+                        href="/categories/espresso-machines/"
+                        className="inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-2.5 text-xs
+                                   font-extrabold text-b transition-colors after:absolute after:inset-0
+                                   after:z-10 group-hover:bg-accent-tints-40 md:text-s"
+                    >
+                        {t("cta")}
+                    </Link>
                 </div>
             </div>
 
@@ -47,14 +49,11 @@ export default async function HomeFeaturedProduct() {
                     sizes="(min-width: 64rem) 60vw, 100vw"
                     className="-z-10 object-cover object-[61%_center]"
                 />
-                <figcaption className="w-full bg-linear-to-t from-b/80 to-transparent px-3.5 pt-6 pb-3 lg:px-5">
-                    <BaseButton
-                        title={t("caption")}
-                        iconPosition="start"
-                        className="inline-flex items-center gap-1.5 text-start text-xs font-bold text-primary"
-                        icon={<Plus aria-hidden="true" className="size-[1.35em] shrink-0 text-accent" strokeWidth={3} />}
-                        disabled
-                    />
+                <figcaption className="flex w-full items-center gap-1.5 bg-linear-to-t from-b/80 to-transparent
+                                       px-3.5 pt-6 pb-3 text-xs font-bold text-primary lg:px-5"
+                >
+                    <Plus aria-hidden="true" className="size-[1.35em] shrink-0 text-accent" strokeWidth={3} />
+                    {t("caption")}
                 </figcaption>
             </figure>
         </section>

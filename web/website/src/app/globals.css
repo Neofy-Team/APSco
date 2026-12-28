@@ -113,6 +113,13 @@
     --color-accent-shades-20: var(--accent-shades-20);
     --color-accent-shades-30: var(--accent-shades-30);
 
+    --color-category-espresso-machines: var(--category-espresso-machines);
+    --color-category-learning-kits: var(--category-learning-kits);
+    --color-category-industrial-devices: var(--category-industrial-devices);
+    --color-category-speakers: var(--category-speakers);
+    --color-category-medical-equipment: var(--category-medical-equipment);
+    --color-category-electronic-boards: var(--category-electronic-boards);
+
     --color-category: var(--category);
     --color-category-tints-10: var(--category-tints-10);
     --color-category-tints-20: var(--category-tints-20);
@@ -154,6 +161,7 @@
         color-scheme: dark;
 
         --bg: #586D89;
+        --page-highlight: var(--primary-60);
         --b: #000;
         --w: #fff;
 
@@ -180,6 +188,13 @@
         --accent-shades-10: #7DA8D0;
         --accent-shades-20: #4B77A0;
         --accent-shades-30: #294B69;
+
+        --category-espresso-machines: #F4B17D;
+        --category-learning-kits: #FFA6B6;
+        --category-industrial-devices: #F2CD73;
+        --category-speakers: #C5A5FF;
+        --category-medical-equipment: #76DEDA;
+        --category-electronic-boards: #A2DF87;
 
         --category: var(--accent);
         --category-tints-10: var(--accent-tints-10);
@@ -208,6 +223,60 @@
         --fs-xl: 1.25rem;
         --fs-2xl: 1.625rem;
         --fs-3xl: 1.95rem;
+    }
+
+    :root:has(main[data-category="espresso-machines"]) {
+        --category: var(--category-espresso-machines);
+    }
+
+    :root:has(main[data-category="learning-kits"]) {
+        --category: var(--category-learning-kits);
+    }
+
+    :root:has(main[data-category="industrial-devices"]) {
+        --category: var(--category-industrial-devices);
+    }
+
+    :root:has(main[data-category="speakers"]) {
+        --category: var(--category-speakers);
+    }
+
+    :root:has(main[data-category="medical-equipment"]) {
+        --category: var(--category-medical-equipment);
+    }
+
+    :root:has(main[data-category="electronic-boards"]) {
+        --category: var(--category-electronic-boards);
+    }
+
+    :root:has(main[data-category]) {
+        --category-tints-10: color-mix(in srgb, var(--category) 12%, var(--w));
+        --category-tints-20: color-mix(in srgb, var(--category) 24%, var(--w));
+        --category-tints-30: color-mix(in srgb, var(--category) 38%, var(--w));
+        --category-tints-40: color-mix(in srgb, var(--category) 54%, var(--w));
+        --category-tints-50: color-mix(in srgb, var(--category) 70%, var(--w));
+        --category-tints-60: color-mix(in srgb, var(--category) 85%, var(--w));
+        --category-shades-10: color-mix(in srgb, var(--category) 86%, var(--b));
+        --category-shades-20: color-mix(in srgb, var(--category) 50%, var(--b));
+        --category-shades-30: color-mix(in srgb, var(--category) 32%, var(--b));
+
+        --accent: var(--category);
+        --accent-tints-10: var(--category-tints-10);
+        --accent-tints-20: var(--category-tints-20);
+        --accent-tints-30: var(--category-tints-30);
+        --accent-tints-40: var(--category-tints-40);
+        --accent-tints-50: var(--category-tints-50);
+        --accent-tints-60: var(--category-tints-60);
+        --accent-shades-10: var(--category-shades-10);
+        --accent-shades-20: var(--category-shades-20);
+        --accent-shades-30: var(--category-shades-30);
+
+        --page-highlight: var(--category-shades-20);
+        --bg: color-mix(in srgb, var(--category-shades-30) 75%, var(--primary-40));
+        --primary-10: color-mix(in srgb, var(--bg) 35%, var(--b));
+        --primary-20: color-mix(in srgb, var(--bg) 53%, var(--b));
+        --primary-30: color-mix(in srgb, var(--bg) 80%, var(--b));
+        --primary-70: var(--primary-80);
     }
 
     @media (min-width: 768px) {
@@ -279,7 +348,7 @@
             radial-gradient(48rem 34rem at 8% 6%, color-mix(in srgb, var(--accent-shades-20) 45%, transparent), transparent 70%),
             radial-gradient(42rem 30rem at 92% 30%, color-mix(in srgb, var(--primary-60) 26%, transparent), transparent 70%),
             radial-gradient(54rem 38rem at 24% 96%, color-mix(in srgb, var(--accent-shades-20) 40%, transparent), transparent 70%),
-            linear-gradient(165deg, var(--primary-60), var(--bg) 70%);
+            linear-gradient(165deg, var(--page-highlight), var(--bg) 70%);
     }
 
     input:-webkit-autofill,

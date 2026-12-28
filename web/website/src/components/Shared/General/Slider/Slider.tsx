@@ -21,6 +21,7 @@ type SliderProps = {
     effect?: "fade" | "slide",
     speed?: number,
     autoplayDelay?: number,
+    reverseAutoplay?: boolean,
     pagination?: boolean,
     paginationVariant?: "overlay" | "outside",
     navigation?: boolean,
@@ -49,6 +50,7 @@ export default function Slider(
         effect = "fade",
         speed = 900,
         autoplayDelay = 5000,
+        reverseAutoplay = false,
         pagination = true,
         paginationVariant = "overlay",
         navigation = false,
@@ -117,7 +119,11 @@ export default function Slider(
                 grabCursor
                 keyboard={{ enabled: true }}
                 speed={speed}
-                autoplay={autoplayDelay > 0 ? { delay: autoplayDelay, pauseOnMouseEnter: true } : false}
+                autoplay={autoplayDelay > 0 ? {
+                    delay: autoplayDelay,
+                    pauseOnMouseEnter: true,
+                    reverseDirection: reverseAutoplay,
+                } : false}
                 navigation={navigation ? { prevEl: `.${prevClass}`, nextEl: `.${nextClass}` } : false}
                 pagination={pagination ? { clickable: true, dynamicBullets: items.length > 6 } : false}
                 a11y={{

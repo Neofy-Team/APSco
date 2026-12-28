@@ -9,7 +9,9 @@ type SubcategoriesPageProps = {
 
 export default function SubcategoriesPage({ category, categories }: SubcategoriesPageProps) {
     return (
-        <main className="flex flex-col gap-y-3 md:gap-y-4">
+        <main data-category={category.id}
+              className="flex flex-col gap-y-3 md:gap-y-4"
+        >
             <CategoryHeroSection category={category} categories={categories} />
             <CategorySubcategoriesSection category={category} />
         </main>
