@@ -152,7 +152,9 @@ export default async function ProductPage({ detail, locale }: ProductPageProps) 
     }
 
     return (
-        <main className="flex flex-col gap-y-3.5 pb-24 md:gap-y-4 md:pb-26 lg:gap-y-5 lg:pb-0">
+        <main data-category={product.categoryId}
+              className="flex flex-col gap-y-3.5 pb-24 md:gap-y-4 md:pb-26 lg:gap-y-5 lg:pb-0"
+        >
             <JsonLd data={[productJsonLd, breadcrumbJsonLd]} />
 
             <div className="glass bg-primary-10/60 px-3.5 py-2.5 min-[420px]:px-4 md:px-6 md:py-3">

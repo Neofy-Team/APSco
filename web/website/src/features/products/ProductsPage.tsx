@@ -156,7 +156,9 @@ function ProductsCatalogShell(
     const activeFilterCount = countActiveSidebarFilters(filters)
 
     return (
-        <main className="flex flex-col gap-y-3 md:gap-y-4">
+        <main data-category={activeCategory?.id}
+              className="flex flex-col gap-y-3 md:gap-y-4"
+        >
             <ProductsHeader
                 categories={categories}
                 activeCategory={activeCategory}

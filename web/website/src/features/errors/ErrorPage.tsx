@@ -68,10 +68,6 @@ export default function ErrorPage({ kind, retry, dismiss }: Props) {
             <div className="grid w-full max-w-6xl items-center gap-8 text-center md:grid-cols-2
                             md:gap-12 md:px-6 md:text-start lg:gap-20">
                 <div>
-                    <div className="mb-5 flex items-center justify-center gap-3 text-l font-black text-accent md:justify-start">
-                        <span className="h-0.5 w-10 rounded-full bg-accent" />
-                        <span dir="ltr">{t("siteName")}</span>
-                    </div>
                     <h1 className="text-2xl text-balance leading-tight font-extrabold text-w md:text-3xl">
                         {t(`${key}.title`)}
                     </h1>

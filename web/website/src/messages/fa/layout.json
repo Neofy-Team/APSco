@@ -25,13 +25,14 @@
             "title": "درباره APSco",
             "aboutUs": "درباره ما",
             "whatWeDo": "حوزه‌های فعالیت",
-            "ourProcess": "فرآیند تولید"
+            "ourProcess": "فرآیند تولید",
+            "rules": "قوانین سایت"
         },
         "productsColumn": {
             "title": "محصولات",
             "medicalProducts": "تجهیزات پزشکی",
             "espressoMachine": "دستگاه اسپرسوساز",
-            "learningKits": "کیت‌های آموزشی",
+            "learningKits": "کیت‌های آموزشی و اسباب‌بازی",
             "moreProducts": "سایر محصولات"
         },
         "contact": {

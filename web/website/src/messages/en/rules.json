@@ -1,0 +1,30 @@
+{
+    "meta": {
+        "title": "Shopping and site terms",
+        "description": "Review APSco’s account and ordering requirements, international price confirmation and order tracking."
+    },
+    "intro": "Please review these points before you order. Contact us if you have a question about a product or the ordering process.",
+    "contact": "Contact us",
+    "sections": {
+        "account": {
+            "heading": "Your account",
+            "body": "Register and sign in to place an order. Keep your one-time sign-in code private."
+        },
+        "selection": {
+            "heading": "Choosing a product",
+            "body": "Check the model, technical specifications, selected options and quantity for each item before ordering. If you’re unsure about compatibility, ask us first."
+        },
+        "delivery": {
+            "heading": "Delivery details",
+            "body": "Enter the recipient’s name, phone number and delivery address accurately. If you spot a mistake after placing your order, contact us with your order number."
+        },
+        "international": {
+            "heading": "International orders",
+            "body": "For orders from outside Iran, request a quote first. We review your destination and order details, then send you the final price for approval."
+        },
+        "tracking": {
+            "heading": "Tracking your order",
+            "body": "Check the Orders section of your account for the current status. When contacting support, include your order number and a brief description of your request."
+        }
+    }
+}

@@ -13,6 +13,7 @@ import enHome from "@/messages/en/home.json"
 import enLayout from "@/messages/en/layout.json"
 import enProduct from "@/messages/en/product.json"
 import enProducts from "@/messages/en/products.json"
+import enRules from "@/messages/en/rules.json"
 
 const enMessages = {
     account: enAccount,
@@ -28,6 +29,7 @@ const enMessages = {
     articles: enArticles,
     product: enProduct,
     products: enProducts,
+    rules: enRules,
 }
 
 export type AppMessages = typeof enMessages
@@ -35,7 +37,7 @@ export type AppMessages = typeof enMessages
 const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
     en: async () => enMessages,
     fa: async () => {
-        const [account, common, layout, home, about, contact, auth, cart, faq, categories, articles, product, products] = await Promise.all([
+        const [account, common, layout, home, about, contact, auth, cart, faq, categories, articles, product, products, rules] = await Promise.all([
             import("@/messages/fa/account.json"),
             import("@/messages/fa/common.json"),
             import("@/messages/fa/layout.json"),
@@ -49,6 +51,7 @@ const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
             import("@/messages/fa/articles.json"),
             import("@/messages/fa/product.json"),
             import("@/messages/fa/products.json"),
+            import("@/messages/fa/rules.json"),
         ])
 
         return {
@@ -65,10 +68,11 @@ const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
             articles: articles.default,
             product: product.default,
             products: products.default,
+            rules: rules.default,
         } satisfies AppMessages
     },
     de: async () => {
-        const [account, common, layout, home, about, contact, auth, cart, faq, categories, articles, product, products] = await Promise.all([
+        const [account, common, layout, home, about, contact, auth, cart, faq, categories, articles, product, products, rules] = await Promise.all([
             import("@/messages/de/account.json"),
             import("@/messages/de/common.json"),
             import("@/messages/de/layout.json"),
@@ -82,6 +86,7 @@ const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
             import("@/messages/de/articles.json"),
             import("@/messages/de/product.json"),
             import("@/messages/de/products.json"),
+            import("@/messages/de/rules.json"),
         ])
 
         return {
@@ -98,10 +103,11 @@ const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
             articles: articles.default,
             product: product.default,
             products: products.default,
+            rules: rules.default,
         } satisfies AppMessages
     },
     ar: async () => {
-        const [account, common, layout, home, about, contact, auth, cart, faq, categories, articles, product, products] = await Promise.all([
+        const [account, common, layout, home, about, contact, auth, cart, faq, categories, articles, product, products, rules] = await Promise.all([
             import("@/messages/ar/account.json"),
             import("@/messages/ar/common.json"),
             import("@/messages/ar/layout.json"),
@@ -115,6 +121,7 @@ const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
             import("@/messages/ar/articles.json"),
             import("@/messages/ar/product.json"),
             import("@/messages/ar/products.json"),
+            import("@/messages/ar/rules.json"),
         ])
 
         return {
@@ -131,6 +138,7 @@ const localeLoaders: Record<AppLocale, () => Promise<AppMessages>> = {
             articles: articles.default,
             product: product.default,
             products: products.default,
+            rules: rules.default,
         } satisfies AppMessages
     },
 }

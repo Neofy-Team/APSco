@@ -45,6 +45,28 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
         }
     }, [open, lenis])
 
+    const handleSectionClick = (event: MouseEvent<HTMLElement>) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+        const link = (event.target as Element).closest("a")
+        if (link?.hash !== "#our-products") return
+
+        const section = document.getElementById("our-products")
+        if (!section) return
+
+        event.preventDefault()
+        setOpen(false)
+        section.focus({ preventScroll: true })
+
+        const immediate = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        if (lenis) {
+            if (open) lenis.start()
+            lenis.scrollTo(section, { immediate, duration: 0.9 })
+        } else {
+            section.scrollIntoView({ behavior: immediate ? "instant" : "smooth" })
+        }
+    }
+
     const handleMegaMenuClick = (event: MouseEvent<HTMLDivElement>) => {
         if ((event.target as HTMLElement).closest("a")) {
             setMegaDismissed(true)
@@ -68,6 +90,7 @@ export default function HeaderShell({ children, menu, mobileMenu }: HeaderShellP
         <header data-scrolled={scrolled}
                 data-menu-open={open}
                 data-mega-dismissed={megaDismissed || undefined}
+                onClickCapture={handleSectionClick}
                 onPointerOver={handleHeaderPointerOver}
                 onPointerLeave={() => {
                     if (megaDismissed) setMegaDismissed(false)

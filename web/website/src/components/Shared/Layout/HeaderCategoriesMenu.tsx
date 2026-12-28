@@ -53,7 +53,7 @@ export default function HeaderCategoriesMenu({ categories }: HeaderCategoriesMen
 
                                         <ul className="grid grid-cols-2 gap-x-10">
                                             {previewItems.map((item, itemIndex) => (
-                                                <li key={item.id}>
+                                                <li key={item.id} className="nth-last-[-n+2]:[&>a]:border-b-0">
                                                     <Link
                                                         href={item.href}
                                                         className="mega-link flex items-baseline gap-x-3 border-b
